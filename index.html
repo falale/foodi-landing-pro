@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodi — L'instrument digital de restauration 100% WhatsApp pour l'Afrique de l'Ouest</title>
+  <meta name="description" content="Foodi transforme WhatsApp en votre moteur de commande, d'encaissement Wave & Orange Money sans commission, et de livraison résiliente même hors-ligne.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232E4036'/><path d='M16 6C10.48 6 6 10.48 6 16C6 17.9 6.53 19.67 7.45 21.19L6 26L10.95 24.58C12.43 25.47 14.16 26 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6Z' fill='%23CC5833'/></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Cormorant Garamond, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mousse: {
+              DEFAULT: '#2E4036',
+              deep: '#1C2822',
+              dark: '#23322A',
+              light: '#3D5447',
+              surface: '#34493E'
+            },
+            argile: {
+              DEFAULT: '#CC5833',
+              hover: '#B54926',
+              light: '#E26E49',
+              subtle: 'rgba(204, 88, 51, 0.12)'
+            },
+            creme: {
+              DEFAULT: '#F2F0E9',
+              pure: '#FAF9F5',
+              darker: '#E5E2D8',
+              surface: '#ECE8DF'
+            },
+            charbon: {
+              DEFAULT: '#1A1A1A',
+              pure: '#111111',
+              muted: '#282828',
+              border: '#333333'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Outfit"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          },
+          borderRadius: {
+            '2rem': '2rem',
+            '2.5rem': '2.5rem',
+            '3rem': '3rem',
+            '4rem': '4rem'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-creme text-charbon font-sans antialiased selection:bg-argile selection:text-white overflow-x-hidden relative">
+
+  <!-- Overlay Texture Bruit SVG Global (0.05 Opacité) -->
+  <div class="noise-overlay pointer-events-none fixed inset-0 z-50 opacity-[0.05] mix-blend-overlay" aria-hidden="true">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <filter id="noiseFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+    </svg>
+  </div>
+
+  <!-- A. NAVBAR : L'ÎLE FLOTTANTE (Morphing au scroll) -->
+  <nav id="floatingNav" class="fixed top-5 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 ease-out w-[92%] max-w-5xl rounded-full px-5 py-3 flex items-center justify-between text-creme-pure backdrop-blur-md bg-charbon/30 border border-white/10 shadow-2xl">
+    <!-- Marque Logo -->
+    <a href="#hero" class="flex items-center gap-2.5 group cursor-pointer" aria-label="Retour au sommet">
+      <div class="w-9 h-9 rounded-full bg-mousse flex items-center justify-center text-argile shadow-md border border-white/10 group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.34C8.5 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.58 0-3.05-.44-4.32-1.2l-.31-.18-3.21.84.86-3.13-.2-.33C4.04 14.95 3.6 13.51 3.6 12c0-4.63 3.77-8.4 8.4-8.4s8.4 3.77 8.4 8.4-3.77 8.4-8.4 8.4z"/>
+        </svg>
+      </div>
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-display font-extrabold text-xl tracking-tight brand-text">Foodi</span>
+        <span class="text-[10px] font-mono tracking-widest uppercase px-1.5 py-0.5 rounded-full bg-argile/20 text-argile font-semibold border border-argile/30">PRO</span>
+      </div>
+    </a>
+
+    <!-- Liens Bureau -->
+    <div class="hidden md:flex items-center gap-6 text-xs font-mono tracking-wider uppercase">
+      <a href="#fonctionnalites" class="nav-item hover:text-argile transition-colors">Artefacts</a>
+      <a href="#demo" class="nav-item hover:text-argile transition-colors">Démo Live</a>
+      <a href="#double-flux" class="nav-item hover:text-argile transition-colors">Sur Place & Zones</a>
+      <a href="#philosophie" class="nav-item hover:text-argile transition-colors">Manifeste</a>
+      <a href="#protocole" class="nav-item hover:text-argile transition-colors">Protocole</a>
+      <a href="#tarifs" class="nav-item hover:text-argile transition-colors">Tarifs</a>
+      <a href="#temoignages" class="nav-item hover:text-argile transition-colors">Témoignages</a>
+      <a href="#faq" class="nav-item hover:text-argile transition-colors">FAQ</a>
+    </div>
+
+    <!-- CTA Navbar avec effet magnétique et glissement -->
+    <div class="flex items-center gap-3">
+      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20l'essai%20gratuit%20de%2014%20jours%20pour%20mon%20restaurant" target="_blank" rel="noopener" class="btn-magnetic relative overflow-hidden group rounded-full bg-argile text-creme-pure px-4 py-2 text-xs font-mono font-medium uppercase tracking-wider shadow-lg flex items-center gap-2">
+        <span class="relative z-10 flex items-center gap-1.5">
+          <span>Essai 14j</span>
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </span>
+        <span class="btn-shimmer absolute inset-0 bg-argile-hover transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- B. HERO SECTION : LE PLAN D'OUVERTURE (100dvh) -->
+  <header id="hero" class="relative min-h-[100dvh] w-full flex items-end pb-16 md:pb-24 pt-32 overflow-hidden bg-charbon-pure">
+    <!-- Image de fond plein cadre (Ambiance Restaurant Moderne Contemporain) -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img src="hero-bg.jpg" alt="Restaurant contemporain haut de gamme avec luminaires chaleureux" class="hero-bg-img w-full h-full object-cover object-center scale-105 filter brightness-[0.82] contrast-110">
+      <!-- Gradient lourd Primaire-vers-Noir selon Preset A -->
+      <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon/75 to-mousse-deep/50 mix-blend-multiply"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon-pure/90 via-charbon-pure/40 to-transparent"></div>
+    </div>
+
+    <!-- Contenu poussé vers le tiers inférieur gauche -->
+    <div class="container mx-auto px-6 md:px-12 relative z-10 max-w-6xl">
+      <div class="max-w-3xl hero-stagger-group">
+        <!-- Badge Pillule Télémétrie -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-mousse/80 border border-white/10 backdrop-blur-md mb-6">
+          <span class="w-2 h-2 rounded-full bg-argile animate-ping"></span>
+          <span class="w-2 h-2 -ml-4 rounded-full bg-argile"></span>
+          <span class="text-xs font-mono tracking-wider uppercase text-creme-darker">SaaS WhatsApp • Afrique de l'Ouest</span>
+        </div>
+
+        <!-- Titre Hero selon le Pattern Preset A avec espacement aéré : [Nom concept] est le / [Mot puissant]. -->
+        <h1 class="text-creme-pure tracking-tight mb-8">
+          <span class="block text-4xl sm:text-6xl md:text-7xl font-sans font-extrabold uppercase tracking-tight text-creme-pure hero-title-sans mb-3 sm:mb-5">
+            Foodi est le
+          </span>
+          <span class="block text-6xl sm:text-8xl md:text-9xl font-serif italic font-normal text-argile hero-title-serif drop-shadow-md leading-[1.05]">
+            Moteur.
+          </span>
+        </h1>
+
+        <!-- Sous-titre & Positionnement de Marque : Les restaurants africains -->
+        <p class="text-base sm:text-lg md:text-xl text-creme-darker/90 font-sans font-light max-w-2xl leading-relaxed mb-8 hero-subtext">
+          L'instrument digital de restauration conçu pour les restaurants africains. Prenez vos commandes, encaissez instantanément par <span class="text-creme-pure font-medium underline decoration-argile/60">Wave & Orange Money à 0% de commission</span>, et pilotez votre cuisine même hors-ligne.
+        </p>
+
+        <!-- CTA Principal & Réassurance -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 hero-cta-wrap">
+          <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20lancer%20mon%20restaurant%20sur%20WhatsApp" target="_blank" rel="noopener" class="btn-magnetic group relative overflow-hidden rounded-2.5rem bg-argile text-creme-pure px-8 py-4 text-sm font-mono uppercase tracking-wider shadow-2xl flex items-center justify-center gap-3 w-full sm:w-auto">
+            <span class="relative z-10 flex items-center gap-2.5 font-semibold">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16C10.66 20.16 9.3 19.8 8.09 19.09L7.81 18.92L4.69 19.74L5.52 16.7L5.33 16.4C4.55 15.16 4.13 13.56 4.13 11.92C4.13 7.37 7.84 3.67 12.05 3.67Z"/></svg>
+              <span>Démarrer l'essai gratuit de 14 jours</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </span>
+            <span class="btn-shimmer absolute inset-0 bg-argile-hover transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
+          </a>
+
+          <!-- Badges de réassurance -->
+          <div class="flex items-center gap-3 text-xs font-mono text-creme-darker/80">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-argile" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Sans carte bancaire
+            </span>
+            <span class="w-1 h-1 rounded-full bg-white/20"></span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-argile" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Actif en 5 minutes
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicateur Scroll Discret -->
+    <div class="absolute bottom-6 right-8 hidden lg:flex items-center gap-3 text-xs font-mono text-creme-darker/60 uppercase tracking-widest z-10">
+      <span>Scroll pour explorer</span>
+      <div class="w-6 h-10 rounded-full border border-creme-darker/30 flex justify-center pt-2">
+        <span class="w-1 h-2 rounded-full bg-argile animate-bounce"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- C. FONCTIONNALITÉS : ARTEFACTS FONCTIONNELS INTERACTIFS -->
+  <section id="fonctionnalites" class="py-28 md:py-36 px-6 md:px-12 bg-creme relative">
+    <div class="container mx-auto max-w-6xl">
+      <!-- Section Header -->
+      <div class="mb-20 max-w-2xl">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">01 // Ingénierie Opérationnelle</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Trois artefacts logiciels calibrés pour votre cuisine
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Chaque carte est un instrument fonctionnel conçu pour éliminer la friction entre votre client affamé, votre ligne de cuisson et vos encaissements.
+        </p>
+      </div>
+
+      <!-- Grille des 3 Artefacts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- CARTE 1 : "MÉLANGEUR DIAGNOSTIQUE" (Argument 1 : Prise de commande 100% WhatsApp en 15s) -->
+        <div class="card-artefact bg-creme-pure rounded-3rem p-8 border border-mousse/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact A-01</span>
+              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-mono font-medium">15s Chrono</span>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-mousse-deep mb-2">Prise de Commande 100% WhatsApp</h3>
+            <p class="text-sm text-charbon/70 mb-8 leading-relaxed">
+              Vos clients commandent directement sur l'application qu'ils maîtrisent déjà, sans téléchargement d'application lourde.
+            </p>
+
+            <!-- Container du Mélangeur Diagnostique : 3 Cartes Cycliques Rebond Élastique -->
+            <div class="relative h-56 w-full mx-auto" id="diagnosticMixer">
+              <!-- Item 1 -->
+              <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-mousse text-creme-pure border border-white/10 shadow-lg transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="0">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono text-argile-light uppercase">Étape 01 // Choix Plat</span>
+                  <span class="text-xs">🐟 3 500 F</span>
+                </div>
+                <div class="font-bold text-base text-creme-pure">Thiéboudienne Royal Pêcheur</div>
+                <div class="text-xs text-creme-darker/80 mt-1">Sélectionné d'un simple clic sur le menu WhatsApp</div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-creme-darker text-charbon border border-mousse/15 shadow-md transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="1">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono text-argile uppercase">Étape 02 // Parsing IA</span>
+                  <span class="text-xs font-mono">Dakar • Almadies</span>
+                </div>
+                <div class="font-bold text-base text-mousse-deep">Extraction automatique d'adresse</div>
+                <div class="text-xs text-charbon/70 mt-1">Nom du client, repère et horaire validés sans faute</div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-argile text-creme-pure border border-white/20 shadow-md transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="2">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono text-creme-pure/80 uppercase">Étape 03 // Cuisine KDS</span>
+                  <span class="text-xs font-mono">#CMD-942</span>
+                </div>
+                <div class="font-bold text-base text-creme-pure">Ticket imprimé en cuisine</div>
+                <div class="text-xs text-creme-pure/90 mt-1">Transmis à l'équipe en 12.4 secondes réelles</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-mono text-charbon/60">
+            <span>Cycle automatique 3.0s</span>
+            <span class="text-argile font-medium">Rebond élastique</span>
+          </div>
+        </div>
+
+        <!-- CARTE 2 : "MACHINE À ÉCRIRE TÉLÉMÉTRIE" (Argument 2 : Encaissement Wave & Orange Money 0% commission) -->
+        <div class="card-artefact bg-charbon-pure text-creme-pure rounded-3rem p-8 border border-white/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact B-02</span>
+              <!-- Label Flux en Direct avec point pulsant -->
+              <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-argile/20 border border-argile/30 text-argile-light text-[11px] font-mono">
+                <span class="w-1.5 h-1.5 rounded-full bg-argile animate-ping"></span>
+                <span class="w-1.5 h-1.5 -ml-3.5 rounded-full bg-argile"></span>
+                <span>Flux en Direct</span>
+              </div>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-creme-pure mb-2">Encaissement Mobile Money 0%</h3>
+            <p class="text-sm text-creme-darker/70 mb-6 leading-relaxed">
+              Fini les 25% à 30% confisqués par les plateformes tierces. Vos fonds Wave et Orange Money arrivent directement sur votre solde.
+            </p>
+
+            <!-- Console Télémétrique Monospace Interactive -->
+            <div class="rounded-2rem bg-charbon-muted p-5 border border-white/10 font-mono text-xs shadow-inner min-h-[170px] flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] text-creme-darker/50 uppercase tracking-widest mb-3 flex items-center justify-between">
+                  <span>Télémétrie Passerelle API</span>
+                  <span class="text-green-400">● En ligne</span>
+                </div>
+                <!-- Zone de frappe caractère par caractère -->
+                <div class="text-creme-pure leading-relaxed min-h-[72px]" id="telemetryStream">
+                  <span id="telemetryText"></span><span class="telemetry-cursor inline-block w-2 h-4 bg-argile align-middle ml-1"></span>
+                </div>
+              </div>
+
+              <!-- Métriques en temps réel -->
+              <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/10 text-[11px]">
+                <div>
+                  <span class="text-creme-darker/60 block text-[9px] uppercase">Commission prélevée</span>
+                  <span class="text-argile font-bold font-mono">0.00 FCFA</span>
+                </div>
+                <div>
+                  <span class="text-creme-darker/60 block text-[9px] uppercase">Délai versement</span>
+                  <span class="text-green-400 font-bold font-mono">Immédiat (1s)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-creme-darker/60">
+            <span>Passerelles Wave & Orange Money</span>
+            <span class="text-argile font-medium">Zéro intermédiaire</span>
+          </div>
+        </div>
+
+        <!-- CARTE 3 : "PLANIFICATEUR PROTOCOLE CURSEUR" (Argument 3 : Mode hors-ligne 2G/SMS) -->
+        <div class="card-artefact bg-creme-pure rounded-3rem p-8 border border-mousse/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact C-03</span>
+              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-mono font-medium">2G & SMS Backup</span>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-mousse-deep mb-2">Résilience Hors-ligne 2G/SMS</h3>
+            <p class="text-sm text-charbon/70 mb-6 leading-relaxed">
+              Coupure de fibre ou réseau saturé le samedi soir ? Foodi bascule sur relais SMS et synchronise vos tickets sans interruption.
+            </p>
+
+            <!-- Grille Hebdomadaire L M M J V S D avec Curseur SVG Animé -->
+            <div class="rounded-2rem bg-creme p-4 border border-mousse/10 relative overflow-hidden" id="plannerGridContainer">
+              <div class="flex items-center justify-between mb-3 text-[11px] font-mono text-mousse">
+                <span class="font-semibold">Protocole Veille Réseau</span>
+                <span class="text-argile font-bold" id="plannerStatus">Actif</span>
+              </div>
+
+              <!-- Jours L M M J V S D -->
+              <div class="grid grid-cols-7 gap-1.5 mb-4 text-center text-xs font-mono">
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="L">L</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="M">M</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="Me">M</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="J">J</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="V">V</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="S">S</div>
+                <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="D">D</div>
+              </div>
+
+              <!-- Bouton Sauvegarder ciblé par le curseur -->
+              <div class="flex justify-end">
+                <button id="plannerSaveBtn" class="px-4 py-1.5 rounded-full bg-mousse text-creme-pure text-[11px] font-mono tracking-wider transition-all duration-200">
+                  Sauvegarder
+                </button>
+              </div>
+
+              <!-- Curseur SVG Animé qui se déplace, clique et active -->
+              <div id="simulatedCursor" class="absolute pointer-events-none transition-transform duration-500 ease-out z-20 top-8 left-8">
+                <svg class="w-6 h-6 text-argile drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M4 0l16 12.279-6.951 1.17 4.325 8.817-3.596 1.734-4.35-8.879-5.428 5.428z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-mono text-charbon/60">
+            <span>Redondance opérateur locale</span>
+            <span class="text-argile font-medium">99.98% uptime</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉMONSTRATION INTERFACE LIVE WHATSAPP -->
+  <section id="demo" class="py-24 md:py-36 px-6 md:px-12 bg-creme-pure border-y border-mousse/10 relative overflow-hidden">
+    <div class="container mx-auto max-w-6xl relative z-10">
+      
+      <!-- En-tête de section -->
+      <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">01.5 // Démonstration En Direct</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Voyez comment vos clients commandent en 30 secondes
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Aucune application lourde à télécharger. L'intégralité du tunnel de commande et d'encaissement se déroule directement dans l'application que vos clients utilisent déjà tous les jours : <span class="font-semibold text-mousse-deep">WhatsApp</span>.
+        </p>
+      </div>
+
+      <!-- Grille Présentation : Smartphone Mockup avec Vidéo Animée 12s à gauche + Étapes interactives à droite -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Colonne Smartphone Mockup (5 colonnes sur desktop) -->
+        <div class="lg:col-span-5 flex flex-col items-center relative">
+          <!-- Switcher Vidéo Animée (12s) / Capture Réelle -->
+          <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-creme border border-mousse/15 font-mono text-[11px] mb-6 shadow-sm relative z-20">
+            <button id="demoModeVideo" type="button" class="px-4 py-1.5 rounded-full font-bold transition-all bg-mousse text-creme-pure shadow-md flex items-center gap-1.5">
+              <span>▶</span>
+              <span>Vidéo Animée (12s)</span>
+            </button>
+            <button id="demoModeCapture" type="button" class="px-4 py-1.5 rounded-full font-bold transition-all text-charbon/70 hover:text-charbon flex items-center gap-1.5">
+              <span>📱</span>
+              <span>Capture Réelle</span>
+            </button>
+          </div>
+
+          <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+            <!-- Aura lumineuse en arrière-plan du téléphone -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-mousse/20 via-argile/25 to-transparent rounded-full filter blur-3xl opacity-70 pointer-events-none"></div>
+
+            <!-- Châssis Smartphone -->
+            <div class="relative w-full rounded-[3rem] p-3 bg-charbon-pure border-4 border-charbon-muted shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)]">
+              <!-- Encoche supérieure -->
+              <div class="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-4 bg-charbon-muted rounded-full z-30 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-charbon-pure mr-2"></span>
+                <span class="w-8 h-1.5 rounded-full bg-charbon-pure"></span>
+              </div>
+
+              <!-- MODE 1 : ANIMATION VIDÉO COURTE DURÉE (12 SECONDES) -->
+              <div id="demoVideoContainer" class="relative overflow-hidden rounded-[2.4rem] bg-[#0B141A] h-[530px] flex flex-col justify-between text-creme-pure select-none">
+                <!-- En-tête WhatsApp Business fixe -->
+                <div class="pt-9 pb-3 px-4 bg-[#1F2C34] border-b border-white/10 flex items-center justify-between z-20">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-sm">🍲</div>
+                    <div>
+                      <div class="text-xs font-display font-bold text-white leading-tight">Foodi Bot • Tantie Awa</div>
+                      <div class="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>En ligne • 12s Démo</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-argile/25 border border-argile/40 text-[9px] font-mono uppercase tracking-wider text-argile-light font-bold">
+                    VIDÉO
+                  </span>
+                </div>
+
+                <!-- Scènes animées (0s à 12s) -->
+                <div class="relative flex-1 overflow-hidden p-4 bg-[#0B141A]">
+                  <!-- SCÈNE 1 (00-03s) : Commande WhatsApp -->
+                  <div class="demo-video-scene is-active p-4 flex flex-col justify-center gap-3" data-scene="0">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 mb-1">01 // Commande WhatsApp</div>
+                    <!-- Bulle Bot -->
+                    <div class="scene-anim-1 rounded-2xl rounded-tl-sm bg-[#202C33] p-3 border border-white/10 shadow-lg max-w-[92%]">
+                      <div class="text-[11px] font-semibold text-emerald-300 mb-2">Menu du jour disponible :</div>
+                      <div class="space-y-1.5 text-[11px] font-mono">
+                        <div class="flex justify-between items-center bg-black/25 px-2.5 py-1.5 rounded-lg border border-argile/50 relative">
+                          <span>🍗 Alloco Poulet Braisé</span>
+                          <span class="text-amber-300 font-bold">3 000 F</span>
+                          <span class="tap-ripple absolute right-6 w-5 h-5 rounded-full bg-argile/60 pointer-events-none"></span>
+                        </div>
+                        <div class="flex justify-between items-center bg-black/20 px-2.5 py-1.5 rounded-lg text-white/75">
+                          <span>🥤 Jus de Bissap 50cl</span>
+                          <span class="text-amber-300 font-bold">500 F</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Réponse Client -->
+                    <div class="scene-anim-2 self-end rounded-2xl rounded-tr-sm bg-[#005C4B] p-3 shadow-lg max-w-[85%] text-[11px]">
+                      <p class="font-medium text-white">1× Alloco Poulet Braisé + 1× Bissap. Livraison Plateau.</p>
+                      <span class="text-[9px] text-white/60 block text-right mt-1">12:45 ✓✓</span>
+                    </div>
+                    <!-- Résumé auto -->
+                    <div class="scene-anim-3 rounded-xl bg-mousse/90 border border-emerald-400/30 px-3 py-2 text-[11px] font-mono text-emerald-200 flex items-center justify-between">
+                      <span>✓ Panier validé en 12s</span>
+                      <span class="font-bold text-white">3 500 F</span>
+                    </div>
+                  </div>
+
+                  <!-- SCÈNE 2 (03-06s) : Paiement Wave & OM 0% -->
+                  <div class="demo-video-scene p-4 flex flex-col justify-center gap-3" data-scene="1">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1">02 // Paiement Mobile Money 0%</div>
+                    <div class="scene-anim-1 rounded-2xl bg-[#16222A] p-4 border border-sky-400/30 shadow-xl">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-white/70">Total à régler</span>
+                        <span class="text-lg font-display font-extrabold text-white">3 500 FCFA</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2">
+                        <div class="relative rounded-xl bg-sky-500/20 border-2 border-sky-400 px-3 py-2.5 text-center">
+                          <div class="text-sm mb-0.5">🌊</div>
+                          <div class="text-[11px] font-mono font-bold text-sky-300">Wave 1-Clic</div>
+                          <span class="tap-ripple absolute inset-0 rounded-xl border-2 border-sky-300 pointer-events-none"></span>
+                        </div>
+                        <div class="rounded-xl bg-orange-500/15 border border-orange-400/30 px-3 py-2.5 text-center opacity-75">
+                          <div class="text-sm mb-0.5">🟠</div>
+                          <div class="text-[11px] font-mono font-bold text-orange-300">Orange Money</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="scene-anim-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-3.5 text-center shadow-lg">
+                      <div class="text-emerald-300 font-display font-bold text-sm">✓ Paiement Wave Confirmé</div>
+                      <div class="text-[11px] font-mono text-white/85 mt-0.5">3 500 F reçus directement • 0% commission</div>
+                    </div>
+                    <div class="scene-anim-3 text-center text-[10px] font-mono text-emerald-300/80">
+                      ⚡ Rapprochement API instantané (0.8s)
+                    </div>
+                  </div>
+
+                  <!-- SCÈNE 3 (06-09s) : Ticket Cuisine & Hors-Ligne -->
+                  <div class="demo-video-scene p-4 flex flex-col justify-center gap-3" data-scene="2">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-argile-light mb-1">03 // Cuisine KDS & Relais 2G</div>
+                    <div class="scene-anim-1 rounded-2xl bg-creme text-charbon p-4 shadow-xl border-l-4 border-argile">
+                      <div class="flex items-center justify-between border-b border-charbon/10 pb-2 mb-2">
+                        <span class="font-mono font-bold text-xs text-mousse-deep">TICKET #CMD-482</span>
+                        <span class="px-2 py-0.5 rounded-full bg-argile text-white text-[9px] font-mono font-bold">EN CUISSON</span>
+                      </div>
+                      <div class="text-xs font-bold text-charbon mb-1">1× Alloco Poulet Braisé</div>
+                      <div class="text-xs text-charbon/75 mb-3">1× Jus de Bissap Frais (50cl)</div>
+                      <div class="w-full h-2 rounded-full bg-charbon/10 overflow-hidden">
+                        <div class="h-full bg-argile rounded-full w-4/5 animate-pulse"></div>
+                      </div>
+                      <div class="flex justify-between text-[10px] font-mono text-charbon/60 mt-1.5">
+                        <span>Payé Wave ✓</span>
+                        <span class="text-mousse font-bold">Prêt dans 11 min</span>
+                      </div>
+                    </div>
+                    <div class="scene-anim-2 rounded-xl bg-mousse-deep border border-emerald-400/30 p-3 flex items-center gap-2.5 text-[11px] font-mono">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></span>
+                      <span class="text-emerald-200">Relais SMS/USSD actif même sans 4G</span>
+                    </div>
+                  </div>
+
+                  <!-- SCÈNE 4 (09-12s) : Livraison & Satisfaction -->
+                  <div class="demo-video-scene p-3.5 flex flex-col justify-between gap-2.5" data-scene="3">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">04 // Livré Chaud & Client Ravi</div>
+                    <div class="scene-anim-1 relative flex-1 rounded-2xl overflow-hidden border border-white/15 shadow-xl min-h-[210px]">
+                      <img src="images/client-1.jpg" alt="Cliente souriante avec son plat chaud livré via Foodi" class="ken-burns-img w-full h-full object-cover">
+                      <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-transparent to-transparent"></div>
+                      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                        <div>
+                          <div class="text-xs font-display font-bold text-white">« Chaud et délicieux ! »</div>
+                          <div class="text-[10px] font-mono text-amber-300">★★★★★ Service 5/5</div>
+                        </div>
+                        <span class="px-2 py-1 rounded-full bg-emerald-500 text-charbon-pure text-[9px] font-mono font-bold uppercase">Livré 14 min</span>
+                      </div>
+                    </div>
+                    <div class="scene-anim-2 rounded-xl bg-[#1F2C34] px-3 py-2 border border-white/10 flex items-center justify-between text-[11px] font-mono">
+                      <span class="rider-motion inline-block">🛵 Salif • Livraison terminée</span>
+                      <span class="text-emerald-400 font-bold">+3 500 F</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barre de Contrôle Lecteur Vidéo -->
+                <div class="px-4 pt-2.5 pb-4 bg-[#161F25] border-t border-white/10 z-20 space-y-2.5">
+                  <!-- Boutons chapitres 4 scènes -->
+                  <div class="grid grid-cols-4 gap-1 text-[9px] font-mono">
+                    <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-argile text-creme-pure">01 Menu</button>
+                    <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-white/10 text-creme-darker/60">02 Wave</button>
+                    <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-white/10 text-creme-darker/60">03 KDS</button>
+                    <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-white/10 text-creme-darker/60">04 Livré</button>
+                  </div>
+
+                  <!-- Barre de progression continue -->
+                  <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div id="demoProgressBar" class="h-full bg-argile rounded-full transition-none" style="width: 0%;"></div>
+                  </div>
+
+                  <!-- Contrôles Lecture / Pause / Rejouer + Timecode -->
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <div class="flex items-center gap-2">
+                      <button id="demoPlayPauseBtn" type="button" aria-label="Lire ou mettre en pause la vidéo" class="w-7 h-7 rounded-full bg-argile hover:bg-argile-hover text-white flex items-center justify-center transition-colors">
+                        <svg id="demoPlayIcon" class="w-3.5 h-3.5 hidden fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="demoPauseIcon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                      </button>
+                      <button id="demoReplayBtn" type="button" aria-label="Rejouer la vidéo" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-creme-pure flex items-center justify-center transition-colors text-xs" title="Rejouer">
+                        ↺
+                      </button>
+                    </div>
+                    <span id="demoTimecode" class="text-creme-darker/80">00:00 / 00:12</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MODE 2 : CAPTURE ÉCRAN RÉELLE (Caché par défaut) -->
+              <div id="demoCaptureContainer" class="hidden relative overflow-hidden rounded-[2.4rem] bg-charbon-pure">
+                <img src="foodi-interface.jpg" alt="Capture d'écran de l'interface Foodi Bot WhatsApp avec commande de plat et paiement Wave" class="w-full h-auto object-cover block">
+              </div>
+            </div>
+
+            <!-- Badge flottant 1 : Paiement Wave Réussi -->
+            <div class="absolute -bottom-4 -left-3 sm:-left-6 px-4 py-2.5 rounded-2rem bg-charbon-pure/95 text-creme-pure border border-white/15 backdrop-blur-md shadow-2xl flex items-center gap-3 z-30">
+              <div class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs">
+                🌊
+              </div>
+              <div class="text-left font-mono">
+                <span class="text-[10px] text-creme-darker/70 block uppercase tracking-wider">Passerelle 0%</span>
+                <span class="text-xs font-bold text-creme-pure">Wave & OM Validés</span>
+              </div>
+            </div>
+
+            <!-- Badge flottant 2 : Mode Hors-Ligne -->
+            <div class="absolute -top-3 -right-2 sm:-right-4 px-3.5 py-2 rounded-full bg-mousse-deep/95 text-creme-pure border border-white/15 backdrop-blur-md shadow-xl flex items-center gap-2 z-30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="w-2 h-2 -ml-4 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] font-mono text-emerald-300 font-semibold uppercase tracking-wider">100% Hors-Ligne</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Étapes du Parcours Client (7 colonnes sur desktop, cliquables pour piloter la vidéo) -->
+        <div class="lg:col-span-7 space-y-5">
+          
+          <!-- Étape 1 -->
+          <div class="demo-step-card is-step-active p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+              01
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+                Menu automatique & Sélection en 1 clic
+              </h4>
+              <p class="text-sm text-charbon/75 font-light leading-relaxed">
+                Le client consulte les plats du jour avec prix nets (ex : <em>Alloco Poulet Braisé</em> à 3 000 F, <em>Tchêp Diaga Royal</em> à 3 500 F, <em>Jus de Bissap</em> à 500 F) et compose son panier sans friction.
+              </p>
+            </div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-argile text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+              02
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+                Récapitulatif transparent avec livraison
+              </h4>
+              <p class="text-sm text-charbon/75 font-light leading-relaxed">
+                Foodi extrait l'adresse exacte, calcule automatiquement le total avec les frais de livraison (+500 F). Le ticket est généré sans discussion interminable ni malentendu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+              03
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+                Encaissement instantané Wave, Orange Money ou Cash
+              </h4>
+              <p class="text-sm text-charbon/75 font-light leading-relaxed">
+                Le client clique sur son moyen de paiement préféré. Vos fonds arrivent directement sur votre compte Mobile Money, <span class="font-bold text-argile">avec 0% de commission prélevée</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Étape 4 -->
+          <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-charbon text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+              04
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+                Relais SMS & Assignation livreur immédiate
+              </h4>
+              <p class="text-sm text-charbon/75 font-light leading-relaxed">
+                Le coursier (ex : <em>Salif</em>) reçoit la feuille de route WhatsApp. En cas de coupure réseau ou d'internet instable, la commande est sécurisée par relais SMS/USSD.
+              </p>
+            </div>
+          </div>
+
+          <!-- Call to action sous les étapes -->
+          <div class="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20tester%20la%20démonstration%20en%20direct" target="_blank" rel="noopener" class="btn-magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full bg-mousse text-creme-pure font-mono text-xs uppercase font-bold tracking-wider shadow-lg hover:bg-mousse-deep transition-colors">
+              <span>Tester la démo sur WhatsApp</span>
+              <svg class="w-4 h-4 text-argile" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <span class="text-xs font-mono text-charbon/60">
+              ⚡ Cliquez sur une étape pour voir la scène vidéo
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- D. PHILOSOPHIE : LA RÉVOLUTION WHATSAPP RESTAURATION -->
+  <section id="philosophie" class="py-28 md:py-40 px-6 md:px-12 bg-charbon-pure text-creme-pure relative overflow-hidden">
+    <!-- Image texture organique Unsplash en parallaxe à faible opacité -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=2000&q=80" alt="Texture organique mousse végétale" class="manifesto-bg-img w-full h-full object-cover opacity-15 filter grayscale contrast-125">
+      <div class="absolute inset-0 bg-gradient-to-b from-charbon-pure via-transparent to-charbon-pure"></div>
+    </div>
+
+    <div class="container mx-auto max-w-6xl relative z-10 text-center">
+      
+      <!-- En-tête de section avec typographie nette et moderne -->
+      <div class="max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono tracking-widest uppercase text-emerald-400 font-semibold block mb-4">
+          LA RÉVOLUTION WHATSAPP RESTAURATION
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-creme-pure leading-tight mb-5">
+          Pourquoi les restaurateurs d'Afrique de l'Ouest choisissent Foodi
+        </h2>
+        <p class="text-base sm:text-lg text-creme-darker/80 font-sans font-light leading-relaxed max-w-2xl mx-auto">
+          Vous perdez chaque jour des milliers de francs CFA en temps perdu, mauvaises commandes et clients qui abandonnent sur WhatsApp.
+        </p>
+      </div>
+
+      <!-- Grille Comparative 1:1 tirée de la capture : Sans Foodi vs Avec Foodi -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch mb-20 text-left">
+        
+        <!-- CARTE 1 : SANS FOODI (Méthode manuelle) -->
+        <div class="manifesto-fade manifesto-part-1 rounded-3rem p-7 sm:p-10 bg-charbon-muted/70 border border-red-500/25 shadow-2xl relative flex flex-col justify-between backdrop-blur-md">
+          <div>
+            <!-- Badge statut rouge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono font-semibold tracking-wider mb-8">
+              <span>✕</span>
+              <span>Sans Foodi (Méthode manuelle)</span>
+            </div>
+
+            <!-- Liste des 5 frictions -->
+            <div class="space-y-6">
+              
+              <!-- Point 1 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                  <span class="mt-0.5 text-base flex-shrink-0">✕</span>
+                  <span>Clients qui attendent 30 min votre réponse :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/70 pl-6 font-light leading-relaxed">
+                  Pendant le coup de feu en cuisine, vos messages s'accumulent et les clients affamés partent commander ailleurs.
+                </p>
+              </div>
+
+              <!-- Point 2 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                  <span class="mt-0.5 text-base flex-shrink-0">✕</span>
+                  <span>Erreurs de plats et d'adresses :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/70 pl-6 font-light leading-relaxed">
+                  Les audios WhatsApp flous et les captures de menu illisibles causent des retours de plats et des pertes directes.
+                </p>
+              </div>
+
+              <!-- Point 3 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                  <span class="mt-0.5 text-base flex-shrink-0">✕</span>
+                  <span>Fausses preuves de virement Mobile Money :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/70 pl-6 font-light leading-relaxed">
+                  Vérifier chaque capture d'écran Wave ou Orange Money fait perdre du temps et crée des arnaques fréquentes.
+                </p>
+              </div>
+
+              <!-- Point 4 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                  <span class="mt-0.5 text-base flex-shrink-0">✕</span>
+                  <span>Livreurs perdus ou injoignables :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/70 pl-6 font-light leading-relaxed">
+                  Vous devez réécrire manuellement le numéro du client et l'adresse à chaque coursier, source de retards continus.
+                </p>
+              </div>
+
+              <!-- Point 5 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                  <span class="mt-0.5 text-base flex-shrink-0">✕</span>
+                  <span>Coupure internet = Restaurant paralysé :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/70 pl-6 font-light leading-relaxed">
+                  Dès que la connexion 4G saute en cuisine, vous ne pouvez plus rien faire et vos commandes s'arrêtent net.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-mono text-red-400/80">
+            Pertes estimées : 15% à 25% de votre chiffre d'affaires
+          </div>
+        </div>
+
+        <!-- CARTE 2 : AVEC FOODI (100% Automatisé) -->
+        <div class="manifesto-fade manifesto-part-2 rounded-3rem p-7 sm:p-10 bg-mousse-deep/90 border-2 border-emerald-500/40 shadow-[0_20px_50px_rgba(37,211,102,0.12)] relative flex flex-col justify-between backdrop-blur-md hover:border-emerald-500/70 transition-all">
+          
+          <!-- Lueur verte subtile en arrière-plan -->
+          <div class="absolute -inset-1 bg-emerald-500/10 rounded-3rem filter blur-xl pointer-events-none -z-10"></div>
+
+          <div>
+            <!-- Badge statut vert -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold tracking-wider mb-8 shadow-sm">
+              <span class="text-emerald-400">✓</span>
+              <span>Avec Foodi (100% Automatisé)</span>
+            </div>
+
+            <!-- Liste des 5 bénéfices -->
+            <div class="space-y-6">
+              
+              <!-- Point 1 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                  <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
+                  <span>Réponse instantanée 24h/24 & 7j/7 :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/80 pl-6 font-light leading-relaxed">
+                  Prise en charge immédiate en moins de 3 secondes dès le premier message WhatsApp. Zéro client perdu.
+                </p>
+              </div>
+
+              <!-- Point 2 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                  <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
+                  <span>Catalogue visuel interactif sans data lourde :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/80 pl-6 font-light leading-relaxed">
+                  Le client choisit ses suppléments (piment, allocos, boisson) sans surcharger son téléphone.
+                </p>
+              </div>
+
+              <!-- Point 3 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                  <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
+                  <span>Validation automatique des paiements :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/80 pl-6 font-light leading-relaxed">
+                  L'encaissement Wave et Orange Money est vérifié instantanément avant l'envoi en cuisine (0% commission).
+                </p>
+              </div>
+
+              <!-- Point 4 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                  <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
+                  <span>Assignation livreur en 1 clic :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/80 pl-6 font-light leading-relaxed">
+                  Votre livreur reçoit une fiche de course pré-remplie avec le contact client et le lien GPS.
+                </p>
+              </div>
+
+              <!-- Point 5 -->
+              <div class="space-y-1">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                  <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
+                  <span>Mode 100% Hors-Ligne (Breveté) :</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creme-darker/80 pl-6 font-light leading-relaxed">
+                  Continuez à enregistrer vos commandes et imprimer vos tickets même en panne de réseau complet.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-mono text-emerald-400 flex items-center justify-between">
+            <span>Gain de productivité : +40%</span>
+            <span class="font-bold">Zéro commande ratée</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Statistiques d'Impact -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-white/10 text-center">
+        <div>
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-argile mb-1">1 450+</div>
+          <div class="text-xs font-mono text-creme-darker/70 uppercase">Cuisines Actives</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-creme-pure mb-1">0%</div>
+          <div class="text-xs font-mono text-creme-darker/70 uppercase">Commission sur Ventes</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-argile mb-1">12.4s</div>
+          <div class="text-xs font-mono text-creme-darker/70 uppercase">Temps Commande Moyen</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-creme-pure mb-1">100%</div>
+          <div class="text-xs font-mono text-creme-darker/70 uppercase">Restaurants Africains</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- D2. ARCHITECTURE DOUBLE FLUX : CLIENT PHYSIQUE (SALLE/CUISINE/CAISSE) & CLIENT VIRTUEL (LOCALITÉ) -->
+  <section id="double-flux" class="py-24 md:py-36 px-6 md:px-12 bg-creme relative overflow-hidden border-t border-mousse/10">
+    <div class="container mx-auto max-w-6xl relative z-10">
+      <!-- En-tête de section -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">02.5 // Solution Tout Type de Restaurant</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Client Physique sur place ou Client Virtuel par zone : un seul moteur
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Foodi unifie la gestion en salle (QR Menu, écran cuisine et caisse synchronisés) et la livraison à distance optimisée par localité de restaurant et de livreur.
+        </p>
+      </div>
+
+      <!-- Grille 2 Piliers -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+        <!-- PILIER 1 : CLIENT PHYSIQUE (SCAN QR -> ÉCRAN CUISINE + CAISSE -> FACTURE CLIENT) -->
+        <div class="rounded-3rem p-7 sm:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-mousse/10 text-mousse text-xs font-mono font-bold uppercase tracking-wider">
+                01 // Client Physique (Sur Place)
+              </span>
+              <span class="text-xs font-mono text-argile font-semibold">QR Menu → Cuisine + Caisse</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-3">
+              Scan sur table, cuisine &amp; caisse synchronisées
+            </h3>
+            <p class="text-sm text-charbon/75 font-light leading-relaxed mb-6">
+              En salle ou au comptoir, le client scanne le code de menu, choisit ses plats et déclenche instantanément la préparation en cuisine et la facturation en caisse.
+            </p>
+
+            <!-- Étapes du flux physique -->
+            <div class="space-y-3.5 mb-7 text-xs sm:text-sm">
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
+                <span class="w-6 h-6 rounded-full bg-mousse text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <div>
+                  <span class="font-display font-bold text-mousse-deep block">Scan du QR Code Menu</span>
+                  <span class="text-charbon/70 font-light">Le client physique consulte les plats disponibles et valide sa commande sans attendre un serveur.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
+                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <div>
+                  <span class="font-display font-bold text-mousse-deep block">Double réception simultanée : Cuisine &amp; Caisse</span>
+                  <span class="text-charbon/70 font-light">Le cuisinier voit les plats sur son écran cuisine (KDS) pendant que la caisse reçoit le ticket pour facturer directement.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
+                <span class="w-6 h-6 rounded-full bg-charbon text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <div>
+                  <span class="font-display font-bold text-mousse-deep block">Facture &amp; prix envoyés au client</span>
+                  <span class="text-charbon/70 font-light">Le client reçoit automatiquement sa note détaillée et le prix exact à régler.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Simulateur Interactif Salle : Cuisine + Caisse + Client -->
+          <div class="rounded-2rem bg-charbon-pure text-creme-pure p-5 border border-white/10 shadow-inner">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-argile-light font-semibold">Simulation Synchro Temps Réel</span>
+              <button id="simulateTableBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-argile hover:bg-argile-hover text-creme-pure text-[11px] font-mono font-bold transition-transform active:scale-95">
+                Simuler Scan Table
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-mono" id="tableSyncScreens">
+              <div class="rounded-xl bg-charbon-muted p-3 border border-white/10">
+                <span class="text-emerald-400 block text-[10px] uppercase mb-1">👨‍🍳 Écran Cuisine</span>
+                <div class="font-bold text-white" id="simKitchenOrder">#TAB-04 • En file</div>
+                <div class="text-creme-darker/70 mt-0.5" id="simKitchenDish">2× Poulet Yassa</div>
+              </div>
+              <div class="rounded-xl bg-charbon-muted p-3 border border-white/10">
+                <span class="text-amber-300 block text-[10px] uppercase mb-1">🧾 Écran Caisse</span>
+                <div class="font-bold text-white" id="simPosStatus">Facture générée</div>
+                <div class="text-creme-darker/70 mt-0.5" id="simPosTotal">Total : 7 000 FCFA</div>
+              </div>
+              <div class="rounded-xl bg-mousse-deep p-3 border border-emerald-400/30">
+                <span class="text-sky-300 block text-[10px] uppercase mb-1">📱 Reçu Client</span>
+                <div class="font-bold text-white" id="simClientMsg">Prix reçu ✓</div>
+                <div class="text-emerald-300 mt-0.5" id="simClientPrice">7 000 F (Wave/Cash)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILIER 2 : CLIENT VIRTUEL (COMMANDE À DISTANCE & ROUTAGE PAR LOCALITÉ) -->
+        <div class="rounded-3rem p-7 sm:p-10 bg-mousse text-creme-pure border border-white/10 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-argile/25 border border-argile/40 text-argile-light text-xs font-mono font-bold uppercase tracking-wider">
+                02 // Client Virtuel (À Distance)
+              </span>
+              <span class="text-xs font-mono text-emerald-300 font-semibold">Zone → Resto + Livreur Local</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-creme-pure mb-3">
+              Chaque localité reliée à son restaurant &amp; son livreur
+            </h3>
+            <p class="text-sm text-creme-darker/80 font-light leading-relaxed mb-6">
+              Le client à distance commande en toute simplicité. Foodi oriente automatiquement la commande vers un restaurant partenaire de sa localité et un livreur affecté à cette zone.
+            </p>
+
+            <!-- Étapes du flux virtuel -->
+            <div class="space-y-3.5 mb-7 text-xs sm:text-sm">
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
+                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <div>
+                  <span class="font-display font-bold text-creme-pure block">Sélection de la localité du client</span>
+                  <span class="text-creme-darker/75 font-light">Le client choisit son quartier ou partage sa position WhatsApp en un clic.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
+                <span class="w-6 h-6 rounded-full bg-emerald-500 text-charbon-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <div>
+                  <span class="font-display font-bold text-creme-pure block">Matching avec le restaurant de la zone</span>
+                  <span class="text-creme-darker/75 font-light">Le plat est préparé par un restaurant partenaire situé dans la même localité pour arriver chaud.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
+                <span class="w-6 h-6 rounded-full bg-creme-pure text-mousse-deep font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <div>
+                  <span class="font-display font-bold text-creme-pure block">Dispatch au livreur de cette localité</span>
+                  <span class="text-creme-darker/75 font-light">Un coursier dédié au secteur récupère le colis et livre rapidement sans se perdre.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sélecteur Interactif par Localité -->
+          <div class="rounded-2rem bg-mousse-deep p-5 border border-white/10 shadow-inner">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-creme-darker/70 mb-3">
+              Testez le routage automatique par localité :
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4" id="localityButtons">
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-argile text-creme-pure shadow-md" data-zone="plateau">Plateau</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="almadies">Almadies</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="mermoz">Mermoz</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="parcelles">Parcelles</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] font-mono">
+              <div class="rounded-xl bg-charbon-pure/60 p-3 border border-white/10">
+                <span class="text-argile-light block text-[10px] uppercase mb-1">🍽️ Restaurant de la zone</span>
+                <div class="font-bold text-white" id="zoneRestoName">Le Palais du Thiéboudienne</div>
+                <div class="text-creme-darker/70 mt-0.5" id="zoneRestoDist">Secteur Plateau • à 450 m</div>
+              </div>
+              <div class="rounded-xl bg-charbon-pure/60 p-3 border border-emerald-400/25">
+                <span class="text-emerald-400 block text-[10px] uppercase mb-1">🛵 Livreur de la localité</span>
+                <div class="font-bold text-white" id="zoneRiderName">Salif Diop • Brigade Plateau</div>
+                <div class="text-emerald-300 mt-0.5" id="zoneRiderEta">Livraison estimée : 11 min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- E. PROTOCOLE : ARCHIVE EMPILÉE STICKY (3 cartes plein écran avec animations uniques) -->
+  <section id="protocole" class="bg-creme-surface py-28 md:py-36 px-6 md:px-12 relative">
+    <div class="container mx-auto max-w-5xl">
+      <!-- Section Header -->
+      <div class="mb-16 text-center max-w-2xl mx-auto">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">03 // Architecture Système</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Le Protocole d'Exécution en 3 Paliers
+        </h2>
+        <p class="text-base text-charbon/75 font-light">
+          Comment Foodi orchestre chaque commande depuis le premier message WhatsApp jusqu'au départ du coursier.
+        </p>
+      </div>
+
+      <!-- Conteneur des Cartes Sticky Empilées -->
+      <div class="protocol-stack-container space-y-12 relative" id="protocolStack">
+
+        <!-- CARTE PROTOCOLE 01 : Client Physique -> Scan QR + Synchro Cuisine & Caisse (Animation Anneaux Concentriques) -->
+        <div class="protocol-card rounded-3rem p-8 md:p-12 bg-creme-pure border border-mousse/15 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="1">
+          <div class="max-w-lg">
+            <span class="text-sm font-mono text-argile font-bold tracking-widest uppercase block mb-3">Palier // 01</span>
+            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-mousse-deep mb-4">
+              Scan QR Menu, Écran Cuisine &amp; Caisse en Direct
+            </h3>
+            <p class="text-base text-charbon/80 leading-relaxed mb-6 font-light">
+              Le client physique scanne le code de menu pour choisir son plat, ou commande sur WhatsApp. Instantanément, le cuisinier reçoit le plat sur l'écran cuisine (KDS) tandis que la caisse reçoit le ticket pour facturer directement.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-mono text-mousse">
+              <span class="px-3 py-1 rounded-full bg-mousse/10 font-semibold">● Synchro Salle &amp; Cuisine</span>
+              <span>Aucun intermédiaire</span>
+            </div>
+          </div>
+
+          <!-- Canvas / SVG Animation 1 : Anneaux Concentriques Orbitaux en Rotation Continue -->
+          <div class="w-56 h-56 md:w-64 md:h-64 flex items-center justify-center relative flex-shrink-0">
+            <svg class="w-full h-full animate-[spin_20s_linear_infinite]" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="85" fill="none" stroke="#2E4036" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.4"/>
+              <circle cx="100" cy="100" r="65" fill="none" stroke="#CC5833" stroke-width="2" stroke-dasharray="8 6"/>
+              <circle cx="100" cy="100" r="45" fill="none" stroke="#2E4036" stroke-width="1.5"/>
+              <circle cx="100" cy="100" r="25" fill="#2E4036" opacity="0.15"/>
+              <circle cx="100" cy="100" r="10" fill="#CC5833"/>
+            </svg>
+            <div class="absolute text-center font-mono text-[10px] text-mousse font-bold uppercase tracking-wider">
+              WHATSAPP<br>INGESTION
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE PROTOCOLE 02 : Facturation Caisse & Validation Wave/OM (Animation Scanner Laser) -->
+        <div class="protocol-card rounded-3rem p-8 md:p-12 bg-mousse text-creme-pure border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="2">
+          <div class="max-w-lg">
+            <span class="text-sm font-mono text-argile-light font-bold tracking-widest uppercase block mb-3">Palier // 02</span>
+            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-creme-pure mb-4">
+              Facture Client &amp; Paiement Wave / Orange Money
+            </h3>
+            <p class="text-base text-creme-darker/90 leading-relaxed mb-6 font-light">
+              La caisse édite la facture et transmet automatiquement au client le détail et le prix exact de sa commande. Le règlement par Wave, Orange Money ou espèces est validé en temps réel à 0% de commission.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-mono text-creme-darker">
+              <span class="px-3 py-1 rounded-full bg-white/10 font-semibold text-argile-light">● Facturation Directe</span>
+              <span>Prix &amp; reçu envoyés au client</span>
+            </div>
+          </div>
+
+          <!-- Canvas / SVG Animation 2 : Ligne Laser de Balayage sur Matrice de Cellules -->
+          <div class="w-56 h-56 md:w-64 md:h-64 rounded-2rem bg-mousse-deep border border-white/10 p-5 flex flex-col justify-between relative overflow-hidden flex-shrink-0">
+            <!-- Grille de cellules -->
+            <div class="grid grid-cols-4 gap-2 w-full h-full opacity-60">
+              <div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div>
+              <div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div>
+              <div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div>
+              <div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div><div class="rounded bg-white/10"></div>
+            </div>
+            <!-- Ligne Laser Animée de Balayage Horizontal -->
+            <div class="protocol-laser-bar absolute left-0 right-0 h-1 bg-argile shadow-[0_0_15px_#CC5833]"></div>
+            <div class="text-[10px] font-mono text-creme-pure/60 uppercase tracking-widest text-center mt-2 z-10">
+              Passerelle Rapprochement
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE PROTOCOLE 03 : Routage Localité (Restaurant + Livreur de zone) & Mode Hors-ligne -->
+        <div class="protocol-card rounded-3rem p-8 md:p-12 bg-charbon-pure text-creme-pure border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="3">
+          <div class="max-w-lg">
+            <span class="text-sm font-mono text-argile font-bold tracking-widest uppercase block mb-3">Palier // 03</span>
+            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-creme-pure mb-4">
+              Livraison par Localité &amp; Redondance SMS
+            </h3>
+            <p class="text-base text-creme-darker/90 leading-relaxed mb-6 font-light">
+              Pour les clients virtuels à distance, Foodi attribue automatiquement un restaurant et un livreur de sa localité pour une livraison rapide et fiable. En cas de coupure internet, le relais SMS/2G prend le relais sans perte de commande.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-mono text-creme-darker">
+              <span class="px-3 py-1 rounded-full bg-argile/20 text-argile font-semibold">● Restaurant &amp; Livreur de Zone</span>
+              <span>Zéro commande perdue</span>
+            </div>
+          </div>
+
+          <!-- Canvas / SVG Animation 3 : Tracé d'Onde ECG Pulsant (stroke-dashoffset) -->
+          <div class="w-56 h-56 md:w-64 md:h-64 rounded-2rem bg-charbon-muted border border-white/10 p-5 flex flex-col justify-center items-center relative overflow-hidden flex-shrink-0">
+            <svg class="w-full h-32" viewBox="0 0 200 80">
+              <path class="ecg-pulse-line" d="M 0 40 L 40 40 L 55 10 L 70 70 L 85 30 L 95 45 L 105 40 L 140 40 L 155 15 L 170 65 L 180 40 L 200 40" fill="none" stroke="#CC5833" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="text-[10px] font-mono text-creme-darker/60 uppercase tracking-widest text-center mt-2">
+              Liaison Télémétrique 2G
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- F. ADHÉSION / TARIFICATION (Grille 3 Niveaux avec Switch Mensuel / Annuel -20%) -->
+  <section id="tarifs" class="py-28 md:py-36 px-6 md:px-12 bg-creme relative">
+    <div class="container mx-auto max-w-6xl">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">04 // Adhésion & Tarifs</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Abonnement fixe en FCFA. 0% de commission sur vos assiettes.
+        </h2>
+        <p class="text-base text-charbon/75 font-light mb-8">
+          Gardez l'intégralité de ce que vos clients payent. Choisissez la formule calibrée pour votre volume.
+        </p>
+
+        <!-- Switcher Mensuel / Annuel (-20% d'économie) -->
+        <div class="inline-flex items-center gap-3 p-1.5 rounded-full bg-creme-darker border border-mousse/15 font-mono text-xs">
+          <button id="toggleMonthly" class="px-5 py-2 rounded-full font-bold transition-all bg-mousse text-creme-pure shadow-md" data-period="monthly">
+            Facturation Mensuelle
+          </button>
+          <button id="toggleYearly" class="px-5 py-2 rounded-full font-bold transition-all text-charbon/70 hover:text-charbon flex items-center gap-1.5" data-period="yearly">
+            <span>Annuel</span>
+            <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-bold">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille 3 Offres avec Animations d'Aura et Faisceaux Rotatifs aux alentours -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
+
+        <!-- PALIER 1 : SOLO & DÉBUTANT (5 000 FCFA) -->
+        <div class="pricing-tier-container tier-solo flex flex-col">
+          <!-- Aura externe respirante -->
+          <div class="pricing-tier-glow"></div>
+          
+          <!-- Bordure à faisceau laser animé rotatif -->
+          <div class="pricing-card-border-beam shadow-xl">
+            <div class="pricing-card-inner p-8 bg-creme-pure border border-mousse/10">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-mono uppercase text-charbon/60 tracking-wider">Traiteurs & Débutants</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-mono font-semibold">Formule Solo</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-2">Solo & Débutant</h3>
+                <p class="text-sm text-charbon/70 mb-6 font-light leading-relaxed">
+                  Idéal pour les cuisiniers indépendants, traiteurs à domicile et débutants dans la vente de plats.
+                </p>
+
+                <div class="mb-8">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-4xl sm:text-5xl font-display font-extrabold text-mousse-deep pricing-val" data-monthly="5 000" data-yearly="4 000">5 000</span>
+                    <span class="text-xs font-mono uppercase text-charbon/60">FCFA / mois</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-charbon/50 block mt-1 pricing-period-label">Facturé mensuellement</span>
+                </div>
+
+                <!-- Liste des fonctionnalités -->
+                <ul class="space-y-3.5 text-xs font-mono text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Jusqu'à 150 commandes / mois</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>1 numéro WhatsApp connecté</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Paiements Wave & OM directs (0%)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 text-charbon/40">
+                    <span class="w-4 h-4 flex items-center justify-center font-bold">✕</span>
+                    <span>Mode hors-ligne 2G/SMS non inclus</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20commencer%20avec%20le%20plan%20Solo%20et%20Débutant" target="_blank" rel="noopener" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center transition-colors">
+                Sélectionner Solo & Débutant
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PALIER 2 : PERFORMANCE (BARRÉ 10 000 -> 9 000 FCFA, VEDETTE) -->
+        <div class="pricing-tier-container tier-perf flex flex-col lg:-translate-y-4 relative">
+          <!-- Badge Flottant "Le Plus Choisi" (Positionné hors de l'overflow: hidden pour une visibilité totale sans débordement) -->
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 px-5 py-1.5 rounded-full bg-argile text-creme-pure text-xs font-mono uppercase font-extrabold tracking-wider shadow-2xl flex items-center gap-2 whitespace-nowrap border-2 border-white/30">
+            <span class="w-2 h-2 rounded-full bg-creme-pure animate-ping"></span>
+            <span class="w-2 h-2 -ml-4 rounded-full bg-creme-pure"></span>
+            <span>★ Le Plus Choisi</span>
+          </div>
+
+          <!-- Aura externe flamboyante respirante -->
+          <div class="pricing-tier-glow"></div>
+
+          <!-- Bordure à faisceau laser animé rotatif ambre/argile -->
+          <div class="pricing-card-border-beam shadow-2xl">
+            <div class="pricing-card-inner pt-10 pb-8 px-7 sm:px-8 bg-mousse text-creme-pure border border-argile/60">
+              <div>
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                  <span class="text-xs font-mono uppercase text-argile-light tracking-wider font-semibold">Restaurants & Fast-Foods</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-argile/30 text-creme-pure border border-argile/50 text-[10px] font-mono font-bold uppercase tracking-wider">Formule Vedette</span>
+                </div>
+                <h3 class="text-3xl sm:text-4xl font-display font-extrabold text-creme-pure mb-2">Performance</h3>
+                <p class="text-sm text-creme-darker/80 mb-6 font-light leading-relaxed">
+                  Le moteur complet pour maîtriser les coups de feu du midi et automatiser vos encaissements.
+                </p>
+
+                <!-- Zone Tarifaire avec Chiffre Barré 10 000 et Nouveau Prix 9 000 -->
+                <div class="mb-8">
+                  <div class="flex items-baseline gap-2 flex-nowrap">
+                    <!-- Chiffre barré -->
+                    <span class="text-lg sm:text-xl xl:text-2xl font-display font-semibold text-creme-darker/50 line-through decoration-argile-light decoration-2 whitespace-nowrap old-pricing-val" data-monthly="10 000" data-yearly="8 000">10 000</span>
+                    <!-- Nouveau prix mis en valeur -->
+                    <span class="text-4xl xl:text-5xl font-display font-extrabold text-creme-pure whitespace-nowrap pricing-val" data-monthly="9 000" data-yearly="7 200">9 000</span>
+                    <span class="text-[11px] xl:text-xs font-mono uppercase text-creme-darker/80 whitespace-nowrap">FCFA / mois</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1.5">
+                    <span class="text-[11px] font-mono text-creme-darker/70 pricing-period-label">Facturé mensuellement</span>
+                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-mono font-bold uppercase shadow-sm">-1 000 F Réduction</span>
+                  </div>
+                </div>
+
+                <!-- Liste des fonctionnalités -->
+                <ul class="space-y-3.5 text-xs font-mono text-creme-darker mb-8 border-t border-white/10 pt-6">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span class="text-creme-pure font-bold">Commandes WhatsApp ILLIMITÉES</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Encaissements Wave & OM 0% commission</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Mode hors-ligne 2G & relais SMS inclus</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Écran KDS Cuisine & assignation livreurs</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20activer%20le%20plan%20Performance%20à%209000%20FCFA" target="_blank" rel="noopener" class="btn-magnetic group relative overflow-hidden w-full py-4 rounded-full bg-argile text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center shadow-xl flex items-center justify-center gap-2">
+                <span class="relative z-10 flex items-center gap-1.5">
+                  <span>Démarrer Essai Performance (14j)</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </span>
+                <span class="btn-shimmer absolute inset-0 bg-argile-hover transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PALIER 3 : CHAÎNE & MULTI-SITES (BARRÉ 15 000 -> 12 000 FCFA) -->
+        <div class="pricing-tier-container tier-chaine flex flex-col">
+          <!-- Aura externe dorée respirante -->
+          <div class="pricing-tier-glow"></div>
+
+          <!-- Bordure à faisceau laser animé rotatif or/mousse -->
+          <div class="pricing-card-border-beam shadow-xl">
+            <div class="pricing-card-inner p-8 bg-creme-pure border border-mousse/10">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="text-xs font-mono uppercase text-charbon/60 tracking-wider">Multi-points & Dark Kitchens</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-mono font-semibold whitespace-nowrap flex-shrink-0">Multi-service</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-2">Chaîne & Multi-sites</h3>
+                <p class="text-sm text-charbon/70 mb-6 font-light leading-relaxed">
+                  Pour les franchises, groupes de restauration et cuisines fantômes multi-marques.
+                </p>
+
+                <!-- Zone Tarifaire avec Chiffre Barré 15 000 et Prix Réel 12 000 -->
+                <div class="mb-8">
+                  <div class="flex items-baseline gap-1.5 xl:gap-2 flex-nowrap">
+                    <span class="text-base sm:text-lg xl:text-xl font-display font-semibold text-charbon/40 line-through decoration-argile decoration-2 whitespace-nowrap old-pricing-val" data-monthly="15 000" data-yearly="12 000">15 000</span>
+                    <span class="text-3xl sm:text-4xl xl:text-[2.75rem] font-display font-extrabold text-mousse-deep whitespace-nowrap pricing-val" data-monthly="12 000" data-yearly="9 600">12 000</span>
+                    <span class="text-[10px] xl:text-xs font-mono uppercase text-charbon/60 whitespace-nowrap">FCFA / mois</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1.5">
+                    <span class="text-[11px] font-mono text-charbon/50 pricing-period-label">Facturé mensuellement</span>
+                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-mono font-bold uppercase shadow-sm">-3 000 F Réduction</span>
+                  </div>
+                </div>
+
+                <!-- Liste des fonctionnalités -->
+                <ul class="space-y-3.5 text-xs font-mono text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Multi-sites (jusqu'à 5 cuisines)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Routage intelligent des livreurs de flotte</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Intégration caisse POS & API sur mesure</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>Gestionnaire de compte dédié 7j/7</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20la%20formule%20Chaîne%20et%20Multi-sites%20à%2012000%20FCFA" target="_blank" rel="noopener" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center transition-colors">
+                Sélectionner Chaîne & Multi-sites
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- G. TÉMOIGNAGES : ILS CUISINENT, FOODI GÈRE LE RESTE (4 personnes, 4 pays d'Afrique de l'Ouest) -->
+  <section id="temoignages" class="py-28 md:py-36 px-6 md:px-12 bg-creme-surface relative overflow-hidden border-t border-mousse/10">
+    <div class="container mx-auto max-w-6xl relative z-10">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">05 // Satisfaction & Retours d'Expérience</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-5">
+          Des plats servis chauds, des sourires garantis
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Vos clients commandent en 15 secondes sur WhatsApp, payent en 1 clic et reçoivent leurs plats sans attente.
+        </p>
+      </div>
+
+      <!-- GALERIE PHOTOS : CLIENTS SOURIANT AVEC LEURS PLATS EN MAIN -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <!-- Photo 1 -->
+        <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
+          <div class="relative h-64 overflow-hidden">
+            <img src="images/client-1.jpg" alt="Cliente souriante tenant son assiette de poulet braisé et alloco" class="satisfaction-img w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+              🌊 Payé par Wave
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-sm text-mousse-deep">Fatou K. • Dakar</span>
+              <span class="text-amber-500 text-xs">★★★★★</span>
+            </div>
+            <p class="text-xs text-charbon/75 font-light leading-relaxed">
+              « Menu clair sur WhatsApp et plat servi brûlant en 15 minutes ! »
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
+          <div class="relative h-64 overflow-hidden">
+            <img src="images/client-2.jpg" alt="Client souriant tenant sa box de thiéboudienne et jus de bissap" class="satisfaction-img w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+              ⚡ Livré en 14 min
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-sm text-mousse-deep">Ibrahima S. • Plateau</span>
+              <span class="text-amber-500 text-xs">★★★★★</span>
+            </div>
+            <p class="text-xs text-charbon/75 font-light leading-relaxed">
+              « Mon Thiéboudienne et mon Bissap prêts avant même ma pause déjeuner. »
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
+          <div class="relative h-64 overflow-hidden">
+            <img src="images/client-3.jpg" alt="Deux amis souriant au restaurant avec leurs assiettes de brochettes et plantains" class="satisfaction-img w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+              🟠 Orange Money 0%
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-sm text-mousse-deep">Aminata & Moussa</span>
+              <span class="text-amber-500 text-xs">★★★★★</span>
+            </div>
+            <p class="text-xs text-charbon/75 font-light leading-relaxed">
+              « Zéro erreur sur les suppléments, on a commandé directement de la table. »
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
+          <div class="relative h-64 overflow-hidden">
+            <img src="images/client-4.jpg" alt="Cliente ravie tenant son bol de riz et poulet braisé fumant" class="satisfaction-img w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+              💬 100% WhatsApp
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-sm text-mousse-deep">Mariama D. • Almadies</span>
+              <span class="text-amber-500 text-xs">★★★★★</span>
+            </div>
+            <p class="text-xs text-charbon/75 font-light leading-relaxed">
+              « Pas besoin de télécharger d'appli lourde, tout est simple et rapide. »
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sous-titre vers les retours des restaurateurs -->
+      <div class="text-center max-w-2xl mx-auto mb-12 pt-4">
+        <span class="text-xs font-mono tracking-widest uppercase text-mousse/70 font-semibold block mb-2">Côté Cuisine & Gérants</span>
+        <h3 class="text-2xl md:text-4xl font-display font-extrabold tracking-tight text-mousse-deep">
+          Ils cuisinent, Foodi gère le reste
+        </h3>
+      </div>
+
+      <!-- Grille des 4 Témoignages (4 Pays Différents) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+        <!-- TÉMOIGNAGE 1 : SÉNÉGAL (DAKAR) -->
+        <div class="testimonial-card rounded-3rem p-8 md:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between relative group hover:border-argile/40 transition-all duration-300">
+          <div>
+            <!-- Header Auteur & Pays -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3.5">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Cheffe Aïssatou Ba Dakar" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Cheffe Aïssatou Ba</h3>
+                  <p class="text-xs font-mono text-charbon/60">Le Palais du Thiéboudienne • Dakar</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                  <span>🇸🇳</span> <span>Dakar</span>
+                </span>
+                <span class="text-amber-500 text-xs">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Citation -->
+            <blockquote class="text-sm md:text-base text-charbon/80 font-light leading-relaxed mb-6 italic">
+              « Avant Foodi, les coups de feu du midi étaient un enfer d'appels manqués et de messages WhatsApp éparpillés. Aujourd'hui, plus de 80 commandes passent en pilote automatique chaque midi, les paiements Wave arrivent directement sans intermédiaire, et nous gagnons <strong class="text-mousse font-semibold not-italic">3h de concentration en cuisine chaque jour</strong>. »
+            </blockquote>
+          </div>
+
+          <!-- Métrique d'impact -->
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-argile font-bold">+55% de volume de vente</span>
+            <span class="text-mousse font-medium">3h gagnées par jour</span>
+          </div>
+        </div>
+
+        <!-- TÉMOIGNAGE 2 : CÔTE D'IVOIRE (ABIDJAN) -->
+        <div class="testimonial-card rounded-3rem p-8 md:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between relative group hover:border-argile/40 transition-all duration-300">
+          <div>
+            <!-- Header Auteur & Pays -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3.5">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Chef Jean-Eudes Bamba Abidjan" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Jean-Eudes Bamba</h3>
+                  <p class="text-xs font-mono text-charbon/60">L'Atelier Braisé & Alloco • Cocody</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                  <span>🇨🇮</span> <span>Abidjan</span>
+                </span>
+                <span class="text-amber-500 text-xs">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Citation -->
+            <blockquote class="text-sm md:text-base text-charbon/80 font-light leading-relaxed mb-6 italic">
+              « Les applications de livraison nous prélevaient près de 28% de commission par assiette, c'était intenable. Avec Foodi, nos clients commandent sur notre propre WhatsApp officiel et règlent en 1 clic par Orange Money et Wave à <strong class="text-mousse font-semibold not-italic">0% de commission</strong>. Nos livreurs reçoivent l'adresse exacte et notre marge reste 100% dans notre poche. »
+            </blockquote>
+          </div>
+
+          <!-- Métrique d'impact -->
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-argile font-bold">0 FCFA de commission</span>
+            <span class="text-mousse font-medium">+42% de marge nette</span>
+          </div>
+        </div>
+
+        <!-- TÉMOIGNAGE 3 : GUINÉE (CONAKRY) -->
+        <div class="testimonial-card rounded-3rem p-8 md:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between relative group hover:border-argile/40 transition-all duration-300">
+          <div>
+            <!-- Header Auteur & Pays -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3.5">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Mamadou Oury Diallo Conakry" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Mamadou Oury Diallo</h3>
+                  <p class="text-xs font-mono text-charbon/60">Le Gourmet de Kipé & Fast-Food • Conakry</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                  <span>🇬🇳</span> <span>Conakry</span>
+                </span>
+                <span class="text-amber-500 text-xs">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Citation -->
+            <blockquote class="text-sm md:text-base text-charbon/80 font-light leading-relaxed mb-6 italic">
+              « À Conakry, les coupures de réseau internet nous faisaient perdre des dizaines de commandes chaque week-end. Grâce au <strong class="text-mousse font-semibold not-italic">mode résilient 2G et aux relais SMS de Foodi</strong>, la cuisine continue de recevoir et d'imprimer les tickets sans interruption. Nous n'avons plus jamais raté une seule commande ! »
+            </blockquote>
+          </div>
+
+          <!-- Métrique d'impact -->
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-argile font-bold">100% commandes honorées</span>
+            <span class="text-mousse font-medium">Zéro commande perdue</span>
+          </div>
+        </div>
+
+        <!-- TÉMOIGNAGE 4 : BÉNIN (COTONOU) & TOGO (LOMÉ) -->
+        <div class="testimonial-card rounded-3rem p-8 md:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between relative group hover:border-argile/40 transition-all duration-300">
+          <div>
+            <!-- Header Auteur & Pays -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3.5">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Sika Dossou-Yovo Cotonou" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Sika Dossou-Yovo</h3>
+                  <p class="text-xs font-mono text-charbon/60">Saveurs Étoilées & Traiteur • Cotonou & Lomé</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                  <span>🇧🇯</span> <span>Cotonou</span>
+                </span>
+                <span class="text-amber-500 text-xs">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Citation -->
+            <blockquote class="text-sm md:text-base text-charbon/80 font-light leading-relaxed mb-6 italic">
+              « En gérant 2 points de vente entre Cotonou et Lomé, le tableau de bord multi-sites et l'écran KDS de cuisine ont tout changé. La prise de commande est si rapide (<strong class="text-mousse font-semibold not-italic">15 secondes chrono</strong>) que nos clients nous recommandent à tous leurs collègues de bureau. Nos livreurs partent en deux fois moins de temps ! »
+            </blockquote>
+          </div>
+
+          <!-- Métrique d'impact -->
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-argile font-bold">2 villes synchronisées</span>
+            <span class="text-mousse font-medium">Livraison 2x plus rapide</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- H. QUESTIONS FRÉQUENTES (FAQ ACCORDÉON INTERACTIF) -->
+  <section id="faq" class="py-28 md:py-36 px-6 md:px-12 bg-creme relative">
+    <div class="container mx-auto max-w-4xl">
+      <!-- Section Header selon la consigne exacte -->
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">Questions Fréquentes</span>
+        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
+          Tout ce que vous devez savoir sur Foodi
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Vous avez des interrogations ? Voici les réponses aux questions les plus posées par les restaurateurs.
+        </p>
+      </div>
+
+      <!-- Liste des Questions en Accordéon Dynamique -->
+      <div class="space-y-4" id="faqAccordion">
+
+        <!-- Question 1 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              Mes clients doivent-ils télécharger une nouvelle application pour commander ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Non, absolument pas. C'est la force de Foodi : 100% de l'expérience se déroule directement dans l'application WhatsApp que vos clients utilisent déjà tous les jours. Ils scannent votre QR code sur table ou cliquent sur votre lien Instagram / Facebook, parcourent votre catalogue interactif et valident leur commande en moins de 15 secondes sans créer de compte ni télécharger la moindre application lourde.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              Quels sont les frais et commissions sur les paiements Wave et Orange Money ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Foodi applique une politique stricte de <strong class="text-mousse font-semibold">0% de commission</strong> sur l'ensemble de vos ventes. Dès que le client valide son panier, il règle directement via le lien sécurisé Wave (1-clic) ou Orange Money / MTN MoMo directement vers votre propre compte. Vous encaissez 100% de la valeur de vos plats, sans aucun prélèvement confiscatoire.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              Que se passe-t-il en cas de coupure de connexion internet dans mon restaurant ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Foodi intègre une technologie brevetée de relais <strong class="text-mousse font-semibold">2G & SMS de secours</strong>. Dès qu'une perte de connexion 4G ou fibre survient dans votre cuisine, vos tickets de commande continuent d'arriver sous forme de SMS cryptés sur votre smartphone ou imprimante thermique. Vos données se synchronisent de manière transparente dès le rétablissement du réseau.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              Combien de temps faut-il pour configurer et lancer mon restaurant sur Foodi ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Moins de 5 minutes chrono ! Notre équipe d'assistance vous accompagne pas à pas pour importer vos plats, vos photos, vos prix et vos options de personnalisation (piment vert/rouge, garnitures, boissons). Dès que votre numéro WhatsApp est raccordé, vous êtes immédiatement prêt pour le service.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              Comment fonctionne l'assignation et le suivi des livreurs ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Dès qu'une commande est validée et prête en cuisine, Foodi transmet automatiquement une fiche de mission optimisée sur le WhatsApp de votre coursier attitré (ou de votre flotte partenaire) : localisation GPS exacte du client, itinéraire direct et contact. Le client est quant à lui notifié en temps réel de l'état de sa livraison.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
+          <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
+            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+              L'essai gratuit de 14 jours est-il vraiment sans carte bancaire et sans engagement ?
+            </span>
+            <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-400 ease-out px-8">
+            <p class="pb-6 text-sm md:text-base text-charbon/75 font-light leading-relaxed border-t border-mousse/10 pt-4">
+              Oui, à 100%. Aucune carte bancaire ni caution n'est requise. Vous bénéficiez de l'intégralité des fonctionnalités de la formule Performance pendant 14 jours complets. À l'issue de cette période, vous choisissez librement de souscrire par Mobile Money ou d'arrêter, sans aucun frais caché.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BANNIÈRE CTA CINÉMATOGRAPHIQUE AVANT FOOTER -->
+  <section class="py-24 px-6 md:px-12 bg-charbon-pure text-creme-pure relative overflow-hidden">
+    <div class="container mx-auto max-w-4xl text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-argile/20 text-argile text-xs font-mono uppercase tracking-widest mb-6">
+        <span>Prêt en 5 minutes</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-display font-extrabold tracking-tight mb-6">
+        Modernisez votre cuisine dès le service de ce midi.
+      </h2>
+      <p class="text-base md:text-lg text-creme-darker/80 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+        Testez l'expérience Foodi gratuitement pendant 14 jours. Aucune carte bancaire requise, aucun engagement.
+      </p>
+      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20démarrer%20mon%20essai%20gratuit%20de%2014%20jours" target="_blank" rel="noopener" class="btn-magnetic inline-flex items-center gap-3 px-10 py-5 rounded-full bg-argile text-creme-pure font-mono text-sm uppercase font-bold tracking-wider shadow-2xl hover:scale-105 transition-transform">
+        <span>Démarrer l'essai gratuit sur WhatsApp</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- G. PIED DE PAGE : LE PIÉDESTAL (Fond sombre profond, rounded-t-[4rem], Système Opérationnel vert pulsant) -->
+  <footer class="bg-charbon-pure text-creme-pure rounded-t-4rem pt-20 pb-12 px-6 md:px-12 border-t border-white/10 relative">
+    <div class="container mx-auto max-w-6xl">
+      <!-- Grille Principale -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
+        <!-- Marque & Description (2 colonnes) -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-full bg-mousse flex items-center justify-center text-argile">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.34C8.5 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </div>
+            <span class="font-display font-bold text-2xl tracking-tight text-creme-pure">Foodi</span>
+            <span class="text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-argile/20 text-argile font-semibold">PRO</span>
+          </div>
+          <p class="text-sm text-creme-darker/70 font-light max-w-sm leading-relaxed mb-6">
+            L'instrument digital de gestion de restaurant 100% WhatsApp conçu pour les restaurants africains. Fièrement déployé à travers le continent.
+          </p>
+
+          <!-- Indicateur de Statut Système Opérationnel avec Point Vert Pulsant -->
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-charbon-muted border border-white/10 text-xs font-mono text-creme-darker">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="w-2 h-2 -ml-4.5 rounded-full bg-emerald-400"></span>
+            <span class="tracking-widest uppercase text-[10px] text-emerald-400 font-semibold">Système Opérationnel</span>
+          </div>
+        </div>
+
+        <!-- Colonne 1 : Navigation -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Architecture</h4>
+          <ul class="space-y-2.5 text-xs font-mono text-creme-darker/80">
+            <li><a href="#hero" class="hover:text-argile transition-colors">Le Moteur</a></li>
+            <li><a href="#fonctionnalites" class="hover:text-argile transition-colors">Artefacts Logiciels</a></li>
+            <li><a href="#demo" class="hover:text-argile transition-colors">Démo WhatsApp</a></li>
+            <li><a href="#double-flux" class="hover:text-argile transition-colors">Sur Place &amp; Zones</a></li>
+            <li><a href="#philosophie" class="hover:text-argile transition-colors">Le Manifeste</a></li>
+            <li><a href="#protocole" class="hover:text-argile transition-colors">Protocole 3 Paliers</a></li>
+            <li><a href="#tarifs" class="hover:text-argile transition-colors">Tarifs en FCFA</a></li>
+            <li><a href="#temoignages" class="hover:text-argile transition-colors">Témoignages Chefs</a></li>
+            <li><a href="#faq" class="hover:text-argile transition-colors">Questions Fréquentes</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 2 : Intégrations -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Écosystème</h4>
+          <ul class="space-y-2.5 text-xs font-mono text-creme-darker/80">
+            <li><span class="text-creme-pure font-bold">● Wave</span></li>
+            <li><span class="text-creme-pure font-bold">● Orange Money</span></li>
+            <li><span>WhatsApp Cloud API</span></li>
+            <li><span>Relais SMS 2G Locale</span></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Assistance -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Assistance</h4>
+          <ul class="space-y-3 text-xs font-mono text-creme-darker/80">
+            <li class="flex items-center gap-2.5 text-creme-pure font-bold text-sm">
+              <svg class="w-4 h-4 text-argile flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              <span>Dakar - Sénégal</span>
+            </li>
+            <li>
+              <a href="tel:+221776347443" class="inline-flex items-center gap-2.5 hover:text-argile transition-colors">
+                <svg class="w-4 h-4 text-argile flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span>+221 77 634 74 43</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:contact@foodi.pro" class="inline-flex items-center gap-2.5 hover:text-argile transition-colors">
+                <svg class="w-4 h-4 text-argile flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                <span>contact@foodi.pro</span>
+              </a>
+            </li>
+            <li class="pt-2.5 text-creme-darker/60 text-[11px] border-t border-white/10 mt-2 flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-argile flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Support 7j/7 • 08h-17h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ligne de Pied Inférieure -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-creme-darker/60">
+        <p>&copy; 2026 Foodi Technologies S.A. Tous droits réservés.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-creme-pure transition-colors">Conditions Générales</a>
+          <a href="#" class="hover:text-creme-pure transition-colors">Confidentialité</a>
+          <a href="#" class="hover:text-creme-pure transition-colors">Sécurité Wave & OM</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script d'interaction & GSAP Engine -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Environment & local secrets
+.env
+.env.local
+
+# Dependencies (if added later)
+node_modules/
+dist/
