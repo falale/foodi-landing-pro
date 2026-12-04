@@ -300,6 +300,48 @@ function initFaqAccordion() {
 /* ==========================================================================
    7. ANIMATIONS GSAP & SCROLLTRIGGER
    ========================================================================== */
+function splitElementIntoWords(element) {
+  if (!element || element.dataset.wordsSplit === 'true') return [];
+  element.dataset.wordsSplit = 'true';
+
+  const wordInners = [];
+
+  function walk(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.textContent;
+      if (!text || !text.trim()) return;
+
+      const fragment = document.createDocumentFragment();
+      const parts = text.split(/(\s+)/);
+
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          fragment.appendChild(document.createTextNode(part));
+        } else {
+          const wrap = document.createElement('span');
+          wrap.className = 'word-reveal-wrap';
+
+          const inner = document.createElement('span');
+          inner.className = 'word-reveal-inner';
+          inner.textContent = part;
+
+          wrap.appendChild(inner);
+          fragment.appendChild(wrap);
+          wordInners.push(inner);
+        }
+      });
+
+      node.parentNode.replaceChild(fragment, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(walk);
+    }
+  }
+
+  walk(element);
+  return wordInners;
+}
+
 function initGsapAnimations() {
   if (typeof gsap === 'undefined') return;
 
@@ -307,17 +349,65 @@ function initGsapAnimations() {
     gsap.registerPlugin(ScrollTrigger);
   }
 
+  // Préparer la découpe mot par mot du Hero et des titres de chaque section
+  const heroTitleWords = splitElementIntoWords(document.querySelector('#hero h1'));
+  const heroSubWords = splitElementIntoWords(document.querySelector('#hero .hero-subtext'));
+
+  const sectionHeadings = Array.from(document.querySelectorAll('section h2, section .section-word-anim'));
+  const sectionWordGroups = sectionHeadings.map((heading) => ({
+    triggerEl: heading,
+    words: splitElementIntoWords(heading)
+  })).filter((group) => group.words.length > 0);
+
   // Contexte d'animation protégé
   const ctx = gsap.context(() => {
 
-    // A. Hero Fade-up Stagger
-    gsap.from('.hero-stagger-group > *', {
-      y: 40,
+    // A. Hero : Badge & CTA en fade-up + Animation mot par mot sur le titre et le sous-titre
+    gsap.from('.hero-stagger-group > *:not(.hero-word-target)', {
+      y: 30,
       opacity: 0,
-      duration: 1.1,
-      stagger: 0.12,
+      duration: 0.9,
+      stagger: 0.15,
       ease: 'power3.out',
-      delay: 0.2
+      delay: 0.15
+    });
+
+    if (heroTitleWords.length > 0) {
+      gsap.from(heroTitleWords, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.09,
+        ease: 'power3.out',
+        delay: 0.2
+      });
+    }
+
+    if (heroSubWords.length > 0) {
+      gsap.from(heroSubWords, {
+        yPercent: 100,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.025,
+        ease: 'power3.out',
+        delay: 0.55
+      });
+    }
+
+    // Animation mot par mot au scroll sur chaque titre de section
+    sectionWordGroups.forEach(({ triggerEl, words }) => {
+      gsap.from(words, {
+        yPercent: 110,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.045,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: 'top 88%',
+          once: true
+        }
+      });
     });
 
     // Parallaxe Hero Image

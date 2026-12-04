@@ -82,38 +82,38 @@
   </div>
 
   <!-- A. NAVBAR : L'ÎLE FLOTTANTE (Morphing au scroll) -->
-  <nav id="floatingNav" class="fixed top-5 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 ease-out w-[92%] max-w-5xl rounded-full px-5 py-3 flex items-center justify-between text-creme-pure backdrop-blur-md bg-charbon/30 border border-white/10 shadow-2xl">
+  <nav id="floatingNav" class="fixed top-5 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 ease-out w-[95%] max-w-7xl rounded-full px-4 xl:px-6 py-3 flex items-center justify-between gap-4 xl:gap-8 text-creme-pure backdrop-blur-md bg-charbon/30 border border-white/10 shadow-2xl">
     <!-- Marque Logo -->
-    <a href="#hero" class="flex items-center gap-2.5 group cursor-pointer" aria-label="Retour au sommet">
+    <a href="#hero" class="flex items-center gap-2.5 group cursor-pointer flex-shrink-0" aria-label="Retour au sommet">
       <div class="w-9 h-9 rounded-full bg-mousse flex items-center justify-center text-argile shadow-md border border-white/10 group-hover:scale-105 transition-transform">
         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
           <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.34C8.5 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.58 0-3.05-.44-4.32-1.2l-.31-.18-3.21.84.86-3.13-.2-.33C4.04 14.95 3.6 13.51 3.6 12c0-4.63 3.77-8.4 8.4-8.4s8.4 3.77 8.4 8.4-3.77 8.4-8.4 8.4z"/>
         </svg>
       </div>
-      <div class="flex items-baseline gap-1.5">
+      <div class="flex items-baseline gap-1.5 whitespace-nowrap">
         <span class="font-display font-extrabold text-xl tracking-tight brand-text">Foodi</span>
         <span class="text-[10px] font-mono tracking-widest uppercase px-1.5 py-0.5 rounded-full bg-argile/20 text-argile font-semibold border border-argile/30">PRO</span>
       </div>
     </a>
 
-    <!-- Liens Bureau -->
-    <div class="hidden md:flex items-center gap-6 text-xs font-mono tracking-wider uppercase">
-      <a href="#fonctionnalites" class="nav-item hover:text-argile transition-colors">Artefacts</a>
-      <a href="#demo" class="nav-item hover:text-argile transition-colors">Démo Live</a>
-      <a href="#double-flux" class="nav-item hover:text-argile transition-colors">Sur Place & Zones</a>
-      <a href="#philosophie" class="nav-item hover:text-argile transition-colors">Manifeste</a>
-      <a href="#protocole" class="nav-item hover:text-argile transition-colors">Protocole</a>
-      <a href="#tarifs" class="nav-item hover:text-argile transition-colors">Tarifs</a>
-      <a href="#temoignages" class="nav-item hover:text-argile transition-colors">Témoignages</a>
-      <a href="#faq" class="nav-item hover:text-argile transition-colors">FAQ</a>
+    <!-- Liens Bureau (Une seule ligne garantie, espacés du logo et du bouton CTA) -->
+    <div class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[11px] xl:text-xs font-mono tracking-wider uppercase whitespace-nowrap">
+      <a href="#fonctionnalites" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Artefacts</a>
+      <a href="#demo" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Démo Live</a>
+      <a href="#double-flux" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Sur Place &amp; Zones</a>
+      <a href="#philosophie" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Manifeste</a>
+      <a href="#protocole" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Protocole</a>
+      <a href="#tarifs" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Tarifs</a>
+      <a href="#temoignages" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Témoignages</a>
+      <a href="#faq" class="nav-item whitespace-nowrap hover:text-argile transition-colors">FAQ</a>
     </div>
 
     <!-- CTA Navbar avec effet magnétique et glissement -->
-    <div class="flex items-center gap-3">
-      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20l'essai%20gratuit%20de%2014%20jours%20pour%20mon%20restaurant" target="_blank" rel="noopener" class="btn-magnetic relative overflow-hidden group rounded-full bg-argile text-creme-pure px-4 py-2 text-xs font-mono font-medium uppercase tracking-wider shadow-lg flex items-center gap-2">
-        <span class="relative z-10 flex items-center gap-1.5">
+    <div class="flex items-center gap-3 flex-shrink-0">
+      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20l'essai%20gratuit%20de%2014%20jours%20pour%20mon%20restaurant" target="_blank" rel="noopener" class="btn-magnetic relative overflow-hidden group rounded-full bg-argile text-creme-pure px-5 py-2.5 text-xs font-mono font-medium uppercase tracking-wider shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <span class="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
           <span>Essai 14j</span>
-          <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          <svg class="w-3.5 h-3.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </span>
         <span class="btn-shimmer absolute inset-0 bg-argile-hover transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
       </a>
@@ -132,7 +132,7 @@
 
     <!-- Contenu poussé vers le tiers inférieur gauche -->
     <div class="container mx-auto px-6 md:px-12 relative z-10 max-w-6xl">
-      <div class="max-w-3xl hero-stagger-group">
+      <div class="max-w-5xl hero-stagger-group">
         <!-- Badge Pillule Télémétrie -->
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-mousse/80 border border-white/10 backdrop-blur-md mb-6">
           <span class="w-2 h-2 rounded-full bg-argile animate-ping"></span>
@@ -140,18 +140,18 @@
           <span class="text-xs font-mono tracking-wider uppercase text-creme-darker">SaaS WhatsApp • Afrique de l'Ouest</span>
         </div>
 
-        <!-- Titre Hero selon le Pattern Preset A avec espacement aéré : [Nom concept] est le / [Mot puissant]. -->
-        <h1 class="text-creme-pure tracking-tight mb-8">
-          <span class="block text-4xl sm:text-6xl md:text-7xl font-sans font-extrabold uppercase tracking-tight text-creme-pure hero-title-sans mb-3 sm:mb-5">
+        <!-- Titre Hero aligné sur une même ligne horizontale : [Nom concept] est le [Mot puissant]. -->
+        <h1 class="text-creme-pure tracking-tight mb-6 flex flex-nowrap items-baseline gap-x-2.5 sm:gap-x-4 md:gap-x-5 leading-[1.08] whitespace-nowrap hero-word-target">
+          <span class="text-[1.65rem] sm:text-5xl md:text-6xl lg:text-7xl font-sans font-extrabold uppercase tracking-tight text-creme-pure hero-title-sans">
             Foodi est le
           </span>
-          <span class="block text-6xl sm:text-8xl md:text-9xl font-serif italic font-normal text-argile hero-title-serif drop-shadow-md leading-[1.05]">
+          <span class="text-[2.1rem] sm:text-6xl md:text-7xl lg:text-8xl font-serif italic font-normal text-argile hero-title-serif drop-shadow-md pr-2">
             Moteur.
           </span>
         </h1>
 
         <!-- Sous-titre & Positionnement de Marque : Les restaurants africains -->
-        <p class="text-base sm:text-lg md:text-xl text-creme-darker/90 font-sans font-light max-w-2xl leading-relaxed mb-8 hero-subtext">
+        <p class="text-base sm:text-lg md:text-xl text-creme-darker/90 font-sans font-light max-w-3xl leading-relaxed mb-8 hero-subtext hero-word-target">
           L'instrument digital de restauration conçu pour les restaurants africains. Prenez vos commandes, encaissez instantanément par <span class="text-creme-pure font-medium underline decoration-argile/60">Wave & Orange Money à 0% de commission</span>, et pilotez votre cuisine même hors-ligne.
         </p>
 

@@ -456,3 +456,21 @@ footer a:hover {
   transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+/* ==========================================================================
+   14. Animation Mot par Mot (Hero & Titres de Sections)
+   ========================================================================== */
+.word-reveal-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+}
+
+.word-reveal-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
