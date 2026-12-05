@@ -1,4 +1,4 @@
-$port = 8080
+﻿$port = 8080
 $baseDir = $PSScriptRoot
 if (-not $baseDir) {
     $baseDir = "c:\Users\Samuel\Downloads\Foodi landing pro"
@@ -37,11 +37,21 @@ while ($listener.IsListening) {
             $relPath = "index.html"
         }
 
-        # Normalisation du chemin
-        $relPath = $relPath.Replace('/', '\')
-        $filePath = Join-Path $baseDir $relPath
+        # En-têtes de sécurité de base
+        $response.Headers.Add("X-Content-Type-Options", "nosniff")
+        $response.Headers.Add("X-Frame-Options", "DENY")
+        $response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin")
 
-        if (Test-Path $filePath -PathType Leaf) {
+        # Normalisation et validation stricte du chemin contre la traversée de répertoire (CWE-22)
+        $baseFull = [System.IO.Path]::GetFullPath($baseDir).TrimEnd('\') + '\'
+        $relPath = $relPath.Replace('/', '\')
+        $candidatePath = [System.IO.Path]::GetFullPath((Join-Path $baseFull $relPath))
+
+        $isInsideBase = $candidatePath.StartsWith($baseFull, [System.StringComparison]::OrdinalIgnoreCase)
+        $isSensitiveFile = ($relPath -match '(^|\\)\.') -or ($relPath -match '\.(ps1|md)$') -or ($relPath -match '^tailwind\.(config\.js|input\.css)$')
+
+        if ($isInsideBase -and (-not $isSensitiveFile) -and (Test-Path $candidatePath -PathType Leaf)) {
+            $filePath = $candidatePath
             $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
             switch ($ext) {
                 ".html" { $response.ContentType = "text/html; charset=utf-8" }
