@@ -1,0 +1,476 @@
+/* ==========================================================================
+   Foodi — Styles Spécifiques & Micro-Interactions "Preset A - Tech Organique"
+   ========================================================================== */
+
+:root {
+  --color-mousse: #2E4036;
+  --color-mousse-deep: #1C2822;
+  --color-argile: #CC5833;
+  --color-argile-hover: #B54926;
+  --color-creme: #F2F0E9;
+  --color-creme-pure: #FAF9F5;
+  --color-charbon: #1A1A1A;
+}
+
+/* 1. Lissage et typographie */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--color-creme);
+  color: var(--color-charbon);
+  overflow-x: hidden;
+}
+
+/* 2. Micro-interactions magnétiques sur les boutons */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+/* Effet de lift sur les liens et éléments interactifs */
+.nav-item, 
+.card-artefact, 
+footer a {
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s ease;
+}
+
+.nav-item:hover, 
+footer a:hover {
+  transform: translateY(-1px);
+}
+
+/* 3. Carte Artefact Hover */
+.card-artefact {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-artefact:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(46, 64, 54, 0.12);
+}
+
+/* 4. Mélangeur Diagnostique (Carte 1) Positions Empilées */
+#diagnosticMixer {
+  perspective: 1000px;
+}
+
+.mixer-card {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+  transform-origin: center bottom;
+}
+
+.mixer-card[data-pos="0"] {
+  top: 0;
+  z-index: 30;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.mixer-card[data-pos="1"] {
+  top: 0;
+  z-index: 20;
+  transform: translateY(18px) scale(0.94);
+  opacity: 0.85;
+}
+
+.mixer-card[data-pos="2"] {
+  top: 0;
+  z-index: 10;
+  transform: translateY(36px) scale(0.88);
+  opacity: 0.6;
+}
+
+/* 5. Curseur Clignotant de la Machine à Écrire Télémétrie */
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.telemetry-cursor {
+  animation: blinkCursor 0.8s infinite;
+}
+
+/* 6. Curseur SVG Animé du Planificateur */
+#simulatedCursor {
+  transition: top 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), left 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.2s ease;
+}
+
+.cursor-click {
+  transform: scale(0.85) !important;
+}
+
+.day-active {
+  background-color: var(--color-argile) !important;
+  color: #FAF9F5 !important;
+  border-color: var(--color-argile) !important;
+  box-shadow: 0 0 12px rgba(204, 88, 51, 0.35);
+  transform: scale(1.05);
+  transition: all 0.25s ease;
+}
+
+/* 7. Laser Bar Animation (Protocole Palier 02) */
+@keyframes laserScan {
+  0% {
+    top: 5%;
+    opacity: 0.2;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  100% {
+    top: 5%;
+    opacity: 0.2;
+  }
+}
+
+.protocol-laser-bar {
+  animation: laserScan 3.5s ease-in-out infinite;
+}
+
+/* 8. ECG Pulse Line Animation (Protocole Palier 03) */
+@keyframes ecgPulse {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-pulse-line {
+  stroke-dasharray: 400;
+  animation: ecgPulse 2.8s linear infinite;
+}
+
+/* 9. Navbar Scrolled State */
+.nav-scrolled {
+  background-color: rgba(242, 240, 233, 0.88) !important;
+  color: var(--color-charbon) !important;
+  border-color: rgba(46, 64, 54, 0.15) !important;
+  box-shadow: 0 15px 35px -5px rgba(26, 26, 26, 0.1) !important;
+}
+
+.nav-scrolled .brand-text {
+  color: var(--color-mousse-deep) !important;
+}
+
+.nav-scrolled .nav-item {
+  color: var(--color-charbon) !important;
+}
+
+.nav-scrolled .nav-item:hover {
+  color: var(--color-argile) !important;
+}
+
+/* 10. Custom Scrollbar Élégante */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-creme);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4C0B3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-argile);
+}
+
+/* ==========================================================================
+   11. Animations Spectaculaires autour des Paliers de Tarification
+   ========================================================================== */
+.pricing-tier-container {
+  position: relative;
+  border-radius: 3.2rem;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pricing-tier-container:hover {
+  transform: translateY(-8px) scale(1.015);
+}
+
+/* Aura externe diffuse respirante */
+.pricing-tier-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 3.8rem;
+  filter: blur(22px);
+  opacity: 0.55;
+  pointer-events-none;
+  z-index: 0;
+  animation: pulseTierAura 4s ease-in-out infinite alternate;
+}
+
+.tier-solo .pricing-tier-glow {
+  background: radial-gradient(circle, rgba(46, 64, 54, 0.5) 0%, rgba(61, 84, 71, 0.25) 50%, transparent 75%);
+}
+
+.tier-perf .pricing-tier-glow {
+  background: radial-gradient(circle, rgba(204, 88, 51, 0.65) 0%, rgba(226, 110, 73, 0.35) 50%, transparent 80%);
+  opacity: 0.8;
+  animation-duration: 3s;
+}
+
+.tier-chaine .pricing-tier-glow {
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.45) 0%, rgba(46, 64, 54, 0.35) 55%, transparent 75%);
+}
+
+/* Conteneur du faisceau laser rotatif */
+.pricing-card-border-beam {
+  position: relative;
+  border-radius: 3.1rem;
+  padding: 3px;
+  overflow: hidden;
+  z-index: 1;
+  height: 100%;
+}
+
+/* Faisceau rotatif continu le long du contour */
+.pricing-card-border-beam::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 1;
+  animation: rotateLaserBeam 6s linear infinite;
+}
+
+.tier-solo .pricing-card-border-beam::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #2E4036 40deg,
+    #4E6B5A 80deg,
+    transparent 130deg,
+    transparent 180deg,
+    #2E4036 220deg,
+    #4E6B5A 260deg,
+    transparent 310deg
+  );
+}
+
+.tier-perf .pricing-card-border-beam::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #CC5833 40deg,
+    #FFA07A 75deg,
+    #CC5833 110deg,
+    transparent 150deg,
+    transparent 180deg,
+    #CC5833 220deg,
+    #FFA07A 255deg,
+    #CC5833 290deg,
+    transparent 330deg
+  );
+  animation-duration: 3.8s; /* Rotation accélérée pour le palier vedette */
+}
+
+.tier-chaine .pricing-card-border-beam::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #C9A84C 45deg,
+    #2E4036 90deg,
+    transparent 140deg,
+    transparent 180deg,
+    #C9A84C 225deg,
+    #2E4036 270deg,
+    transparent 320deg
+  );
+}
+
+/* Contenu interne de la carte au-dessus du faisceau */
+.pricing-card-inner {
+  position: relative;
+  z-index: 2;
+  border-radius: 3rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@keyframes rotateLaserBeam {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseTierAura {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   12. Styles Témoignages & FAQ Accordéon
+   ========================================================================== */
+.testimonial-card {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -10px rgba(46, 64, 54, 0.12);
+  border-color: rgba(204, 88, 51, 0.4);
+}
+
+/* Accordéon FAQ */
+.faq-item {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.faq-item.faq-open {
+  border-color: rgba(204, 88, 51, 0.45);
+  box-shadow: 0 12px 30px -8px rgba(46, 64, 54, 0.1);
+  background-color: #FAF9F5;
+}
+
+.faq-item.faq-open .faq-icon-wrapper {
+  background-color: var(--color-argile);
+  color: #FAF9F5;
+  transform: rotate(45deg);
+}
+
+.faq-content {
+  transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   13. Lecteur Vidéo Animé 12s (Section Démo) & Galerie Satisfaction Client
+   ========================================================================== */
+.demo-video-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.demo-video-scene.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Animations internes déclenchées à l'activation de chaque scène */
+@keyframes scenePopIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tapPulseRing {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.09); }
+}
+
+@keyframes riderSlide {
+  0% { transform: translateX(-18px); }
+  100% { transform: translateX(18px); }
+}
+
+.demo-video-scene.is-active .scene-anim-1 {
+  animation: scenePopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.demo-video-scene.is-active .scene-anim-2 {
+  animation: scenePopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both;
+}
+
+.demo-video-scene.is-active .scene-anim-3 {
+  animation: scenePopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s both;
+}
+
+.demo-video-scene.is-active .tap-ripple {
+  animation: tapPulseRing 1.4s ease-out infinite;
+}
+
+.demo-video-scene.is-active .ken-burns-img {
+  animation: kenBurnsSlow 3.4s ease-out forwards;
+}
+
+.demo-video-scene.is-active .rider-motion {
+  animation: riderSlide 2.6s ease-in-out infinite alternate;
+}
+
+/* Synchronisation avec les cartes d'étapes à droite */
+.demo-step-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.demo-step-card.is-step-active {
+  border-color: rgba(204, 88, 51, 0.55);
+  background-color: #FAF9F5;
+  box-shadow: 0 14px 30px -10px rgba(46, 64, 54, 0.16);
+  transform: translateX(4px);
+}
+
+/* Cartes photos clients satisfaits */
+.satisfaction-photo-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+
+.satisfaction-photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 45px -12px rgba(46, 64, 54, 0.18);
+}
+
+.satisfaction-photo-card:hover .satisfaction-img {
+  transform: scale(1.06);
+}
+
+.satisfaction-img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==========================================================================
+   14. Animation Mot par Mot (Hero & Titres de Sections)
+   ========================================================================== */
+.word-reveal-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+}
+
+.word-reveal-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
