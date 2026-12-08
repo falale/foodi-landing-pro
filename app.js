@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricingToggle();
   initFaqAccordion();
   initDemoVideoPlayer();
+  initServiceVideosShowcase();
   initDoubleFlowSimulators();
   initGsapAnimations();
 });
@@ -738,4 +739,230 @@ function initDoubleFlowSimulators() {
       });
     });
   }
+}
+
+/* ==========================================================================
+   10. LECTEUR VIDÉOS CINÉMA DU DÉROULEMENT DU SERVICE (#videos-service)
+   ========================================================================== */
+function initServiceVideosShowcase() {
+  const stage = document.getElementById('serviceVideoStage');
+  const videoGroups = Array.from(document.querySelectorAll('.service-video-group'));
+  const playlistCards = Array.from(document.querySelectorAll('.service-playlist-card'));
+  const chapterBtns = Array.from(document.querySelectorAll('.service-chapter-btn'));
+  const badgeEl = document.getElementById('serviceVideoBadge');
+  const timecodeEl = document.getElementById('serviceVideoTimecode');
+  const captionEl = document.getElementById('serviceVideoCaption');
+  const chapterBadgeEl = document.getElementById('serviceVideoChapterBadge');
+  const timelineEl = document.getElementById('serviceVideoTimeline');
+  const progressBarEl = document.getElementById('serviceVideoProgress');
+  const playPauseBtn = document.getElementById('serviceVideoPlayPause');
+  const playGlyph = document.getElementById('servicePlayGlyph');
+  const pauseGlyph = document.getElementById('servicePauseGlyph');
+  const playPauseLabel = document.getElementById('servicePlayPauseLabel');
+  const replayBtn = document.getElementById('serviceVideoReplay');
+  const nextBtn = document.getElementById('serviceVideoNext');
+
+  if (!stage || videoGroups.length === 0) return;
+
+  const SCENE_MS = 4000;
+  const SCENES_PER_VIDEO = 3;
+  const VIDEO_DURATION = SCENE_MS * SCENES_PER_VIDEO; // 12 000 ms par vidéo
+
+  const videosMeta = [
+    {
+      badge: 'VIDÉO 01 • SERVICE SUR PLACE',
+      captions: [
+        'Le client scanne le QR Menu sur sa table et valide ses plats en moins de 15 secondes.',
+        'La cuisine (KDS) et la caisse reçoivent simultanément le ticket #TAB-04 en temps réel.',
+        'La caisse édite la facture et le client règle en 1 clic via Wave ou Orange Money à 0%.'
+      ]
+    },
+    {
+      badge: 'VIDÉO 02 • CUISINE & RELAIS 2G',
+      captions: [
+        'Pendant le coup de feu, chaque commande est classée automatiquement sur l’écran KDS.',
+        'En cas de coupure fibre ou 4G, le relais crypté 2G/SMS assure la continuité sans perte.',
+        'Dès que le plat est dressé, le client reçoit sa notification de retrait sur WhatsApp.'
+      ]
+    },
+    {
+      badge: 'VIDÉO 03 • LIVRAISON PAR ZONE',
+      captions: [
+        'Le client à distance choisit sa localité : Foodi identifie instantanément sa zone.',
+        'La commande part au restaurant partenaire et au livreur affecté à ce quartier.',
+        'Livraison chaude en 14 min avec itinéraire GPS précis et 100% de marge conservée.'
+      ]
+    }
+  ];
+
+  let currentVideoIdx = 0;
+  let currentSceneIdx = -1;
+  let elapsedMs = 0;
+  let isPlaying = true;
+  let lastFrameTime = null;
+
+  function formatSec(ms) {
+    const sec = Math.min(12, Math.floor(ms / 1000));
+    return `00:${sec.toString().padStart(2, '0')} / 00:12`;
+  }
+
+  function syncPlayButton() {
+    if (!playGlyph || !pauseGlyph || !playPauseLabel) return;
+    if (isPlaying) {
+      playGlyph.classList.add('hidden');
+      pauseGlyph.classList.remove('hidden');
+      playPauseLabel.textContent = 'Pause';
+    } else {
+      playGlyph.classList.remove('hidden');
+      pauseGlyph.classList.add('hidden');
+      playPauseLabel.textContent = 'Lire';
+    }
+  }
+
+  function applyScene(videoIdx, sceneIdx) {
+    const activeGroup = videoGroups[videoIdx];
+    if (!activeGroup) return;
+
+    const scenes = Array.from(activeGroup.querySelectorAll('.service-video-scene'));
+    scenes.forEach((scene, idx) => {
+      scene.classList.toggle('is-active', idx === sceneIdx);
+    });
+
+    chapterBtns.forEach((btn, idx) => {
+      if (idx === sceneIdx) {
+        btn.classList.add('bg-argile', 'text-creme-pure');
+        btn.classList.remove('bg-white/10', 'text-creme-darker/75');
+      } else {
+        btn.classList.remove('bg-argile', 'text-creme-pure');
+        btn.classList.add('bg-white/10', 'text-creme-darker/75');
+      }
+    });
+
+    const meta = videosMeta[videoIdx];
+    if (meta && captionEl) {
+      captionEl.textContent = meta.captions[sceneIdx] || '';
+    }
+    if (chapterBadgeEl) {
+      chapterBadgeEl.textContent = `Scène ${sceneIdx + 1}/3`;
+    }
+  }
+
+  function selectVideo(videoIdx, resetTime = true) {
+    currentVideoIdx = (videoIdx + videoGroups.length) % videoGroups.length;
+    if (resetTime) {
+      elapsedMs = 0;
+    }
+    currentSceneIdx = -1;
+
+    videoGroups.forEach((group, idx) => {
+      if (idx === currentVideoIdx) {
+        group.classList.remove('hidden');
+        group.classList.add('is-active');
+      } else {
+        group.classList.add('hidden');
+        group.classList.remove('is-active');
+      }
+    });
+
+    playlistCards.forEach((card, idx) => {
+      const statusPill = card.querySelector('.playlist-status-pill');
+      const isSelected = idx === currentVideoIdx;
+      card.classList.toggle('is-video-active', isSelected);
+      if (statusPill) {
+        statusPill.classList.toggle('hidden', !isSelected);
+      }
+    });
+
+    const meta = videosMeta[currentVideoIdx];
+    if (meta && badgeEl) {
+      badgeEl.textContent = meta.badge;
+    }
+
+    renderFrame();
+  }
+
+  function renderFrame() {
+    const pct = Math.min(100, (elapsedMs / VIDEO_DURATION) * 100);
+    if (progressBarEl) progressBarEl.style.width = `${pct}%`;
+    if (timecodeEl) timecodeEl.textContent = formatSec(elapsedMs);
+
+    const targetScene = Math.min(SCENES_PER_VIDEO - 1, Math.floor(elapsedMs / SCENE_MS));
+    if (targetScene !== currentSceneIdx) {
+      currentSceneIdx = targetScene;
+      applyScene(currentVideoIdx, currentSceneIdx);
+    }
+  }
+
+  function tick(timestamp) {
+    if (lastFrameTime !== null && isPlaying) {
+      elapsedMs += (timestamp - lastFrameTime);
+      if (elapsedMs >= VIDEO_DURATION) {
+        selectVideo(currentVideoIdx + 1, true);
+      } else {
+        renderFrame();
+      }
+    }
+    lastFrameTime = timestamp;
+    requestAnimationFrame(tick);
+  }
+
+  if (playPauseBtn) {
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      syncPlayButton();
+    });
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      elapsedMs = 0;
+      currentSceneIdx = -1;
+      isPlaying = true;
+      syncPlayButton();
+      renderFrame();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      isPlaying = true;
+      syncPlayButton();
+      selectVideo(currentVideoIdx + 1, true);
+    });
+  }
+
+  if (timelineEl) {
+    timelineEl.addEventListener('click', (e) => {
+      const rect = timelineEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      elapsedMs = ratio * (VIDEO_DURATION - 50);
+      renderFrame();
+    });
+  }
+
+  chapterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chapterIdx = parseInt(btn.getAttribute('data-chapter'), 10);
+      if (Number.isNaN(chapterIdx)) return;
+      elapsedMs = chapterIdx * SCENE_MS;
+      isPlaying = true;
+      syncPlayButton();
+      renderFrame();
+    });
+  });
+
+  playlistCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const vidIdx = parseInt(card.getAttribute('data-video-select'), 10);
+      if (Number.isNaN(vidIdx)) return;
+      isPlaying = true;
+      syncPlayButton();
+      selectVideo(vidIdx, true);
+    });
+  });
+
+  syncPlayButton();
+  selectVideo(0, true);
+  requestAnimationFrame(tick);
 }

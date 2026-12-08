@@ -9,10 +9,10 @@
   <meta name="description" content="Foodi transforme WhatsApp en votre moteur de commande, d'encaissement Wave & Orange Money sans commission, et de livraison résiliente même hors-ligne.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232E4036'/><path d='M16 6C10.48 6 6 10.48 6 16C6 17.9 6.53 19.67 7.45 21.19L6 26L10.95 24.58C12.43 25.47 14.16 26 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6Z' fill='%23CC5833'/></svg>">
 
-  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Cormorant Garamond, IBM Plex Mono -->
+  <!-- Google Fonts: Uniquement Plus Jakarta Sans & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS Compilé Localement (v3.4.17) -->
   <link rel="stylesheet" href="tailwind.css">
@@ -46,13 +46,13 @@
         </svg>
       </div>
       <div class="flex items-baseline gap-1.5 whitespace-nowrap">
-        <span class="font-display font-extrabold text-xl tracking-tight brand-text">Foodi</span>
-        <span class="text-[10px] font-mono tracking-widest uppercase px-1.5 py-0.5 rounded-full bg-argile/20 text-argile font-semibold border border-argile/30">PRO</span>
+        <span class="font-sans font-extrabold text-xl tracking-tight brand-text">Foodi</span>
+        <span class="text-[10px] font-sans tracking-widest uppercase px-1.5 py-0.5 rounded-full bg-argile/20 text-argile font-semibold border border-argile/30">PRO</span>
       </div>
     </a>
 
     <!-- Liens Bureau (Une seule ligne garantie, espacés du logo et du bouton CTA) -->
-    <div class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[11px] xl:text-xs font-mono tracking-wider uppercase whitespace-nowrap">
+    <div class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[11px] xl:text-xs font-sans tracking-wider uppercase whitespace-nowrap">
       <a href="#fonctionnalites" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Artefacts</a>
       <a href="#demo" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Démo Live</a>
       <a href="#double-flux" class="nav-item whitespace-nowrap hover:text-argile transition-colors">Sur Place &amp; Zones</a>
@@ -65,7 +65,7 @@
 
     <!-- CTA Navbar avec effet magnétique et glissement -->
     <div class="flex items-center gap-3 flex-shrink-0">
-      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20l'essai%20gratuit%20de%2014%20jours%20pour%20mon%20restaurant" target="_blank" rel="noopener noreferrer" class="btn-magnetic relative overflow-hidden group rounded-full bg-argile text-creme-pure px-5 py-2.5 text-xs font-mono font-medium uppercase tracking-wider shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20l'essai%20gratuit%20de%2014%20jours%20pour%20mon%20restaurant" target="_blank" rel="noopener noreferrer" class="btn-magnetic relative overflow-hidden group rounded-full bg-argile text-creme-pure px-5 py-2.5 text-xs font-sans font-medium uppercase tracking-wider shadow-lg flex items-center gap-2 whitespace-nowrap">
         <span class="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
           <span>Essai 14j</span>
           <svg class="w-3.5 h-3.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
@@ -92,7 +92,7 @@
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-mousse/80 border border-white/10 backdrop-blur-md mb-6">
           <span class="w-2 h-2 rounded-full bg-argile animate-ping"></span>
           <span class="w-2 h-2 -ml-4 rounded-full bg-argile"></span>
-          <span class="text-xs font-mono tracking-wider uppercase text-creme-darker">SaaS WhatsApp • Afrique de l'Ouest</span>
+          <span class="text-xs font-sans tracking-wider uppercase text-creme-darker">SaaS WhatsApp • Afrique de l'Ouest</span>
         </div>
 
         <!-- Titre Hero aligné sur une même ligne horizontale : [Nom concept] est le [Mot puissant]. -->
@@ -112,7 +112,7 @@
 
         <!-- CTA Principal & Réassurance -->
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 hero-cta-wrap">
-          <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20lancer%20mon%20restaurant%20sur%20WhatsApp" target="_blank" rel="noopener noreferrer" class="btn-magnetic group relative overflow-hidden rounded-2.5rem bg-argile text-creme-pure px-8 py-4 text-sm font-mono uppercase tracking-wider shadow-2xl flex items-center justify-center gap-3 w-full sm:w-auto">
+          <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20lancer%20mon%20restaurant%20sur%20WhatsApp" target="_blank" rel="noopener noreferrer" class="btn-magnetic group relative overflow-hidden rounded-2.5rem bg-argile text-creme-pure px-8 py-4 text-sm font-sans uppercase tracking-wider shadow-2xl flex items-center justify-center gap-3 w-full sm:w-auto">
             <span class="relative z-10 flex items-center gap-2.5 font-semibold">
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16C10.66 20.16 9.3 19.8 8.09 19.09L7.81 18.92L4.69 19.74L5.52 16.7L5.33 16.4C4.55 15.16 4.13 13.56 4.13 11.92C4.13 7.37 7.84 3.67 12.05 3.67Z"/></svg>
               <span>Démarrer l'essai gratuit de 14 jours</span>
@@ -122,7 +122,7 @@
           </a>
 
           <!-- Badges de réassurance -->
-          <div class="flex items-center gap-3 text-xs font-mono text-creme-darker/80">
+          <div class="flex items-center gap-3 text-xs font-sans text-creme-darker/80">
             <span class="flex items-center gap-1.5">
               <svg class="w-4 h-4 text-argile" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               Sans carte bancaire
@@ -138,7 +138,7 @@
     </div>
 
     <!-- Indicateur Scroll Discret -->
-    <div class="absolute bottom-6 right-8 hidden lg:flex items-center gap-3 text-xs font-mono text-creme-darker/60 uppercase tracking-widest z-10">
+    <div class="absolute bottom-6 right-8 hidden lg:flex items-center gap-3 text-xs font-sans text-creme-darker/60 uppercase tracking-widest z-10">
       <span>Scroll pour explorer</span>
       <div class="w-6 h-10 rounded-full border border-creme-darker/30 flex justify-center pt-2">
         <span class="w-1 h-2 rounded-full bg-argile animate-bounce"></span>
@@ -151,9 +151,9 @@
     <div class="container mx-auto max-w-6xl">
       <!-- Section Header -->
       <div class="mb-20 max-w-2xl">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">01 // Ingénierie Opérationnelle</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Trois artefacts logiciels calibrés pour votre cuisine
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">01 // Ingénierie Opérationnelle</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Trois artefacts logiciels calibrés pour votre <span class="font-serif italic font-normal text-argile pr-1">cuisine.</span>
         </h2>
         <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
           Chaque carte est un instrument fonctionnel conçu pour éliminer la friction entre votre client affamé, votre ligne de cuisson et vos encaissements.
@@ -167,10 +167,10 @@
         <div class="card-artefact bg-creme-pure rounded-3rem p-8 border border-mousse/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
           <div>
             <div class="flex items-center justify-between mb-6">
-              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact A-01</span>
-              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-mono font-medium">15s Chrono</span>
+              <span class="text-xs font-sans text-argile uppercase tracking-wider font-semibold">Artefact A-01</span>
+              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-sans font-medium">15s Chrono</span>
             </div>
-            <h3 class="text-2xl font-display font-bold text-mousse-deep mb-2">Prise de Commande 100% WhatsApp</h3>
+            <h3 class="text-2xl font-sans font-bold text-mousse-deep mb-2">Prise de Commande 100% WhatsApp</h3>
             <p class="text-sm text-charbon/70 mb-8 leading-relaxed">
               Vos clients commandent directement sur l'application qu'ils maîtrisent déjà, sans téléchargement d'application lourde.
             </p>
@@ -180,7 +180,7 @@
               <!-- Item 1 -->
               <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-mousse text-creme-pure border border-white/10 shadow-lg transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="0">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-[11px] font-mono text-argile-light uppercase">Étape 01 // Choix Plat</span>
+                  <span class="text-[11px] font-sans text-argile-light uppercase">Étape 01 // Choix Plat</span>
                   <span class="text-xs">🐟 3 500 F</span>
                 </div>
                 <div class="font-bold text-base text-creme-pure">Thiéboudienne Royal Pêcheur</div>
@@ -190,8 +190,8 @@
               <!-- Item 2 -->
               <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-creme-darker text-charbon border border-mousse/15 shadow-md transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="1">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-[11px] font-mono text-argile uppercase">Étape 02 // Parsing IA</span>
-                  <span class="text-xs font-mono">Dakar • Almadies</span>
+                  <span class="text-[11px] font-sans text-argile uppercase">Étape 02 // Parsing IA</span>
+                  <span class="text-xs font-sans">Dakar • Almadies</span>
                 </div>
                 <div class="font-bold text-base text-mousse-deep">Extraction automatique d'adresse</div>
                 <div class="text-xs text-charbon/70 mt-1">Nom du client, repère et horaire validés sans faute</div>
@@ -200,8 +200,8 @@
               <!-- Item 3 -->
               <div class="mixer-card absolute inset-x-0 rounded-2rem p-5 bg-argile text-creme-pure border border-white/20 shadow-md transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]" data-index="2">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-[11px] font-mono text-creme-pure/80 uppercase">Étape 03 // Cuisine KDS</span>
-                  <span class="text-xs font-mono">#CMD-942</span>
+                  <span class="text-[11px] font-sans text-creme-pure/80 uppercase">Étape 03 // Cuisine KDS</span>
+                  <span class="text-xs font-sans">#CMD-942</span>
                 </div>
                 <div class="font-bold text-base text-creme-pure">Ticket imprimé en cuisine</div>
                 <div class="text-xs text-creme-pure/90 mt-1">Transmis à l'équipe en 12.4 secondes réelles</div>
@@ -209,7 +209,7 @@
             </div>
           </div>
 
-          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-mono text-charbon/60">
+          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-sans text-charbon/60">
             <span>Cycle automatique 3.0s</span>
             <span class="text-argile font-medium">Rebond élastique</span>
           </div>
@@ -219,21 +219,21 @@
         <div class="card-artefact bg-charbon-pure text-creme-pure rounded-3rem p-8 border border-white/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
           <div>
             <div class="flex items-center justify-between mb-6">
-              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact B-02</span>
+              <span class="text-xs font-sans text-argile uppercase tracking-wider font-semibold">Artefact B-02</span>
               <!-- Label Flux en Direct avec point pulsant -->
-              <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-argile/20 border border-argile/30 text-argile-light text-[11px] font-mono">
+              <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-argile/20 border border-argile/30 text-argile-light text-[11px] font-sans">
                 <span class="w-1.5 h-1.5 rounded-full bg-argile animate-ping"></span>
                 <span class="w-1.5 h-1.5 -ml-3.5 rounded-full bg-argile"></span>
                 <span>Flux en Direct</span>
               </div>
             </div>
-            <h3 class="text-2xl font-display font-bold text-creme-pure mb-2">Encaissement Mobile Money 0%</h3>
+            <h3 class="text-2xl font-sans font-bold text-creme-pure mb-2">Encaissement Mobile Money 0%</h3>
             <p class="text-sm text-creme-darker/70 mb-6 leading-relaxed">
               Fini les 25% à 30% confisqués par les plateformes tierces. Vos fonds Wave et Orange Money arrivent directement sur votre solde.
             </p>
 
             <!-- Console Télémétrique Monospace Interactive -->
-            <div class="rounded-2rem bg-charbon-muted p-5 border border-white/10 font-mono text-xs shadow-inner min-h-[170px] flex flex-col justify-between">
+            <div class="rounded-2rem bg-charbon-muted p-5 border border-white/10 font-sans text-xs shadow-inner min-h-[170px] flex flex-col justify-between">
               <div>
                 <div class="text-[10px] text-creme-darker/50 uppercase tracking-widest mb-3 flex items-center justify-between">
                   <span>Télémétrie Passerelle API</span>
@@ -249,17 +249,17 @@
               <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/10 text-[11px]">
                 <div>
                   <span class="text-creme-darker/60 block text-[9px] uppercase">Commission prélevée</span>
-                  <span class="text-argile font-bold font-mono">0.00 FCFA</span>
+                  <span class="text-argile font-bold font-sans">0.00 FCFA</span>
                 </div>
                 <div>
                   <span class="text-creme-darker/60 block text-[9px] uppercase">Délai versement</span>
-                  <span class="text-green-400 font-bold font-mono">Immédiat (1s)</span>
+                  <span class="text-green-400 font-bold font-sans">Immédiat (1s)</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-creme-darker/60">
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs font-sans text-creme-darker/60">
             <span>Passerelles Wave & Orange Money</span>
             <span class="text-argile font-medium">Zéro intermédiaire</span>
           </div>
@@ -269,23 +269,23 @@
         <div class="card-artefact bg-creme-pure rounded-3rem p-8 border border-mousse/10 shadow-xl flex flex-col justify-between relative overflow-hidden group">
           <div>
             <div class="flex items-center justify-between mb-6">
-              <span class="text-xs font-mono text-argile uppercase tracking-wider font-semibold">Artefact C-03</span>
-              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-mono font-medium">2G & SMS Backup</span>
+              <span class="text-xs font-sans text-argile uppercase tracking-wider font-semibold">Artefact C-03</span>
+              <span class="px-2.5 py-1 rounded-full bg-mousse/10 text-mousse text-[11px] font-sans font-medium">2G & SMS Backup</span>
             </div>
-            <h3 class="text-2xl font-display font-bold text-mousse-deep mb-2">Résilience Hors-ligne 2G/SMS</h3>
+            <h3 class="text-2xl font-sans font-bold text-mousse-deep mb-2">Résilience Hors-ligne 2G/SMS</h3>
             <p class="text-sm text-charbon/70 mb-6 leading-relaxed">
               Coupure de fibre ou réseau saturé le samedi soir ? Foodi bascule sur relais SMS et synchronise vos tickets sans interruption.
             </p>
 
             <!-- Grille Hebdomadaire L M M J V S D avec Curseur SVG Animé -->
             <div class="rounded-2rem bg-creme p-4 border border-mousse/10 relative overflow-hidden" id="plannerGridContainer">
-              <div class="flex items-center justify-between mb-3 text-[11px] font-mono text-mousse">
+              <div class="flex items-center justify-between mb-3 text-[11px] font-sans text-mousse">
                 <span class="font-semibold">Protocole Veille Réseau</span>
                 <span class="text-argile font-bold" id="plannerStatus">Actif</span>
               </div>
 
               <!-- Jours L M M J V S D -->
-              <div class="grid grid-cols-7 gap-1.5 mb-4 text-center text-xs font-mono">
+              <div class="grid grid-cols-7 gap-1.5 mb-4 text-center text-xs font-sans">
                 <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="L">L</div>
                 <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="M">M</div>
                 <div class="planner-day py-2 rounded-lg bg-creme-pure border border-mousse/10 font-bold text-charbon/60" data-day="Me">M</div>
@@ -297,7 +297,7 @@
 
               <!-- Bouton Sauvegarder ciblé par le curseur -->
               <div class="flex justify-end">
-                <button id="plannerSaveBtn" class="px-4 py-1.5 rounded-full bg-mousse text-creme-pure text-[11px] font-mono tracking-wider transition-all duration-200">
+                <button id="plannerSaveBtn" class="px-4 py-1.5 rounded-full bg-mousse text-creme-pure text-[11px] font-sans tracking-wider transition-all duration-200">
                   Sauvegarder
                 </button>
               </div>
@@ -311,7 +311,7 @@
             </div>
           </div>
 
-          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-mono text-charbon/60">
+          <div class="pt-6 border-t border-mousse/10 flex items-center justify-between text-xs font-sans text-charbon/60">
             <span>Redondance opérateur locale</span>
             <span class="text-argile font-medium">99.98% uptime</span>
           </div>
@@ -327,9 +327,9 @@
       
       <!-- En-tête de section -->
       <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">01.5 // Démonstration En Direct</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Voyez comment vos clients commandent en 30 secondes
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">01.5 // Démonstration En Direct</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Voyez comment vos clients commandent en <span class="font-serif italic font-normal text-argile pr-1">30 secondes.</span>
         </h2>
         <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
           Aucune application lourde à télécharger. L'intégralité du tunnel de commande et d'encaissement se déroule directement dans l'application que vos clients utilisent déjà tous les jours : <span class="font-semibold text-mousse-deep">WhatsApp</span>.
@@ -342,7 +342,7 @@
         <!-- Colonne Smartphone Mockup (5 colonnes sur desktop) -->
         <div class="lg:col-span-5 flex flex-col items-center relative">
           <!-- Switcher Vidéo Animée (12s) / Capture Réelle -->
-          <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-creme border border-mousse/15 font-mono text-[11px] mb-6 shadow-sm relative z-20">
+          <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-creme border border-mousse/15 font-sans text-[11px] mb-6 shadow-sm relative z-20">
             <button id="demoModeVideo" type="button" class="px-4 py-1.5 rounded-full font-bold transition-all bg-mousse text-creme-pure shadow-md flex items-center gap-1.5">
               <span>▶</span>
               <span>Vidéo Animée (12s)</span>
@@ -372,14 +372,14 @@
                   <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-sm">🍲</div>
                     <div>
-                      <div class="text-xs font-display font-bold text-white leading-tight">Foodi Bot • Tantie Awa</div>
-                      <div class="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                      <div class="text-xs font-sans font-bold text-white leading-tight">Foodi Bot • Tantie Awa</div>
+                      <div class="text-[10px] font-sans text-emerald-400 flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>En ligne • 12s Démo</span>
                       </div>
                     </div>
                   </div>
-                  <span class="px-2 py-0.5 rounded-full bg-argile/25 border border-argile/40 text-[9px] font-mono uppercase tracking-wider text-argile-light font-bold">
+                  <span class="px-2 py-0.5 rounded-full bg-argile/25 border border-argile/40 text-[9px] font-sans uppercase tracking-wider text-argile-light font-bold">
                     VIDÉO
                   </span>
                 </div>
@@ -388,11 +388,11 @@
                 <div class="relative flex-1 overflow-hidden p-4 bg-[#0B141A]">
                   <!-- SCÈNE 1 (00-03s) : Commande WhatsApp -->
                   <div class="demo-video-scene is-active p-4 flex flex-col justify-center gap-3" data-scene="0">
-                    <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 mb-1">01 // Commande WhatsApp</div>
+                    <div class="text-[10px] font-sans uppercase tracking-widest text-emerald-400 mb-1">01 // Commande WhatsApp</div>
                     <!-- Bulle Bot -->
                     <div class="scene-anim-1 rounded-2xl rounded-tl-sm bg-[#202C33] p-3 border border-white/10 shadow-lg max-w-[92%]">
                       <div class="text-[11px] font-semibold text-emerald-300 mb-2">Menu du jour disponible :</div>
-                      <div class="space-y-1.5 text-[11px] font-mono">
+                      <div class="space-y-1.5 text-[11px] font-sans">
                         <div class="flex justify-between items-center bg-black/25 px-2.5 py-1.5 rounded-lg border border-argile/50 relative">
                           <span>🍗 Alloco Poulet Braisé</span>
                           <span class="text-amber-300 font-bold">3 000 F</span>
@@ -410,7 +410,7 @@
                       <span class="text-[9px] text-white/60 block text-right mt-1">12:45 ✓✓</span>
                     </div>
                     <!-- Résumé auto -->
-                    <div class="scene-anim-3 rounded-xl bg-mousse/90 border border-emerald-400/30 px-3 py-2 text-[11px] font-mono text-emerald-200 flex items-center justify-between">
+                    <div class="scene-anim-3 rounded-xl bg-mousse/90 border border-emerald-400/30 px-3 py-2 text-[11px] font-sans text-emerald-200 flex items-center justify-between">
                       <span>✓ Panier validé en 12s</span>
                       <span class="font-bold text-white">3 500 F</span>
                     </div>
@@ -418,52 +418,52 @@
 
                   <!-- SCÈNE 2 (03-06s) : Paiement Wave & OM 0% -->
                   <div class="demo-video-scene p-4 flex flex-col justify-center gap-3" data-scene="1">
-                    <div class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1">02 // Paiement Mobile Money 0%</div>
+                    <div class="text-[10px] font-sans uppercase tracking-widest text-sky-400 mb-1">02 // Paiement Mobile Money 0%</div>
                     <div class="scene-anim-1 rounded-2xl bg-[#16222A] p-4 border border-sky-400/30 shadow-xl">
                       <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-mono text-white/70">Total à régler</span>
-                        <span class="text-lg font-display font-extrabold text-white">3 500 FCFA</span>
+                        <span class="text-xs font-sans text-white/70">Total à régler</span>
+                        <span class="text-lg font-sans font-extrabold text-white">3 500 FCFA</span>
                       </div>
                       <div class="grid grid-cols-2 gap-2">
                         <div class="relative rounded-xl bg-sky-500/20 border-2 border-sky-400 px-3 py-2.5 text-center">
                           <div class="text-sm mb-0.5">🌊</div>
-                          <div class="text-[11px] font-mono font-bold text-sky-300">Wave 1-Clic</div>
+                          <div class="text-[11px] font-sans font-bold text-sky-300">Wave 1-Clic</div>
                           <span class="tap-ripple absolute inset-0 rounded-xl border-2 border-sky-300 pointer-events-none"></span>
                         </div>
                         <div class="rounded-xl bg-orange-500/15 border border-orange-400/30 px-3 py-2.5 text-center opacity-75">
                           <div class="text-sm mb-0.5">🟠</div>
-                          <div class="text-[11px] font-mono font-bold text-orange-300">Orange Money</div>
+                          <div class="text-[11px] font-sans font-bold text-orange-300">Orange Money</div>
                         </div>
                       </div>
                     </div>
                     <div class="scene-anim-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-3.5 text-center shadow-lg">
-                      <div class="text-emerald-300 font-display font-bold text-sm">✓ Paiement Wave Confirmé</div>
-                      <div class="text-[11px] font-mono text-white/85 mt-0.5">3 500 F reçus directement • 0% commission</div>
+                      <div class="text-emerald-300 font-sans font-bold text-sm">✓ Paiement Wave Confirmé</div>
+                      <div class="text-[11px] font-sans text-white/85 mt-0.5">3 500 F reçus directement • 0% commission</div>
                     </div>
-                    <div class="scene-anim-3 text-center text-[10px] font-mono text-emerald-300/80">
+                    <div class="scene-anim-3 text-center text-[10px] font-sans text-emerald-300/80">
                       ⚡ Rapprochement API instantané (0.8s)
                     </div>
                   </div>
 
                   <!-- SCÈNE 3 (06-09s) : Ticket Cuisine & Hors-Ligne -->
                   <div class="demo-video-scene p-4 flex flex-col justify-center gap-3" data-scene="2">
-                    <div class="text-[10px] font-mono uppercase tracking-widest text-argile-light mb-1">03 // Cuisine KDS & Relais 2G</div>
+                    <div class="text-[10px] font-sans uppercase tracking-widest text-argile-light mb-1">03 // Cuisine KDS & Relais 2G</div>
                     <div class="scene-anim-1 rounded-2xl bg-creme text-charbon p-4 shadow-xl border-l-4 border-argile">
                       <div class="flex items-center justify-between border-b border-charbon/10 pb-2 mb-2">
-                        <span class="font-mono font-bold text-xs text-mousse-deep">TICKET #CMD-482</span>
-                        <span class="px-2 py-0.5 rounded-full bg-argile text-white text-[9px] font-mono font-bold">EN CUISSON</span>
+                        <span class="font-sans font-bold text-xs text-mousse-deep">TICKET #CMD-482</span>
+                        <span class="px-2 py-0.5 rounded-full bg-argile text-white text-[9px] font-sans font-bold">EN CUISSON</span>
                       </div>
                       <div class="text-xs font-bold text-charbon mb-1">1× Alloco Poulet Braisé</div>
                       <div class="text-xs text-charbon/75 mb-3">1× Jus de Bissap Frais (50cl)</div>
                       <div class="w-full h-2 rounded-full bg-charbon/10 overflow-hidden">
                         <div class="h-full bg-argile rounded-full w-4/5 animate-pulse"></div>
                       </div>
-                      <div class="flex justify-between text-[10px] font-mono text-charbon/60 mt-1.5">
+                      <div class="flex justify-between text-[10px] font-sans text-charbon/60 mt-1.5">
                         <span>Payé Wave ✓</span>
                         <span class="text-mousse font-bold">Prêt dans 11 min</span>
                       </div>
                     </div>
-                    <div class="scene-anim-2 rounded-xl bg-mousse-deep border border-emerald-400/30 p-3 flex items-center gap-2.5 text-[11px] font-mono">
+                    <div class="scene-anim-2 rounded-xl bg-mousse-deep border border-emerald-400/30 p-3 flex items-center gap-2.5 text-[11px] font-sans">
                       <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></span>
                       <span class="text-emerald-200">Relais SMS/USSD actif même sans 4G</span>
                     </div>
@@ -471,19 +471,19 @@
 
                   <!-- SCÈNE 4 (09-12s) : Livraison & Satisfaction -->
                   <div class="demo-video-scene p-3.5 flex flex-col justify-between gap-2.5" data-scene="3">
-                    <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">04 // Livré Chaud & Client Ravi</div>
+                    <div class="text-[10px] font-sans uppercase tracking-widest text-emerald-400">04 // Livré Chaud & Client Ravi</div>
                     <div class="scene-anim-1 relative flex-1 rounded-2xl overflow-hidden border border-white/15 shadow-xl min-h-[210px]">
                       <img src="images/client-1.jpg" alt="Cliente souriante avec son plat chaud livré via Foodi" class="ken-burns-img w-full h-full object-cover">
                       <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-transparent to-transparent"></div>
                       <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                         <div>
-                          <div class="text-xs font-display font-bold text-white">« Chaud et délicieux ! »</div>
-                          <div class="text-[10px] font-mono text-amber-300">★★★★★ Service 5/5</div>
+                          <div class="text-xs font-sans font-bold text-white">« Chaud et délicieux ! »</div>
+                          <div class="text-[10px] font-sans text-amber-300">★★★★★ Service 5/5</div>
                         </div>
-                        <span class="px-2 py-1 rounded-full bg-emerald-500 text-charbon-pure text-[9px] font-mono font-bold uppercase">Livré 14 min</span>
+                        <span class="px-2 py-1 rounded-full bg-emerald-500 text-charbon-pure text-[9px] font-sans font-bold uppercase">Livré 14 min</span>
                       </div>
                     </div>
-                    <div class="scene-anim-2 rounded-xl bg-[#1F2C34] px-3 py-2 border border-white/10 flex items-center justify-between text-[11px] font-mono">
+                    <div class="scene-anim-2 rounded-xl bg-[#1F2C34] px-3 py-2 border border-white/10 flex items-center justify-between text-[11px] font-sans">
                       <span class="rider-motion inline-block">🛵 Salif • Livraison terminée</span>
                       <span class="text-emerald-400 font-bold">+3 500 F</span>
                     </div>
@@ -493,7 +493,7 @@
                 <!-- Barre de Contrôle Lecteur Vidéo -->
                 <div class="px-4 pt-2.5 pb-4 bg-[#161F25] border-t border-white/10 z-20 space-y-2.5">
                   <!-- Boutons chapitres 4 scènes -->
-                  <div class="grid grid-cols-4 gap-1 text-[9px] font-mono">
+                  <div class="grid grid-cols-4 gap-1 text-[9px] font-sans">
                     <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-argile text-creme-pure">01 Menu</button>
                     <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-white/10 text-creme-darker/60">02 Wave</button>
                     <button type="button" class="demo-segment-btn py-1 rounded-md font-bold transition-colors bg-white/10 text-creme-darker/60">03 KDS</button>
@@ -506,7 +506,7 @@
                   </div>
 
                   <!-- Contrôles Lecture / Pause / Rejouer + Timecode -->
-                  <div class="flex items-center justify-between text-[11px] font-mono">
+                  <div class="flex items-center justify-between text-[11px] font-sans">
                     <div class="flex items-center gap-2">
                       <button id="demoPlayPauseBtn" type="button" aria-label="Lire ou mettre en pause la vidéo" class="w-7 h-7 rounded-full bg-argile hover:bg-argile-hover text-white flex items-center justify-center transition-colors">
                         <svg id="demoPlayIcon" class="w-3.5 h-3.5 hidden fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -532,7 +532,7 @@
               <div class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs">
                 🌊
               </div>
-              <div class="text-left font-mono">
+              <div class="text-left font-sans">
                 <span class="text-[10px] text-creme-darker/70 block uppercase tracking-wider">Passerelle 0%</span>
                 <span class="text-xs font-bold text-creme-pure">Wave & OM Validés</span>
               </div>
@@ -542,7 +542,7 @@
             <div class="absolute -top-3 -right-2 sm:-right-4 px-3.5 py-2 rounded-full bg-mousse-deep/95 text-creme-pure border border-white/15 backdrop-blur-md shadow-xl flex items-center gap-2 z-30">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span class="w-2 h-2 -ml-4 rounded-full bg-emerald-400"></span>
-              <span class="text-[11px] font-mono text-emerald-300 font-semibold uppercase tracking-wider">100% Hors-Ligne</span>
+              <span class="text-[11px] font-sans text-emerald-300 font-semibold uppercase tracking-wider">100% Hors-Ligne</span>
             </div>
           </div>
         </div>
@@ -552,11 +552,11 @@
           
           <!-- Étape 1 -->
           <div class="demo-step-card is-step-active p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-sans text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
               01
             </div>
             <div>
-              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+              <h4 class="font-sans font-bold text-lg text-mousse-deep mb-1">
                 Menu automatique & Sélection en 1 clic
               </h4>
               <p class="text-sm text-charbon/75 font-light leading-relaxed">
@@ -567,11 +567,11 @@
 
           <!-- Étape 2 -->
           <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-argile text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+            <div class="w-10 h-10 rounded-full bg-argile text-creme-pure font-sans text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
               02
             </div>
             <div>
-              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+              <h4 class="font-sans font-bold text-lg text-mousse-deep mb-1">
                 Récapitulatif transparent avec livraison
               </h4>
               <p class="text-sm text-charbon/75 font-light leading-relaxed">
@@ -582,11 +582,11 @@
 
           <!-- Étape 3 -->
           <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+            <div class="w-10 h-10 rounded-full bg-mousse text-creme-pure font-sans text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
               03
             </div>
             <div>
-              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+              <h4 class="font-sans font-bold text-lg text-mousse-deep mb-1">
                 Encaissement instantané Wave, Orange Money ou Cash
               </h4>
               <p class="text-sm text-charbon/75 font-light leading-relaxed">
@@ -597,11 +597,11 @@
 
           <!-- Étape 4 -->
           <div class="demo-step-card p-6 rounded-2.5rem bg-creme border border-mousse/10 shadow-sm flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-charbon text-creme-pure font-mono text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
+            <div class="w-10 h-10 rounded-full bg-charbon text-creme-pure font-sans text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md">
               04
             </div>
             <div>
-              <h4 class="font-display font-bold text-lg text-mousse-deep mb-1">
+              <h4 class="font-sans font-bold text-lg text-mousse-deep mb-1">
                 Relais SMS & Assignation livreur immédiate
               </h4>
               <p class="text-sm text-charbon/75 font-light leading-relaxed">
@@ -612,13 +612,309 @@
 
           <!-- Call to action sous les étapes -->
           <div class="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20tester%20la%20démonstration%20en%20direct" target="_blank" rel="noopener noreferrer" class="btn-magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full bg-mousse text-creme-pure font-mono text-xs uppercase font-bold tracking-wider shadow-lg hover:bg-mousse-deep transition-colors">
+            <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20tester%20la%20démonstration%20en%20direct" target="_blank" rel="noopener noreferrer" class="btn-magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full bg-mousse text-creme-pure font-sans text-xs uppercase font-bold tracking-wider shadow-lg hover:bg-mousse-deep transition-colors">
               <span>Tester la démo sur WhatsApp</span>
               <svg class="w-4 h-4 text-argile" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             </a>
-            <span class="text-xs font-mono text-charbon/60">
+            <span class="text-xs font-sans text-charbon/60">
               ⚡ Cliquez sur une étape pour voir la scène vidéo
             </span>
+            <a href="#videos-service" class="text-xs font-sans font-semibold text-argile hover:underline">
+              ▶ Voir les 3 vidéos du service en action →
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- C2. VIDÉOS DU DÉROULEMENT DU SERVICE (3 VIDÉOS INTERACTIVES SUR PLACE / CUISINE 2G / LIVRAISON ZONE) -->
+  <section id="videos-service" class="py-24 md:py-36 px-6 md:px-12 bg-creme relative overflow-hidden">
+    <div class="container mx-auto max-w-6xl relative z-10">
+
+      <!-- En-tête de section (2 styles d'écriture uniquement : Plus Jakarta Sans + Cormorant Garamond italique) -->
+      <div class="text-center max-w-3xl mx-auto mb-14 md:mb-16">
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">01.6 // Le Service En Vidéo</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Le déroulement complet du service, filmé étape par <span class="font-serif italic font-normal text-argile pr-1">étape.</span>
+        </h2>
+        <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
+          Découvrez en vidéo comment Foodi orchestre la salle, la cuisine et la livraison dans la réalité quotidienne de votre restaurant.
+        </p>
+      </div>
+
+      <!-- Lecteur Cinéma 16:9 + Playlist des 3 Vidéos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+        <!-- Lecteur Vidéo Cinéma Principal (7 colonnes) -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="relative rounded-3rem overflow-hidden bg-charbon-pure border border-mousse/20 shadow-[0_25px_60px_-15px_rgba(28,40,34,0.28)] flex flex-col">
+
+            <!-- Barre supérieure du lecteur -->
+            <div class="px-5 py-3.5 bg-charbon-pure/95 border-b border-white/10 flex items-center justify-between gap-3 z-20">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-argile animate-pulse flex-shrink-0"></span>
+                <span id="serviceVideoBadge" class="text-[11px] font-sans font-bold uppercase tracking-wider text-argile-light truncate">
+                  VIDÉO 01 • SERVICE SUR PLACE
+                </span>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <span id="serviceVideoTimecode" class="text-[11px] font-sans font-semibold text-creme-darker/80 tabular-nums">00:00 / 00:12</span>
+              </div>
+            </div>
+
+            <!-- Viewport Vidéo 16:9 avec Scènes Animées -->
+            <div id="serviceVideoStage" class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-charbon-pure overflow-hidden select-none">
+
+              <!-- VIDÉO 1 : SERVICE SUR PLACE (QR Table -> Cuisine KDS + Caisse -> Paiement Wave) -->
+              <div class="service-video-group is-active absolute inset-0" data-video-id="0">
+                <!-- Scène 1.1 -->
+                <div class="service-video-scene is-active" data-scene-idx="0">
+                  <img src="images/service-qr-table.jpg" alt="Client scannant le QR Menu Foodi à sa table" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/30 to-charbon-pure/45"></div>
+                  <!-- Overlay Scan QR -->
+                  <div class="cinema-hud-1 absolute top-4 left-4 right-4 sm:right-auto sm:w-72 rounded-2xl bg-charbon-pure/85 backdrop-blur-md border border-white/15 p-3.5 shadow-2xl">
+                    <div class="flex items-center justify-between text-[10px] font-sans uppercase tracking-wider text-argile-light font-bold mb-1.5">
+                      <span>● Étape 01 • Table N°04</span>
+                      <span class="text-emerald-400">QR Scanné</span>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs font-sans text-creme-pure">
+                      <div class="font-bold">2× Poulet Yassa + 2× Bissap</div>
+                      <div class="text-[11px] text-creme-darker/70">Commande envoyée en 1 clic</div>
+                      <div class="qr-laser-scan absolute left-0 right-0 h-0.5 bg-argile shadow-[0_0_10px_#CC5833]"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scène 1.2 -->
+                <div class="service-video-scene" data-scene-idx="1">
+                  <img src="images/service-cuisine-kds.jpg" alt="Chef cuisinier recevant le ticket sur écran KDS Foodi" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/30 to-charbon-pure/45"></div>
+                  <div class="cinema-hud-1 absolute top-4 left-4 rounded-2xl bg-mousse-deep/90 backdrop-blur-md border border-emerald-400/35 p-3.5 shadow-2xl max-w-xs">
+                    <div class="text-[10px] font-sans uppercase tracking-wider text-emerald-400 font-bold mb-1">👨‍🍳 Écran Cuisine (KDS)</div>
+                    <div class="text-xs font-sans font-bold text-white">Ticket #TAB-04 • En cuisson</div>
+                    <div class="text-[11px] font-sans text-emerald-200/80 mt-0.5">2× Poulet Yassa • Prêt dans 12 min</div>
+                  </div>
+                  <div class="cinema-hud-2 hidden sm:block absolute top-4 right-4 rounded-2xl bg-charbon-pure/90 backdrop-blur-md border border-amber-300/35 p-3.5 shadow-2xl">
+                    <div class="text-[10px] font-sans uppercase tracking-wider text-amber-300 font-bold mb-1">🧾 Synchro Caisse</div>
+                    <div class="text-xs font-sans font-bold text-white">Facture #TAB-04 prête</div>
+                    <div class="text-[11px] font-sans text-creme-darker/75 mt-0.5">Total : 7 000 FCFA</div>
+                  </div>
+                </div>
+
+                <!-- Scène 1.3 -->
+                <div class="service-video-scene" data-scene-idx="2">
+                  <img src="images/service-caisse-wave.jpg" alt="Encaissement Wave sans commission en caisse" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/25 to-charbon-pure/40"></div>
+                  <div class="cinema-hud-1 absolute top-4 right-4 rounded-2xl bg-emerald-600/90 backdrop-blur-md border border-emerald-300/40 px-4 py-3 shadow-2xl text-creme-pure">
+                    <div class="text-[10px] font-sans uppercase tracking-wider font-bold text-emerald-100">✓ Paiement Wave Validé</div>
+                    <div class="text-base font-sans font-extrabold mt-0.5">7 000 FCFA encaissés</div>
+                    <div class="text-[11px] font-sans text-emerald-100/90">0% commission • Reçu envoyé</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIDÉO 2 : CUISINE & RELAIS HORS-LIGNE 2G/SMS -->
+              <div class="service-video-group hidden absolute inset-0" data-video-id="1">
+                <!-- Scène 2.1 -->
+                <div class="service-video-scene is-active" data-scene-idx="0">
+                  <img src="images/service-cuisine-kds.jpg" alt="Flux cuisine continu sur écran KDS" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/30 to-charbon-pure/45"></div>
+                  <div class="cinema-hud-1 absolute top-4 left-4 rounded-2xl bg-charbon-pure/90 backdrop-blur-md border border-argile/45 p-3.5 shadow-2xl max-w-xs">
+                    <div class="text-[10px] font-sans uppercase tracking-wider text-argile-light font-bold mb-1">🔥 Coup de Feu Midi</div>
+                    <div class="text-xs font-sans font-bold text-white">14 tickets en file active</div>
+                    <div class="text-[11px] font-sans text-creme-darker/75 mt-0.5">Priorisation automatique par heure</div>
+                  </div>
+                </div>
+
+                <!-- Scène 2.2 -->
+                <div class="service-video-scene" data-scene-idx="1">
+                  <img src="images/service-caisse-wave.jpg" alt="Caisse continuant de fonctionner en mode relais SMS 2G" class="ken-burns-cinema w-full h-full object-cover filter brightness-90">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-mousse-deep/45 to-charbon-pure/50"></div>
+                  <div class="cinema-hud-1 absolute top-4 left-4 right-4 sm:right-auto sm:w-80 rounded-2xl bg-mousse-deep/95 backdrop-blur-md border border-emerald-400/50 p-4 shadow-2xl">
+                    <div class="flex items-center gap-2 text-[10px] font-sans uppercase tracking-wider text-emerald-400 font-bold mb-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                      <span>Coupure Fibre Détectée → Relais 2G/SMS</span>
+                    </div>
+                    <div class="text-xs font-sans font-bold text-white">Ticket #CMD-519 reçu par SMS crypté</div>
+                    <div class="text-[11px] font-sans text-emerald-200/85 mt-1">Impression thermique maintenue • 0 commande perdue</div>
+                  </div>
+                </div>
+
+                <!-- Scène 2.3 -->
+                <div class="service-video-scene" data-scene-idx="2">
+                  <img src="images/client-2.jpg" alt="Client récupérant son plat chaud prêt à temps" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/25 to-charbon-pure/40"></div>
+                  <div class="cinema-hud-1 absolute top-4 right-4 rounded-2xl bg-charbon-pure/90 backdrop-blur-md border border-emerald-400/40 px-4 py-3 shadow-2xl text-creme-pure">
+                    <div class="text-[10px] font-sans uppercase tracking-wider font-bold text-emerald-400">✓ Synchro Rétablie</div>
+                    <div class="text-sm font-sans font-extrabold mt-0.5">Client notifié sur WhatsApp</div>
+                    <div class="text-[11px] font-sans text-creme-darker/80">Service continu à 99.98%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIDÉO 3 : COMMANDE À DISTANCE & LIVRAISON PAR LOCALITÉ -->
+              <div class="service-video-group hidden absolute inset-0" data-video-id="2">
+                <!-- Scène 3.1 -->
+                <div class="service-video-scene is-active" data-scene-idx="0">
+                  <img src="images/client-3.jpg" alt="Clients commandant depuis leur quartier sur WhatsApp" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/30 to-charbon-pure/45"></div>
+                  <div class="cinema-hud-1 absolute top-4 left-4 rounded-2xl bg-charbon-pure/90 backdrop-blur-md border border-white/15 p-3.5 shadow-2xl max-w-xs">
+                    <div class="text-[10px] font-sans uppercase tracking-wider text-argile-light font-bold mb-1">📍 Localité Détectée</div>
+                    <div class="text-xs font-sans font-bold text-white">Client Virtuel • Secteur Plateau</div>
+                    <div class="text-[11px] font-sans text-emerald-300 mt-0.5">Match : Restaurant partenaire à 450 m</div>
+                  </div>
+                </div>
+
+                <!-- Scène 3.2 -->
+                <div class="service-video-scene" data-scene-idx="1">
+                  <img src="images/service-livreur-zone.jpg" alt="Livreur Foodi de zone remettant la commande chaude au client" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/25 to-charbon-pure/40"></div>
+                  <div class="cinema-hud-1 absolute top-4 left-4 rounded-2xl bg-mousse/95 backdrop-blur-md border border-emerald-400/40 p-3.5 shadow-2xl">
+                    <div class="text-[10px] font-sans uppercase tracking-wider text-emerald-300 font-bold mb-1">🛵 Brigade Locale Assignée</div>
+                    <div class="text-xs font-sans font-bold text-white">Salif Diop • Livreur de zone</div>
+                    <div class="text-[11px] font-sans text-creme-darker/85 mt-0.5">Itinéraire WhatsApp GPS • Arrivée 11 min</div>
+                  </div>
+                </div>
+
+                <!-- Scène 3.3 -->
+                <div class="service-video-scene" data-scene-idx="2">
+                  <img src="images/client-4.jpg" alt="Cliente satisfaite avec son plat livré chaud" class="ken-burns-cinema w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-charbon-pure via-charbon-pure/25 to-charbon-pure/40"></div>
+                  <div class="cinema-hud-1 absolute top-4 right-4 rounded-2xl bg-argile/95 backdrop-blur-md border border-white/20 px-4 py-3 shadow-2xl text-creme-pure">
+                    <div class="text-[10px] font-sans uppercase tracking-wider font-bold text-creme-pure/90">★★★★★ Livré Chaud</div>
+                    <div class="text-sm font-sans font-extrabold mt-0.5">Commande clôturée en 14 min</div>
+                    <div class="text-[11px] font-sans text-creme-pure/85">Marge 100% pour le restaurant</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sous-titre narratif synchronisé en bas de la vidéo -->
+              <div class="absolute bottom-3 left-3 right-3 z-20 pointer-events-none">
+                <div class="rounded-2xl bg-charbon-pure/85 backdrop-blur-md border border-white/15 px-4 py-2.5 flex items-center justify-between gap-3">
+                  <p id="serviceVideoCaption" class="text-xs sm:text-sm font-sans font-medium text-creme-pure leading-snug">
+                    Le client scanne le QR Menu sur sa table et valide ses plats en moins de 15 secondes.
+                  </p>
+                  <span id="serviceVideoChapterBadge" class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-argile text-creme-pure text-[10px] font-sans font-bold uppercase tracking-wider flex-shrink-0">
+                    Scène 1/3
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contrôles Vidéo Cinéma (Play/Pause, Rejouer, Scrubber Timeline, Chapitres) -->
+            <div class="p-4 sm:p-5 bg-charbon-pure text-creme-pure border-t border-white/10 space-y-3">
+              <!-- Barre de progression cliquable -->
+              <div id="serviceVideoTimeline" class="w-full h-2 rounded-full bg-white/15 overflow-hidden cursor-pointer relative group" title="Cliquer pour avancer dans la vidéo">
+                <div id="serviceVideoProgress" class="h-full bg-argile rounded-full transition-none" style="width: 0%;"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Boutons transport -->
+                <div class="flex items-center gap-2">
+                  <button id="serviceVideoPlayPause" type="button" aria-label="Lire ou mettre en pause la vidéo du service" class="px-3.5 py-1.5 rounded-full bg-argile hover:bg-argile-hover text-creme-pure text-xs font-sans font-bold flex items-center gap-1.5 transition-colors">
+                    <span id="servicePlayGlyph" class="hidden">▶</span>
+                    <span id="servicePauseGlyph">❚❚</span>
+                    <span id="servicePlayPauseLabel">Pause</span>
+                  </button>
+                  <button id="serviceVideoReplay" type="button" aria-label="Rejouer la vidéo" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-creme-pure text-xs font-sans font-semibold transition-colors">
+                    ↺ Rejouer
+                  </button>
+                  <button id="serviceVideoNext" type="button" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-creme-pure text-xs font-sans font-semibold transition-colors">
+                    Vidéo suivante →
+                  </button>
+                </div>
+
+                <!-- Sélecteur chapitres de la vidéo en cours -->
+                <div class="flex items-center gap-1.5 text-[11px] font-sans">
+                  <button type="button" class="service-chapter-btn px-2.5 py-1 rounded-full font-bold bg-argile text-creme-pure transition-colors" data-chapter="0">01 Début</button>
+                  <button type="button" class="service-chapter-btn px-2.5 py-1 rounded-full font-bold bg-white/10 text-creme-darker/75 hover:bg-white/20 transition-colors" data-chapter="1">02 Action</button>
+                  <button type="button" class="service-chapter-btn px-2.5 py-1 rounded-full font-bold bg-white/10 text-creme-darker/75 hover:bg-white/20 transition-colors" data-chapter="2">03 Final</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Playlist des 3 Vidéos du Service (5 colonnes) -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+
+          <!-- Carte Playlist 1 -->
+          <button type="button" class="service-playlist-card is-video-active text-left rounded-2.5rem p-5 bg-creme-pure border border-mousse/15 shadow-sm flex items-center gap-4" data-video-select="0">
+            <div class="relative w-24 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-charbon-pure">
+              <img src="images/service-qr-table.jpg" alt="Miniature vidéo service sur place" class="w-full h-full object-cover">
+              <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-xs font-bold">▶</span>
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-sans font-bold">00:12</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-sans font-bold uppercase tracking-wider text-argile">Vidéo 01 • Sur Place</span>
+                <span class="playlist-status-pill px-2 py-0.5 rounded-full bg-argile/15 text-argile text-[9px] font-sans font-bold uppercase">En lecture</span>
+              </div>
+              <h3 class="text-base font-sans font-extrabold text-mousse-deep leading-snug mb-1">
+                Scan QR Table → Cuisine KDS &amp; Caisse
+              </h3>
+              <p class="text-xs font-sans text-charbon/70 font-light line-clamp-2">
+                De la prise de commande en salle jusqu'à la facture client et l'encaissement Wave à 0%.
+              </p>
+            </div>
+          </button>
+
+          <!-- Carte Playlist 2 -->
+          <button type="button" class="service-playlist-card text-left rounded-2.5rem p-5 bg-creme-pure border border-mousse/15 shadow-sm flex items-center gap-4" data-video-select="1">
+            <div class="relative w-24 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-charbon-pure">
+              <img src="images/service-cuisine-kds.jpg" alt="Miniature vidéo cuisine KDS et relais SMS" class="w-full h-full object-cover">
+              <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-xs font-bold">▶</span>
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-sans font-bold">00:12</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-sans font-bold uppercase tracking-wider text-mousse">Vidéo 02 • Cuisine &amp; 2G</span>
+                <span class="playlist-status-pill hidden px-2 py-0.5 rounded-full bg-argile/15 text-argile text-[9px] font-sans font-bold uppercase">En lecture</span>
+              </div>
+              <h3 class="text-base font-sans font-extrabold text-mousse-deep leading-snug mb-1">
+                Flux Cuisine KDS &amp; Secours SMS 2G
+              </h3>
+              <p class="text-xs font-sans text-charbon/70 font-light line-clamp-2">
+                Comment la cuisine continue de recevoir et imprimer les tickets même en cas de coupure internet.
+              </p>
+            </div>
+          </button>
+
+          <!-- Carte Playlist 3 -->
+          <button type="button" class="service-playlist-card text-left rounded-2.5rem p-5 bg-creme-pure border border-mousse/15 shadow-sm flex items-center gap-4" data-video-select="2">
+            <div class="relative w-24 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-charbon-pure">
+              <img src="images/service-livreur-zone.jpg" alt="Miniature vidéo livraison par localité" class="w-full h-full object-cover">
+              <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-xs font-bold">▶</span>
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-sans font-bold">00:12</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-sans font-bold uppercase tracking-wider text-mousse">Vidéo 03 • Livraison</span>
+                <span class="playlist-status-pill hidden px-2 py-0.5 rounded-full bg-argile/15 text-argile text-[9px] font-sans font-bold uppercase">En lecture</span>
+              </div>
+              <h3 class="text-base font-sans font-extrabold text-mousse-deep leading-snug mb-1">
+                Routage Localité &amp; Livraison Chaude
+              </h3>
+              <p class="text-xs font-sans text-charbon/70 font-light line-clamp-2">
+                Orientation automatique vers le restaurant et le livreur de la zone du client pour livrer en 14 min.
+              </p>
+            </div>
+          </button>
+
+          <!-- Réassurance / CTA rapide -->
+          <div class="rounded-2.5rem p-5 bg-mousse text-creme-pure flex items-center justify-between gap-4 shadow-lg">
+            <div>
+              <div class="text-xs font-sans font-bold uppercase tracking-wider text-argile-light">Prêt pour votre salle ?</div>
+              <div class="text-sm font-sans font-semibold mt-0.5">Testez ce workflow en direct sur votre WhatsApp.</div>
+            </div>
+            <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20voir%20une%20d%C3%A9mo%20compl%C3%A8te%20du%20service" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-argile hover:bg-argile-hover text-creme-pure text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-colors">
+              Tester →
+            </a>
           </div>
 
         </div>
@@ -640,11 +936,11 @@
       
       <!-- En-tête de section avec typographie nette et moderne -->
       <div class="max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-mono tracking-widest uppercase text-emerald-400 font-semibold block mb-4">
+        <span class="text-xs font-sans tracking-widest uppercase text-emerald-400 font-semibold block mb-4">
           LA RÉVOLUTION WHATSAPP RESTAURATION
         </span>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-creme-pure leading-tight mb-5">
-          Pourquoi les restaurateurs d'Afrique de l'Ouest choisissent Foodi
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-extrabold tracking-tight text-creme-pure leading-tight mb-5">
+          Pourquoi les restaurateurs d'Afrique de l'Ouest choisissent <span class="font-serif italic font-normal text-argile pr-1">Foodi.</span>
         </h2>
         <p class="text-base sm:text-lg text-creme-darker/80 font-sans font-light leading-relaxed max-w-2xl mx-auto">
           Vous perdez chaque jour des milliers de francs CFA en temps perdu, mauvaises commandes et clients qui abandonnent sur WhatsApp.
@@ -658,7 +954,7 @@
         <div class="manifesto-fade manifesto-part-1 rounded-3rem p-7 sm:p-10 bg-charbon-muted/70 border border-red-500/25 shadow-2xl relative flex flex-col justify-between backdrop-blur-md">
           <div>
             <!-- Badge statut rouge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono font-semibold tracking-wider mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-sans font-semibold tracking-wider mb-8">
               <span>✕</span>
               <span>Sans Foodi (Méthode manuelle)</span>
             </div>
@@ -668,7 +964,7 @@
               
               <!-- Point 1 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-red-400">
                   <span class="mt-0.5 text-base flex-shrink-0">✕</span>
                   <span>Clients qui attendent 30 min votre réponse :</span>
                 </div>
@@ -679,7 +975,7 @@
 
               <!-- Point 2 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-red-400">
                   <span class="mt-0.5 text-base flex-shrink-0">✕</span>
                   <span>Erreurs de plats et d'adresses :</span>
                 </div>
@@ -690,7 +986,7 @@
 
               <!-- Point 3 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-red-400">
                   <span class="mt-0.5 text-base flex-shrink-0">✕</span>
                   <span>Fausses preuves de virement Mobile Money :</span>
                 </div>
@@ -701,7 +997,7 @@
 
               <!-- Point 4 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-red-400">
                   <span class="mt-0.5 text-base flex-shrink-0">✕</span>
                   <span>Livreurs perdus ou injoignables :</span>
                 </div>
@@ -712,7 +1008,7 @@
 
               <!-- Point 5 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-red-400">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-red-400">
                   <span class="mt-0.5 text-base flex-shrink-0">✕</span>
                   <span>Coupure internet = Restaurant paralysé :</span>
                 </div>
@@ -724,7 +1020,7 @@
             </div>
           </div>
 
-          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-mono text-red-400/80">
+          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-sans text-red-400/80">
             Pertes estimées : 15% à 25% de votre chiffre d'affaires
           </div>
         </div>
@@ -737,7 +1033,7 @@
 
           <div>
             <!-- Badge statut vert -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold tracking-wider mb-8 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-sans font-semibold tracking-wider mb-8 shadow-sm">
               <span class="text-emerald-400">✓</span>
               <span>Avec Foodi (100% Automatisé)</span>
             </div>
@@ -747,7 +1043,7 @@
               
               <!-- Point 1 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-emerald-300">
                   <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
                   <span>Réponse instantanée 24h/24 & 7j/7 :</span>
                 </div>
@@ -758,7 +1054,7 @@
 
               <!-- Point 2 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-emerald-300">
                   <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
                   <span>Catalogue visuel interactif sans data lourde :</span>
                 </div>
@@ -769,7 +1065,7 @@
 
               <!-- Point 3 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-emerald-300">
                   <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
                   <span>Validation automatique des paiements :</span>
                 </div>
@@ -780,7 +1076,7 @@
 
               <!-- Point 4 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-emerald-300">
                   <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
                   <span>Assignation livreur en 1 clic :</span>
                 </div>
@@ -791,7 +1087,7 @@
 
               <!-- Point 5 -->
               <div class="space-y-1">
-                <div class="flex items-start gap-2.5 text-sm sm:text-base font-display font-bold text-emerald-300">
+                <div class="flex items-start gap-2.5 text-sm sm:text-base font-sans font-bold text-emerald-300">
                   <span class="mt-0.5 text-emerald-400 flex-shrink-0 text-base">✓</span>
                   <span>Mode 100% Hors-Ligne (Breveté) :</span>
                 </div>
@@ -803,7 +1099,7 @@
             </div>
           </div>
 
-          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-mono text-emerald-400 flex items-center justify-between">
+          <div class="pt-6 mt-8 border-t border-white/10 text-xs font-sans text-emerald-400 flex items-center justify-between">
             <span>Gain de productivité : +40%</span>
             <span class="font-bold">Zéro commande ratée</span>
           </div>
@@ -814,20 +1110,20 @@
       <!-- Statistiques d'Impact -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-white/10 text-center">
         <div>
-          <div class="text-3xl md:text-4xl font-display font-extrabold text-argile mb-1">1 450+</div>
-          <div class="text-xs font-mono text-creme-darker/70 uppercase">Cuisines Actives</div>
+          <div class="text-3xl md:text-4xl font-sans font-extrabold text-argile mb-1">1 450+</div>
+          <div class="text-xs font-sans text-creme-darker/70 uppercase">Cuisines Actives</div>
         </div>
         <div>
-          <div class="text-3xl md:text-4xl font-display font-extrabold text-creme-pure mb-1">0%</div>
-          <div class="text-xs font-mono text-creme-darker/70 uppercase">Commission sur Ventes</div>
+          <div class="text-3xl md:text-4xl font-sans font-extrabold text-creme-pure mb-1">0%</div>
+          <div class="text-xs font-sans text-creme-darker/70 uppercase">Commission sur Ventes</div>
         </div>
         <div>
-          <div class="text-3xl md:text-4xl font-display font-extrabold text-argile mb-1">12.4s</div>
-          <div class="text-xs font-mono text-creme-darker/70 uppercase">Temps Commande Moyen</div>
+          <div class="text-3xl md:text-4xl font-sans font-extrabold text-argile mb-1">12.4s</div>
+          <div class="text-xs font-sans text-creme-darker/70 uppercase">Temps Commande Moyen</div>
         </div>
         <div>
-          <div class="text-3xl md:text-4xl font-display font-extrabold text-creme-pure mb-1">100%</div>
-          <div class="text-xs font-mono text-creme-darker/70 uppercase">Restaurants Africains</div>
+          <div class="text-3xl md:text-4xl font-sans font-extrabold text-creme-pure mb-1">100%</div>
+          <div class="text-xs font-sans text-creme-darker/70 uppercase">Restaurants Africains</div>
         </div>
       </div>
 
@@ -839,9 +1135,9 @@
     <div class="container mx-auto max-w-6xl relative z-10">
       <!-- En-tête de section -->
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">02.5 // Solution Tout Type de Restaurant</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Client Physique sur place ou Client Virtuel par zone : un seul moteur
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">02.5 // Solution Tout Type de Restaurant</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Client Physique sur place ou Client Virtuel par zone : un seul <span class="font-serif italic font-normal text-argile pr-1">moteur.</span>
         </h2>
         <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
           Foodi unifie la gestion en salle (QR Menu, écran cuisine et caisse synchronisés) et la livraison à distance optimisée par localité de restaurant et de livreur.
@@ -855,13 +1151,13 @@
         <div class="rounded-3rem p-7 sm:p-10 bg-creme-pure border border-mousse/15 shadow-xl flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3.5 py-1.5 rounded-full bg-mousse/10 text-mousse text-xs font-mono font-bold uppercase tracking-wider">
+              <span class="px-3.5 py-1.5 rounded-full bg-mousse/10 text-mousse text-xs font-sans font-bold uppercase tracking-wider">
                 01 // Client Physique (Sur Place)
               </span>
-              <span class="text-xs font-mono text-argile font-semibold">QR Menu → Cuisine + Caisse</span>
+              <span class="text-xs font-sans text-argile font-semibold">QR Menu → Cuisine + Caisse</span>
             </div>
 
-            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-3">
+            <h3 class="text-2xl sm:text-3xl font-sans font-extrabold text-mousse-deep mb-3">
               Scan sur table, cuisine &amp; caisse synchronisées
             </h3>
             <p class="text-sm text-charbon/75 font-light leading-relaxed mb-6">
@@ -871,23 +1167,23 @@
             <!-- Étapes du flux physique -->
             <div class="space-y-3.5 mb-7 text-xs sm:text-sm">
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
-                <span class="w-6 h-6 rounded-full bg-mousse text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <span class="w-6 h-6 rounded-full bg-mousse text-creme-pure font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
                 <div>
-                  <span class="font-display font-bold text-mousse-deep block">Scan du QR Code Menu</span>
+                  <span class="font-sans font-bold text-mousse-deep block">Scan du QR Code Menu</span>
                   <span class="text-charbon/70 font-light">Le client physique consulte les plats disponibles et valide sa commande sans attendre un serveur.</span>
                 </div>
               </div>
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
-                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
                 <div>
-                  <span class="font-display font-bold text-mousse-deep block">Double réception simultanée : Cuisine &amp; Caisse</span>
+                  <span class="font-sans font-bold text-mousse-deep block">Double réception simultanée : Cuisine &amp; Caisse</span>
                   <span class="text-charbon/70 font-light">Le cuisinier voit les plats sur son écran cuisine (KDS) pendant que la caisse reçoit le ticket pour facturer directement.</span>
                 </div>
               </div>
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-creme border border-mousse/10">
-                <span class="w-6 h-6 rounded-full bg-charbon text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <span class="w-6 h-6 rounded-full bg-charbon text-creme-pure font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
                 <div>
-                  <span class="font-display font-bold text-mousse-deep block">Facture &amp; prix envoyés au client</span>
+                  <span class="font-sans font-bold text-mousse-deep block">Facture &amp; prix envoyés au client</span>
                   <span class="text-charbon/70 font-light">Le client reçoit automatiquement sa note détaillée et le prix exact à régler.</span>
                 </div>
               </div>
@@ -897,13 +1193,13 @@
           <!-- Mini Simulateur Interactif Salle : Cuisine + Caisse + Client -->
           <div class="rounded-2rem bg-charbon-pure text-creme-pure p-5 border border-white/10 shadow-inner">
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-argile-light font-semibold">Simulation Synchro Temps Réel</span>
-              <button id="simulateTableBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-argile hover:bg-argile-hover text-creme-pure text-[11px] font-mono font-bold transition-transform active:scale-95">
+              <span class="text-[11px] font-sans uppercase tracking-wider text-argile-light font-semibold">Simulation Synchro Temps Réel</span>
+              <button id="simulateTableBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-argile hover:bg-argile-hover text-creme-pure text-[11px] font-sans font-bold transition-transform active:scale-95">
                 Simuler Scan Table
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-mono" id="tableSyncScreens">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-sans" id="tableSyncScreens">
               <div class="rounded-xl bg-charbon-muted p-3 border border-white/10">
                 <span class="text-emerald-400 block text-[10px] uppercase mb-1">👨‍🍳 Écran Cuisine</span>
                 <div class="font-bold text-white" id="simKitchenOrder">#TAB-04 • En file</div>
@@ -927,13 +1223,13 @@
         <div class="rounded-3rem p-7 sm:p-10 bg-mousse text-creme-pure border border-white/10 shadow-xl flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3.5 py-1.5 rounded-full bg-argile/25 border border-argile/40 text-argile-light text-xs font-mono font-bold uppercase tracking-wider">
+              <span class="px-3.5 py-1.5 rounded-full bg-argile/25 border border-argile/40 text-argile-light text-xs font-sans font-bold uppercase tracking-wider">
                 02 // Client Virtuel (À Distance)
               </span>
-              <span class="text-xs font-mono text-emerald-300 font-semibold">Zone → Resto + Livreur Local</span>
+              <span class="text-xs font-sans text-emerald-300 font-semibold">Zone → Resto + Livreur Local</span>
             </div>
 
-            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-creme-pure mb-3">
+            <h3 class="text-2xl sm:text-3xl font-sans font-extrabold text-creme-pure mb-3">
               Chaque localité reliée à son restaurant &amp; son livreur
             </h3>
             <p class="text-sm text-creme-darker/80 font-light leading-relaxed mb-6">
@@ -943,23 +1239,23 @@
             <!-- Étapes du flux virtuel -->
             <div class="space-y-3.5 mb-7 text-xs sm:text-sm">
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
-                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <span class="w-6 h-6 rounded-full bg-argile text-creme-pure font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
                 <div>
-                  <span class="font-display font-bold text-creme-pure block">Sélection de la localité du client</span>
+                  <span class="font-sans font-bold text-creme-pure block">Sélection de la localité du client</span>
                   <span class="text-creme-darker/75 font-light">Le client choisit son quartier ou partage sa position WhatsApp en un clic.</span>
                 </div>
               </div>
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
-                <span class="w-6 h-6 rounded-full bg-emerald-500 text-charbon-pure font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <span class="w-6 h-6 rounded-full bg-emerald-500 text-charbon-pure font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
                 <div>
-                  <span class="font-display font-bold text-creme-pure block">Matching avec le restaurant de la zone</span>
+                  <span class="font-sans font-bold text-creme-pure block">Matching avec le restaurant de la zone</span>
                   <span class="text-creme-darker/75 font-light">Le plat est préparé par un restaurant partenaire situé dans la même localité pour arriver chaud.</span>
                 </div>
               </div>
               <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mousse-deep/80 border border-white/10">
-                <span class="w-6 h-6 rounded-full bg-creme-pure text-mousse-deep font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <span class="w-6 h-6 rounded-full bg-creme-pure text-mousse-deep font-sans text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
                 <div>
-                  <span class="font-display font-bold text-creme-pure block">Dispatch au livreur de cette localité</span>
+                  <span class="font-sans font-bold text-creme-pure block">Dispatch au livreur de cette localité</span>
                   <span class="text-creme-darker/75 font-light">Un coursier dédié au secteur récupère le colis et livre rapidement sans se perdre.</span>
                 </div>
               </div>
@@ -968,17 +1264,17 @@
 
           <!-- Sélecteur Interactif par Localité -->
           <div class="rounded-2rem bg-mousse-deep p-5 border border-white/10 shadow-inner">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-creme-darker/70 mb-3">
+            <div class="text-[11px] font-sans uppercase tracking-wider text-creme-darker/70 mb-3">
               Testez le routage automatique par localité :
             </div>
             <div class="flex flex-wrap gap-2 mb-4" id="localityButtons">
-              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-argile text-creme-pure shadow-md" data-zone="plateau">Plateau</button>
-              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="almadies">Almadies</button>
-              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="mermoz">Mermoz</button>
-              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="parcelles">Parcelles</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-sans font-bold transition-all bg-argile text-creme-pure shadow-md" data-zone="plateau">Plateau</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-sans font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="almadies">Almadies</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-sans font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="mermoz">Mermoz</button>
+              <button type="button" class="locality-btn px-3 py-1.5 rounded-full text-xs font-sans font-bold transition-all bg-white/10 text-creme-darker hover:bg-white/20" data-zone="parcelles">Parcelles</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] font-mono">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] font-sans">
               <div class="rounded-xl bg-charbon-pure/60 p-3 border border-white/10">
                 <span class="text-argile-light block text-[10px] uppercase mb-1">🍽️ Restaurant de la zone</span>
                 <div class="font-bold text-white" id="zoneRestoName">Le Palais du Thiéboudienne</div>
@@ -994,6 +1290,12 @@
         </div>
 
       </div>
+
+      <div class="mt-10 text-center">
+        <a href="#videos-service" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mousse text-creme-pure text-xs font-sans font-bold uppercase tracking-wider shadow-lg hover:bg-mousse-deep transition-colors">
+          <span>▶ Visionner ces 2 flux en vidéo étape par étape</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1002,9 +1304,9 @@
     <div class="container mx-auto max-w-5xl">
       <!-- Section Header -->
       <div class="mb-16 text-center max-w-2xl mx-auto">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">03 // Architecture Système</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Le Protocole d'Exécution en 3 Paliers
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">03 // Architecture Système</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Le Protocole d'Exécution en <span class="font-serif italic font-normal text-argile pr-1">3 Paliers.</span>
         </h2>
         <p class="text-base text-charbon/75 font-light">
           Comment Foodi orchestre chaque commande depuis le premier message WhatsApp jusqu'au départ du coursier.
@@ -1017,14 +1319,14 @@
         <!-- CARTE PROTOCOLE 01 : Client Physique -> Scan QR + Synchro Cuisine & Caisse (Animation Anneaux Concentriques) -->
         <div class="protocol-card rounded-3rem p-8 md:p-12 bg-creme-pure border border-mousse/15 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="1">
           <div class="max-w-lg">
-            <span class="text-sm font-mono text-argile font-bold tracking-widest uppercase block mb-3">Palier // 01</span>
-            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-mousse-deep mb-4">
+            <span class="text-sm font-sans text-argile font-bold tracking-widest uppercase block mb-3">Palier // 01</span>
+            <h3 class="text-2xl md:text-4xl font-sans font-extrabold text-mousse-deep mb-4">
               Scan QR Menu, Écran Cuisine &amp; Caisse en Direct
             </h3>
             <p class="text-base text-charbon/80 leading-relaxed mb-6 font-light">
               Le client physique scanne le code de menu pour choisir son plat, ou commande sur WhatsApp. Instantanément, le cuisinier reçoit le plat sur l'écran cuisine (KDS) tandis que la caisse reçoit le ticket pour facturer directement.
             </p>
-            <div class="flex items-center gap-4 text-xs font-mono text-mousse">
+            <div class="flex items-center gap-4 text-xs font-sans text-mousse">
               <span class="px-3 py-1 rounded-full bg-mousse/10 font-semibold">● Synchro Salle &amp; Cuisine</span>
               <span>Aucun intermédiaire</span>
             </div>
@@ -1039,7 +1341,7 @@
               <circle cx="100" cy="100" r="25" fill="#2E4036" opacity="0.15"/>
               <circle cx="100" cy="100" r="10" fill="#CC5833"/>
             </svg>
-            <div class="absolute text-center font-mono text-[10px] text-mousse font-bold uppercase tracking-wider">
+            <div class="absolute text-center font-sans text-[10px] text-mousse font-bold uppercase tracking-wider">
               WHATSAPP<br>INGESTION
             </div>
           </div>
@@ -1048,14 +1350,14 @@
         <!-- CARTE PROTOCOLE 02 : Facturation Caisse & Validation Wave/OM (Animation Scanner Laser) -->
         <div class="protocol-card rounded-3rem p-8 md:p-12 bg-mousse text-creme-pure border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="2">
           <div class="max-w-lg">
-            <span class="text-sm font-mono text-argile-light font-bold tracking-widest uppercase block mb-3">Palier // 02</span>
-            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-creme-pure mb-4">
+            <span class="text-sm font-sans text-argile-light font-bold tracking-widest uppercase block mb-3">Palier // 02</span>
+            <h3 class="text-2xl md:text-4xl font-sans font-extrabold text-creme-pure mb-4">
               Facture Client &amp; Paiement Wave / Orange Money
             </h3>
             <p class="text-base text-creme-darker/90 leading-relaxed mb-6 font-light">
               La caisse édite la facture et transmet automatiquement au client le détail et le prix exact de sa commande. Le règlement par Wave, Orange Money ou espèces est validé en temps réel à 0% de commission.
             </p>
-            <div class="flex items-center gap-4 text-xs font-mono text-creme-darker">
+            <div class="flex items-center gap-4 text-xs font-sans text-creme-darker">
               <span class="px-3 py-1 rounded-full bg-white/10 font-semibold text-argile-light">● Facturation Directe</span>
               <span>Prix &amp; reçu envoyés au client</span>
             </div>
@@ -1072,7 +1374,7 @@
             </div>
             <!-- Ligne Laser Animée de Balayage Horizontal -->
             <div class="protocol-laser-bar absolute left-0 right-0 h-1 bg-argile shadow-[0_0_15px_#CC5833]"></div>
-            <div class="text-[10px] font-mono text-creme-pure/60 uppercase tracking-widest text-center mt-2 z-10">
+            <div class="text-[10px] font-sans text-creme-pure/60 uppercase tracking-widest text-center mt-2 z-10">
               Passerelle Rapprochement
             </div>
           </div>
@@ -1081,14 +1383,14 @@
         <!-- CARTE PROTOCOLE 03 : Routage Localité (Restaurant + Livreur de zone) & Mode Hors-ligne -->
         <div class="protocol-card rounded-3rem p-8 md:p-12 bg-charbon-pure text-creme-pure border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10 min-h-[460px] sticky top-28 transition-all" data-step="3">
           <div class="max-w-lg">
-            <span class="text-sm font-mono text-argile font-bold tracking-widest uppercase block mb-3">Palier // 03</span>
-            <h3 class="text-2xl md:text-4xl font-display font-extrabold text-creme-pure mb-4">
+            <span class="text-sm font-sans text-argile font-bold tracking-widest uppercase block mb-3">Palier // 03</span>
+            <h3 class="text-2xl md:text-4xl font-sans font-extrabold text-creme-pure mb-4">
               Livraison par Localité &amp; Redondance SMS
             </h3>
             <p class="text-base text-creme-darker/90 leading-relaxed mb-6 font-light">
               Pour les clients virtuels à distance, Foodi attribue automatiquement un restaurant et un livreur de sa localité pour une livraison rapide et fiable. En cas de coupure internet, le relais SMS/2G prend le relais sans perte de commande.
             </p>
-            <div class="flex items-center gap-4 text-xs font-mono text-creme-darker">
+            <div class="flex items-center gap-4 text-xs font-sans text-creme-darker">
               <span class="px-3 py-1 rounded-full bg-argile/20 text-argile font-semibold">● Restaurant &amp; Livreur de Zone</span>
               <span>Zéro commande perdue</span>
             </div>
@@ -1099,7 +1401,7 @@
             <svg class="w-full h-32" viewBox="0 0 200 80">
               <path class="ecg-pulse-line" d="M 0 40 L 40 40 L 55 10 L 70 70 L 85 30 L 95 45 L 105 40 L 140 40 L 155 15 L 170 65 L 180 40 L 200 40" fill="none" stroke="#CC5833" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <div class="text-[10px] font-mono text-creme-darker/60 uppercase tracking-widest text-center mt-2">
+            <div class="text-[10px] font-sans text-creme-darker/60 uppercase tracking-widest text-center mt-2">
               Liaison Télémétrique 2G
             </div>
           </div>
@@ -1114,16 +1416,16 @@
     <div class="container mx-auto max-w-6xl">
       <!-- Header -->
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">04 // Adhésion & Tarifs</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Abonnement fixe en FCFA. 0% de commission sur vos assiettes.
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">04 // Adhésion & Tarifs</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Abonnement fixe en FCFA. 0% de commission sur vos <span class="font-serif italic font-normal text-argile pr-1">assiettes.</span>
         </h2>
         <p class="text-base text-charbon/75 font-light mb-8">
           Gardez l'intégralité de ce que vos clients payent. Choisissez la formule calibrée pour votre volume.
         </p>
 
         <!-- Switcher Mensuel / Annuel (-20% d'économie) -->
-        <div class="inline-flex items-center gap-3 p-1.5 rounded-full bg-creme-darker border border-mousse/15 font-mono text-xs">
+        <div class="inline-flex items-center gap-3 p-1.5 rounded-full bg-creme-darker border border-mousse/15 font-sans text-xs">
           <button id="toggleMonthly" class="px-5 py-2 rounded-full font-bold transition-all bg-mousse text-creme-pure shadow-md" data-period="monthly">
             Facturation Mensuelle
           </button>
@@ -1147,24 +1449,24 @@
             <div class="pricing-card-inner p-8 bg-creme-pure border border-mousse/10">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="text-xs font-mono uppercase text-charbon/60 tracking-wider">Traiteurs & Débutants</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-mono font-semibold">Formule Solo</span>
+                  <span class="text-xs font-sans uppercase text-charbon/60 tracking-wider">Traiteurs & Débutants</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-sans font-semibold">Formule Solo</span>
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-2">Solo & Débutant</h3>
+                <h3 class="text-2xl sm:text-3xl font-sans font-extrabold text-mousse-deep mb-2">Solo & Débutant</h3>
                 <p class="text-sm text-charbon/70 mb-6 font-light leading-relaxed">
                   Idéal pour les cuisiniers indépendants, traiteurs à domicile et débutants dans la vente de plats.
                 </p>
 
                 <div class="mb-8">
                   <div class="flex items-baseline gap-1.5">
-                    <span class="text-4xl sm:text-5xl font-display font-extrabold text-mousse-deep pricing-val" data-monthly="5 000" data-yearly="4 000">5 000</span>
-                    <span class="text-xs font-mono uppercase text-charbon/60">FCFA / mois</span>
+                    <span class="text-4xl sm:text-5xl font-sans font-extrabold text-mousse-deep pricing-val" data-monthly="5 000" data-yearly="4 000">5 000</span>
+                    <span class="text-xs font-sans uppercase text-charbon/60">FCFA / mois</span>
                   </div>
-                  <span class="text-[11px] font-mono text-charbon/50 block mt-1 pricing-period-label">Facturé mensuellement</span>
+                  <span class="text-[11px] font-sans text-charbon/50 block mt-1 pricing-period-label">Facturé mensuellement</span>
                 </div>
 
                 <!-- Liste des fonctionnalités -->
-                <ul class="space-y-3.5 text-xs font-mono text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
+                <ul class="space-y-3.5 text-xs font-sans text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
                   <li class="flex items-center gap-2.5">
                     <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                     <span>Jusqu'à 150 commandes / mois</span>
@@ -1184,7 +1486,7 @@
                 </ul>
               </div>
 
-              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20commencer%20avec%20le%20plan%20Solo%20et%20Débutant" target="_blank" rel="noopener noreferrer" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center transition-colors">
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20commencer%20avec%20le%20plan%20Solo%20et%20Débutant" target="_blank" rel="noopener noreferrer" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-sans text-xs uppercase font-bold tracking-wider text-center transition-colors">
                 Sélectionner Solo & Débutant
               </a>
             </div>
@@ -1194,7 +1496,7 @@
         <!-- PALIER 2 : PERFORMANCE (BARRÉ 10 000 -> 9 000 FCFA, VEDETTE) -->
         <div class="pricing-tier-container tier-perf flex flex-col lg:-translate-y-4 relative">
           <!-- Badge Flottant "Le Plus Choisi" (Positionné hors de l'overflow: hidden pour une visibilité totale sans débordement) -->
-          <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 px-5 py-1.5 rounded-full bg-argile text-creme-pure text-xs font-mono uppercase font-extrabold tracking-wider shadow-2xl flex items-center gap-2 whitespace-nowrap border-2 border-white/30">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 px-5 py-1.5 rounded-full bg-argile text-creme-pure text-xs font-sans uppercase font-extrabold tracking-wider shadow-2xl flex items-center gap-2 whitespace-nowrap border-2 border-white/30">
             <span class="w-2 h-2 rounded-full bg-creme-pure animate-ping"></span>
             <span class="w-2 h-2 -ml-4 rounded-full bg-creme-pure"></span>
             <span>★ Le Plus Choisi</span>
@@ -1208,10 +1510,10 @@
             <div class="pricing-card-inner pt-10 pb-8 px-7 sm:px-8 bg-mousse text-creme-pure border border-argile/60">
               <div>
                 <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-                  <span class="text-xs font-mono uppercase text-argile-light tracking-wider font-semibold">Restaurants & Fast-Foods</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-argile/30 text-creme-pure border border-argile/50 text-[10px] font-mono font-bold uppercase tracking-wider">Formule Vedette</span>
+                  <span class="text-xs font-sans uppercase text-argile-light tracking-wider font-semibold">Restaurants & Fast-Foods</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-argile/30 text-creme-pure border border-argile/50 text-[10px] font-sans font-bold uppercase tracking-wider">Formule Vedette</span>
                 </div>
-                <h3 class="text-3xl sm:text-4xl font-display font-extrabold text-creme-pure mb-2">Performance</h3>
+                <h3 class="text-3xl sm:text-4xl font-sans font-extrabold text-creme-pure mb-2">Performance</h3>
                 <p class="text-sm text-creme-darker/80 mb-6 font-light leading-relaxed">
                   Le moteur complet pour maîtriser les coups de feu du midi et automatiser vos encaissements.
                 </p>
@@ -1220,19 +1522,19 @@
                 <div class="mb-8">
                   <div class="flex items-baseline gap-2 flex-nowrap">
                     <!-- Chiffre barré -->
-                    <span class="text-lg sm:text-xl xl:text-2xl font-display font-semibold text-creme-darker/50 line-through decoration-argile-light decoration-2 whitespace-nowrap old-pricing-val" data-monthly="10 000" data-yearly="8 000">10 000</span>
+                    <span class="text-lg sm:text-xl xl:text-2xl font-sans font-semibold text-creme-darker/50 line-through decoration-argile-light decoration-2 whitespace-nowrap old-pricing-val" data-monthly="10 000" data-yearly="8 000">10 000</span>
                     <!-- Nouveau prix mis en valeur -->
-                    <span class="text-4xl xl:text-5xl font-display font-extrabold text-creme-pure whitespace-nowrap pricing-val" data-monthly="9 000" data-yearly="7 200">9 000</span>
-                    <span class="text-[11px] xl:text-xs font-mono uppercase text-creme-darker/80 whitespace-nowrap">FCFA / mois</span>
+                    <span class="text-4xl xl:text-5xl font-sans font-extrabold text-creme-pure whitespace-nowrap pricing-val" data-monthly="9 000" data-yearly="7 200">9 000</span>
+                    <span class="text-[11px] xl:text-xs font-sans uppercase text-creme-darker/80 whitespace-nowrap">FCFA / mois</span>
                   </div>
                   <div class="flex items-center gap-2 mt-1.5">
-                    <span class="text-[11px] font-mono text-creme-darker/70 pricing-period-label">Facturé mensuellement</span>
-                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-mono font-bold uppercase shadow-sm">-1 000 F Réduction</span>
+                    <span class="text-[11px] font-sans text-creme-darker/70 pricing-period-label">Facturé mensuellement</span>
+                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-sans font-bold uppercase shadow-sm">-1 000 F Réduction</span>
                   </div>
                 </div>
 
                 <!-- Liste des fonctionnalités -->
-                <ul class="space-y-3.5 text-xs font-mono text-creme-darker mb-8 border-t border-white/10 pt-6">
+                <ul class="space-y-3.5 text-xs font-sans text-creme-darker mb-8 border-t border-white/10 pt-6">
                   <li class="flex items-center gap-2.5">
                     <svg class="w-4 h-4 text-argile-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                     <span class="text-creme-pure font-bold">Commandes WhatsApp ILLIMITÉES</span>
@@ -1252,7 +1554,7 @@
                 </ul>
               </div>
 
-              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20activer%20le%20plan%20Performance%20à%209000%20FCFA" target="_blank" rel="noopener noreferrer" class="btn-magnetic group relative overflow-hidden w-full py-4 rounded-full bg-argile text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center shadow-xl flex items-center justify-center gap-2">
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20veux%20activer%20le%20plan%20Performance%20à%209000%20FCFA" target="_blank" rel="noopener noreferrer" class="btn-magnetic group relative overflow-hidden w-full py-4 rounded-full bg-argile text-creme-pure font-sans text-xs uppercase font-bold tracking-wider text-center shadow-xl flex items-center justify-center gap-2">
                 <span class="relative z-10 flex items-center gap-1.5">
                   <span>Démarrer Essai Performance (14j)</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
@@ -1273,10 +1575,10 @@
             <div class="pricing-card-inner p-8 bg-creme-pure border border-mousse/10">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="text-xs font-mono uppercase text-charbon/60 tracking-wider">Multi-points & Dark Kitchens</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-mono font-semibold whitespace-nowrap flex-shrink-0">Multi-service</span>
+                  <span class="text-xs font-sans uppercase text-charbon/60 tracking-wider">Multi-points & Dark Kitchens</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-mousse/10 text-mousse text-[10px] font-sans font-semibold whitespace-nowrap flex-shrink-0">Multi-service</span>
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-mousse-deep mb-2">Chaîne & Multi-sites</h3>
+                <h3 class="text-2xl sm:text-3xl font-sans font-extrabold text-mousse-deep mb-2">Chaîne & Multi-sites</h3>
                 <p class="text-sm text-charbon/70 mb-6 font-light leading-relaxed">
                   Pour les franchises, groupes de restauration et cuisines fantômes multi-marques.
                 </p>
@@ -1284,18 +1586,18 @@
                 <!-- Zone Tarifaire avec Chiffre Barré 15 000 et Prix Réel 12 000 -->
                 <div class="mb-8">
                   <div class="flex items-baseline gap-1.5 xl:gap-2 flex-nowrap">
-                    <span class="text-base sm:text-lg xl:text-xl font-display font-semibold text-charbon/40 line-through decoration-argile decoration-2 whitespace-nowrap old-pricing-val" data-monthly="15 000" data-yearly="12 000">15 000</span>
-                    <span class="text-3xl sm:text-4xl xl:text-[2.75rem] font-display font-extrabold text-mousse-deep whitespace-nowrap pricing-val" data-monthly="12 000" data-yearly="9 600">12 000</span>
-                    <span class="text-[10px] xl:text-xs font-mono uppercase text-charbon/60 whitespace-nowrap">FCFA / mois</span>
+                    <span class="text-base sm:text-lg xl:text-xl font-sans font-semibold text-charbon/40 line-through decoration-argile decoration-2 whitespace-nowrap old-pricing-val" data-monthly="15 000" data-yearly="12 000">15 000</span>
+                    <span class="text-3xl sm:text-4xl xl:text-[2.75rem] font-sans font-extrabold text-mousse-deep whitespace-nowrap pricing-val" data-monthly="12 000" data-yearly="9 600">12 000</span>
+                    <span class="text-[10px] xl:text-xs font-sans uppercase text-charbon/60 whitespace-nowrap">FCFA / mois</span>
                   </div>
                   <div class="flex items-center gap-2 mt-1.5">
-                    <span class="text-[11px] font-mono text-charbon/50 pricing-period-label">Facturé mensuellement</span>
-                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-mono font-bold uppercase shadow-sm">-3 000 F Réduction</span>
+                    <span class="text-[11px] font-sans text-charbon/50 pricing-period-label">Facturé mensuellement</span>
+                    <span class="px-2 py-0.5 rounded-full bg-argile text-creme-pure text-[10px] font-sans font-bold uppercase shadow-sm">-3 000 F Réduction</span>
                   </div>
                 </div>
 
                 <!-- Liste des fonctionnalités -->
-                <ul class="space-y-3.5 text-xs font-mono text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
+                <ul class="space-y-3.5 text-xs font-sans text-charbon/80 mb-8 border-t border-mousse/10 pt-6">
                   <li class="flex items-center gap-2.5">
                     <svg class="w-4 h-4 text-argile flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                     <span>Multi-sites (jusqu'à 5 cuisines)</span>
@@ -1315,7 +1617,7 @@
                 </ul>
               </div>
 
-              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20la%20formule%20Chaîne%20et%20Multi-sites%20à%2012000%20FCFA" target="_blank" rel="noopener noreferrer" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-mono text-xs uppercase font-bold tracking-wider text-center transition-colors">
+              <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20activer%20la%20formule%20Chaîne%20et%20Multi-sites%20à%2012000%20FCFA" target="_blank" rel="noopener noreferrer" class="btn-magnetic w-full py-3.5 rounded-full border-2 border-mousse text-mousse hover:bg-mousse hover:text-creme-pure font-sans text-xs uppercase font-bold tracking-wider text-center transition-colors">
                 Sélectionner Chaîne & Multi-sites
               </a>
             </div>
@@ -1331,9 +1633,9 @@
     <div class="container mx-auto max-w-6xl relative z-10">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">05 // Satisfaction & Retours d'Expérience</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-5">
-          Des plats servis chauds, des sourires garantis
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">05 // Satisfaction & Retours d'Expérience</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-5">
+          Des plats servis chauds, des sourires <span class="font-serif italic font-normal text-argile pr-1">garantis.</span>
         </h2>
         <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
           Vos clients commandent en 15 secondes sur WhatsApp, payent en 1 clic et reçoivent leurs plats sans attente.
@@ -1346,13 +1648,13 @@
         <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
           <div class="relative h-64 overflow-hidden">
             <img src="images/client-1.jpg" alt="Cliente souriante tenant son assiette de poulet braisé et alloco" class="satisfaction-img w-full h-full object-cover">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-sans font-semibold border border-white/15">
               🌊 Payé par Wave
             </span>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-display font-bold text-sm text-mousse-deep">Fatou K. • Dakar</span>
+              <span class="font-sans font-bold text-sm text-mousse-deep">Fatou K. • Dakar</span>
               <span class="text-amber-500 text-xs">★★★★★</span>
             </div>
             <p class="text-xs text-charbon/75 font-light leading-relaxed">
@@ -1365,13 +1667,13 @@
         <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
           <div class="relative h-64 overflow-hidden">
             <img src="images/client-2.jpg" alt="Client souriant tenant sa box de thiéboudienne et jus de bissap" class="satisfaction-img w-full h-full object-cover">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-sans font-semibold border border-white/15">
               ⚡ Livré en 14 min
             </span>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-display font-bold text-sm text-mousse-deep">Ibrahima S. • Plateau</span>
+              <span class="font-sans font-bold text-sm text-mousse-deep">Ibrahima S. • Plateau</span>
               <span class="text-amber-500 text-xs">★★★★★</span>
             </div>
             <p class="text-xs text-charbon/75 font-light leading-relaxed">
@@ -1384,13 +1686,13 @@
         <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
           <div class="relative h-64 overflow-hidden">
             <img src="images/client-3.jpg" alt="Deux amis souriant au restaurant avec leurs assiettes de brochettes et plantains" class="satisfaction-img w-full h-full object-cover">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-sans font-semibold border border-white/15">
               🟠 Orange Money 0%
             </span>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-display font-bold text-sm text-mousse-deep">Aminata & Moussa</span>
+              <span class="font-sans font-bold text-sm text-mousse-deep">Aminata & Moussa</span>
               <span class="text-amber-500 text-xs">★★★★★</span>
             </div>
             <p class="text-xs text-charbon/75 font-light leading-relaxed">
@@ -1403,13 +1705,13 @@
         <div class="satisfaction-photo-card rounded-3rem bg-creme-pure border border-mousse/15 shadow-lg overflow-hidden flex flex-col justify-between">
           <div class="relative h-64 overflow-hidden">
             <img src="images/client-4.jpg" alt="Cliente ravie tenant son bol de riz et poulet braisé fumant" class="satisfaction-img w-full h-full object-cover">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-mono font-semibold border border-white/15">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charbon-pure/80 backdrop-blur-md text-creme-pure text-[10px] font-sans font-semibold border border-white/15">
               💬 100% WhatsApp
             </span>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-display font-bold text-sm text-mousse-deep">Mariama D. • Almadies</span>
+              <span class="font-sans font-bold text-sm text-mousse-deep">Mariama D. • Almadies</span>
               <span class="text-amber-500 text-xs">★★★★★</span>
             </div>
             <p class="text-xs text-charbon/75 font-light leading-relaxed">
@@ -1421,9 +1723,9 @@
 
       <!-- Sous-titre vers les retours des restaurateurs -->
       <div class="text-center max-w-2xl mx-auto mb-12 pt-4">
-        <span class="text-xs font-mono tracking-widest uppercase text-mousse/70 font-semibold block mb-2">Côté Cuisine & Gérants</span>
-        <h3 class="text-2xl md:text-4xl font-display font-extrabold tracking-tight text-mousse-deep">
-          Ils cuisinent, Foodi gère le reste
+        <span class="text-xs font-sans tracking-widest uppercase text-mousse/70 font-semibold block mb-2">Côté Cuisine & Gérants</span>
+        <h3 class="text-2xl md:text-4xl font-sans font-extrabold tracking-tight text-mousse-deep">
+          Ils cuisinent, Foodi gère le <span class="font-serif italic font-normal text-argile pr-1">reste.</span>
         </h3>
       </div>
 
@@ -1438,12 +1740,12 @@
               <div class="flex items-center gap-3.5">
                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Cheffe Aïssatou Ba Dakar" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
                 <div>
-                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Cheffe Aïssatou Ba</h3>
-                  <p class="text-xs font-mono text-charbon/60">Le Palais du Thiéboudienne • Dakar</p>
+                  <h3 class="font-sans font-extrabold text-lg text-mousse-deep">Cheffe Aïssatou Ba</h3>
+                  <p class="text-xs font-sans text-charbon/60">Le Palais du Thiéboudienne • Dakar</p>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-1">
-                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-sans text-xs font-bold flex items-center gap-1.5">
                   <span>🇸🇳</span> <span>Dakar</span>
                 </span>
                 <span class="text-amber-500 text-xs">★★★★★</span>
@@ -1457,7 +1759,7 @@
           </div>
 
           <!-- Métrique d'impact -->
-          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-sans">
             <span class="text-argile font-bold">+55% de volume de vente</span>
             <span class="text-mousse font-medium">3h gagnées par jour</span>
           </div>
@@ -1471,12 +1773,12 @@
               <div class="flex items-center gap-3.5">
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Chef Jean-Eudes Bamba Abidjan" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
                 <div>
-                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Jean-Eudes Bamba</h3>
-                  <p class="text-xs font-mono text-charbon/60">L'Atelier Braisé & Alloco • Cocody</p>
+                  <h3 class="font-sans font-extrabold text-lg text-mousse-deep">Jean-Eudes Bamba</h3>
+                  <p class="text-xs font-sans text-charbon/60">L'Atelier Braisé & Alloco • Cocody</p>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-1">
-                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-sans text-xs font-bold flex items-center gap-1.5">
                   <span>🇨🇮</span> <span>Abidjan</span>
                 </span>
                 <span class="text-amber-500 text-xs">★★★★★</span>
@@ -1490,7 +1792,7 @@
           </div>
 
           <!-- Métrique d'impact -->
-          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-sans">
             <span class="text-argile font-bold">0 FCFA de commission</span>
             <span class="text-mousse font-medium">+42% de marge nette</span>
           </div>
@@ -1504,12 +1806,12 @@
               <div class="flex items-center gap-3.5">
                 <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Mamadou Oury Diallo Conakry" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
                 <div>
-                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Mamadou Oury Diallo</h3>
-                  <p class="text-xs font-mono text-charbon/60">Le Gourmet de Kipé & Fast-Food • Conakry</p>
+                  <h3 class="font-sans font-extrabold text-lg text-mousse-deep">Mamadou Oury Diallo</h3>
+                  <p class="text-xs font-sans text-charbon/60">Le Gourmet de Kipé & Fast-Food • Conakry</p>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-1">
-                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-sans text-xs font-bold flex items-center gap-1.5">
                   <span>🇬🇳</span> <span>Conakry</span>
                 </span>
                 <span class="text-amber-500 text-xs">★★★★★</span>
@@ -1523,7 +1825,7 @@
           </div>
 
           <!-- Métrique d'impact -->
-          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-sans">
             <span class="text-argile font-bold">100% commandes honorées</span>
             <span class="text-mousse font-medium">Zéro commande perdue</span>
           </div>
@@ -1537,12 +1839,12 @@
               <div class="flex items-center gap-3.5">
                 <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Sika Dossou-Yovo Cotonou" class="w-14 h-14 rounded-full object-cover border-2 border-argile shadow-md">
                 <div>
-                  <h3 class="font-display font-extrabold text-lg text-mousse-deep">Sika Dossou-Yovo</h3>
-                  <p class="text-xs font-mono text-charbon/60">Saveurs Étoilées & Traiteur • Cotonou & Lomé</p>
+                  <h3 class="font-sans font-extrabold text-lg text-mousse-deep">Sika Dossou-Yovo</h3>
+                  <p class="text-xs font-sans text-charbon/60">Saveurs Étoilées & Traiteur • Cotonou & Lomé</p>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-1">
-                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-mono text-xs font-bold flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-mousse/10 text-mousse font-sans text-xs font-bold flex items-center gap-1.5">
                   <span>🇧🇯</span> <span>Cotonou</span>
                 </span>
                 <span class="text-amber-500 text-xs">★★★★★</span>
@@ -1556,7 +1858,7 @@
           </div>
 
           <!-- Métrique d'impact -->
-          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-mono">
+          <div class="pt-5 border-t border-mousse/10 flex items-center justify-between text-xs font-sans">
             <span class="text-argile font-bold">2 villes synchronisées</span>
             <span class="text-mousse font-medium">Livraison 2x plus rapide</span>
           </div>
@@ -1571,9 +1873,9 @@
     <div class="container mx-auto max-w-4xl">
       <!-- Section Header selon la consigne exacte -->
       <div class="text-center max-w-2xl mx-auto mb-20">
-        <span class="text-xs font-mono tracking-widest uppercase text-argile font-semibold block mb-3">Questions Fréquentes</span>
-        <h2 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight text-mousse-deep mb-4">
-          Tout ce que vous devez savoir sur Foodi
+        <span class="text-xs font-sans tracking-widest uppercase text-argile font-semibold block mb-3">Questions Fréquentes</span>
+        <h2 class="text-3xl md:text-5xl font-sans font-extrabold tracking-tight text-mousse-deep mb-4">
+          Tout ce que vous devez savoir sur <span class="font-serif italic font-normal text-argile pr-1">Foodi.</span>
         </h2>
         <p class="text-base md:text-lg text-charbon/75 font-light leading-relaxed">
           Vous avez des interrogations ? Voici les réponses aux questions les plus posées par les restaurateurs.
@@ -1586,7 +1888,7 @@
         <!-- Question 1 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               Mes clients doivent-ils télécharger une nouvelle application pour commander ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1603,7 +1905,7 @@
         <!-- Question 2 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               Quels sont les frais et commissions sur les paiements Wave et Orange Money ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1620,7 +1922,7 @@
         <!-- Question 3 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               Que se passe-t-il en cas de coupure de connexion internet dans mon restaurant ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1637,7 +1939,7 @@
         <!-- Question 4 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               Combien de temps faut-il pour configurer et lancer mon restaurant sur Foodi ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1654,7 +1956,7 @@
         <!-- Question 5 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               Comment fonctionne l'assignation et le suivi des livreurs ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1671,7 +1973,7 @@
         <!-- Question 6 -->
         <div class="faq-item rounded-2.5rem bg-creme-pure border border-mousse/15 shadow-sm transition-all duration-300 overflow-hidden">
           <button class="faq-toggle w-full px-8 py-6 text-left flex items-center justify-between gap-4 group" aria-expanded="false">
-            <span class="font-display font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
+            <span class="font-sans font-bold text-base md:text-lg text-mousse-deep group-hover:text-argile transition-colors">
               L'essai gratuit de 14 jours est-il vraiment sans carte bancaire et sans engagement ?
             </span>
             <div class="faq-icon-wrapper w-9 h-9 rounded-full bg-mousse/10 text-mousse flex items-center justify-center flex-shrink-0 transition-transform duration-300">
@@ -1693,16 +1995,16 @@
   <!-- BANNIÈRE CTA CINÉMATOGRAPHIQUE AVANT FOOTER -->
   <section class="py-24 px-6 md:px-12 bg-charbon-pure text-creme-pure relative overflow-hidden">
     <div class="container mx-auto max-w-4xl text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-argile/20 text-argile text-xs font-mono uppercase tracking-widest mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-argile/20 text-argile text-xs font-sans uppercase tracking-widest mb-6">
         <span>Prêt en 5 minutes</span>
       </div>
-      <h2 class="text-4xl md:text-6xl font-display font-extrabold tracking-tight mb-6">
-        Modernisez votre cuisine dès le service de ce midi.
+      <h2 class="text-4xl md:text-6xl font-sans font-extrabold tracking-tight mb-6">
+        Modernisez votre cuisine dès le service de ce <span class="font-serif italic font-normal text-argile pr-1">midi.</span>
       </h2>
       <p class="text-base md:text-lg text-creme-darker/80 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
         Testez l'expérience Foodi gratuitement pendant 14 jours. Aucune carte bancaire requise, aucun engagement.
       </p>
-      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20démarrer%20mon%20essai%20gratuit%20de%2014%20jours" target="_blank" rel="noopener noreferrer" class="btn-magnetic inline-flex items-center gap-3 px-10 py-5 rounded-full bg-argile text-creme-pure font-mono text-sm uppercase font-bold tracking-wider shadow-2xl hover:scale-105 transition-transform">
+      <a href="https://wa.me/?text=Bonjour%20Foodi,%20je%20souhaite%20démarrer%20mon%20essai%20gratuit%20de%2014%20jours" target="_blank" rel="noopener noreferrer" class="btn-magnetic inline-flex items-center gap-3 px-10 py-5 rounded-full bg-argile text-creme-pure font-sans text-sm uppercase font-bold tracking-wider shadow-2xl hover:scale-105 transition-transform">
         <span>Démarrer l'essai gratuit sur WhatsApp</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
       </a>
@@ -1720,15 +2022,15 @@
             <div class="w-8 h-8 rounded-full bg-mousse flex items-center justify-center text-argile">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.34C8.5 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
             </div>
-            <span class="font-display font-bold text-2xl tracking-tight text-creme-pure">Foodi</span>
-            <span class="text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-argile/20 text-argile font-semibold">PRO</span>
+            <span class="font-sans font-bold text-2xl tracking-tight text-creme-pure">Foodi</span>
+            <span class="text-[10px] font-sans tracking-widest uppercase px-2 py-0.5 rounded-full bg-argile/20 text-argile font-semibold">PRO</span>
           </div>
           <p class="text-sm text-creme-darker/70 font-light max-w-sm leading-relaxed mb-6">
             L'instrument digital de gestion de restaurant 100% WhatsApp conçu pour les restaurants africains. Fièrement déployé à travers le continent.
           </p>
 
           <!-- Indicateur de Statut Système Opérationnel avec Point Vert Pulsant -->
-          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-charbon-muted border border-white/10 text-xs font-mono text-creme-darker">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-charbon-muted border border-white/10 text-xs font-sans text-creme-darker">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span class="w-2 h-2 -ml-4.5 rounded-full bg-emerald-400"></span>
             <span class="tracking-widest uppercase text-[10px] text-emerald-400 font-semibold">Système Opérationnel</span>
@@ -1737,8 +2039,8 @@
 
         <!-- Colonne 1 : Navigation -->
         <div>
-          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Architecture</h4>
-          <ul class="space-y-2.5 text-xs font-mono text-creme-darker/80">
+          <h4 class="text-xs font-sans uppercase tracking-widest text-argile mb-4 font-semibold">Architecture</h4>
+          <ul class="space-y-2.5 text-xs font-sans text-creme-darker/80">
             <li><a href="#hero" class="hover:text-argile transition-colors">Le Moteur</a></li>
             <li><a href="#fonctionnalites" class="hover:text-argile transition-colors">Artefacts Logiciels</a></li>
             <li><a href="#demo" class="hover:text-argile transition-colors">Démo WhatsApp</a></li>
@@ -1753,8 +2055,8 @@
 
         <!-- Colonne 2 : Intégrations -->
         <div>
-          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Écosystème</h4>
-          <ul class="space-y-2.5 text-xs font-mono text-creme-darker/80">
+          <h4 class="text-xs font-sans uppercase tracking-widest text-argile mb-4 font-semibold">Écosystème</h4>
+          <ul class="space-y-2.5 text-xs font-sans text-creme-darker/80">
             <li><span class="text-creme-pure font-bold">● Wave</span></li>
             <li><span class="text-creme-pure font-bold">● Orange Money</span></li>
             <li><span>WhatsApp Cloud API</span></li>
@@ -1764,8 +2066,8 @@
 
         <!-- Colonne 3 : Assistance -->
         <div>
-          <h4 class="text-xs font-mono uppercase tracking-widest text-argile mb-4 font-semibold">Assistance</h4>
-          <ul class="space-y-3 text-xs font-mono text-creme-darker/80">
+          <h4 class="text-xs font-sans uppercase tracking-widest text-argile mb-4 font-semibold">Assistance</h4>
+          <ul class="space-y-3 text-xs font-sans text-creme-darker/80">
             <li class="flex items-center gap-2.5 text-creme-pure font-bold text-sm">
               <svg class="w-4 h-4 text-argile flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
               <span>Dakar - Sénégal</span>
@@ -1791,7 +2093,7 @@
       </div>
 
       <!-- Ligne de Pied Inférieure -->
-      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-creme-darker/60">
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-creme-darker/60">
         <p>&copy; 2026 Foodi Technologies S.A. Tous droits réservés.</p>
         <div class="flex items-center gap-6">
           <a href="#" class="hover:text-creme-pure transition-colors">Conditions Générales</a>
