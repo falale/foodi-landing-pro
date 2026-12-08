@@ -31,10 +31,8 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Outfit"', 'sans-serif'],
-        display: ['"Outfit"', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'serif'],
-        mono: ['"IBM Plex Mono"', 'monospace']
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'serif']
       },
       borderRadius: {
         '2rem': '2rem',
