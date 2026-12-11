@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricingToggle();
   initFaqAccordion();
   initDemoVideoPlayer();
+  initMenuOrderTicketTester();
   initServiceVideosShowcase();
   initDoubleFlowSimulators();
   initGsapAnimations();
@@ -538,6 +539,26 @@ function initDemoVideoPlayer() {
     }
   }
 
+  const demoWhatsappBtn = document.getElementById('demoWhatsappBtn');
+  const demoWhatsappFeedback = document.getElementById('demoWhatsappFeedback');
+  const demoWhatsappFallbackLink = document.getElementById('demoWhatsappFallbackLink');
+  const demoSceneMessages = [
+    'Bonjour Foodi, je teste la démo en direct (Étape 01 : Menu WhatsApp & Commande en 1 clic).',
+    'Bonjour Foodi, je teste la démo en direct (Étape 02 : Récapitulatif transparent avec livraison).',
+    'Bonjour Foodi, je teste la démo en direct (Étape 03 : Encaissement Wave / Orange Money 0%).',
+    'Bonjour Foodi, je teste la démo en direct (Étape 04 : Relais SMS & Assignation livreur).'
+  ];
+
+  function updateDemoWhatsappHref(sceneIdx) {
+    if (!demoWhatsappBtn) return;
+    const idx = Math.max(0, Math.min(demoSceneMessages.length - 1, sceneIdx));
+    const encodedMsg = encodeURIComponent(demoSceneMessages[idx]);
+    demoWhatsappBtn.href = `https://wa.me/221776347443?text=${encodedMsg}`;
+    if (demoWhatsappFallbackLink) {
+      demoWhatsappFallbackLink.href = `https://api.whatsapp.com/send?phone=221776347443&text=${encodedMsg}`;
+    }
+  }
+
   function setScene(index) {
     if (index === activeSceneIdx) return;
     activeSceneIdx = index;
@@ -559,6 +580,8 @@ function initDemoVideoPlayer() {
         seg.classList.add('text-creme-darker/60', 'bg-white/10');
       }
     });
+
+    updateDemoWhatsappHref(index);
   }
 
   function renderTimeline() {
@@ -635,6 +658,16 @@ function initDemoVideoPlayer() {
       jumpToScene(idx);
     });
   });
+
+  // Rétroaction visuelle immédiate au clic sur le bouton WhatsApp de la démo
+  if (demoWhatsappBtn) {
+    demoWhatsappBtn.addEventListener('click', () => {
+      updateDemoWhatsappHref(activeSceneIdx);
+      if (demoWhatsappFeedback) {
+        demoWhatsappFeedback.classList.remove('hidden');
+      }
+    });
+  }
 
   updatePlayButtonUI();
   renderTimeline();
@@ -745,11 +778,14 @@ function initDoubleFlowSimulators() {
    10. LECTEUR VIDÉOS CINÉMA DU DÉROULEMENT DU SERVICE (#videos-service)
    ========================================================================== */
 function initServiceVideosShowcase() {
+  const playerCard = document.getElementById('serviceVideoPlayerCard');
   const stage = document.getElementById('serviceVideoStage');
+  const pauseOverlay = document.getElementById('serviceVideoPauseOverlay');
   const videoGroups = Array.from(document.querySelectorAll('.service-video-group'));
   const playlistCards = Array.from(document.querySelectorAll('.service-playlist-card'));
   const chapterBtns = Array.from(document.querySelectorAll('.service-chapter-btn'));
   const badgeEl = document.getElementById('serviceVideoBadge');
+  const stateBadgeEl = document.getElementById('serviceVideoStateBadge');
   const timecodeEl = document.getElementById('serviceVideoTimecode');
   const captionEl = document.getElementById('serviceVideoCaption');
   const chapterBadgeEl = document.getElementById('serviceVideoChapterBadge');
@@ -771,6 +807,7 @@ function initServiceVideosShowcase() {
   const videosMeta = [
     {
       badge: 'VIDÉO 01 • SERVICE SUR PLACE',
+      stepNames: ['Scan QR Table', 'Cuisine & Caisse', 'Paiement Wave'],
       captions: [
         'Le client scanne le QR Menu sur sa table et valide ses plats en moins de 15 secondes.',
         'La cuisine (KDS) et la caisse reçoivent simultanément le ticket #TAB-04 en temps réel.',
@@ -779,18 +816,20 @@ function initServiceVideosShowcase() {
     },
     {
       badge: 'VIDÉO 02 • CUISINE & RELAIS 2G',
+      stepNames: ['File KDS Midi', 'Relais 2G / SMS', 'Client Notifié'],
       captions: [
         'Pendant le coup de feu, chaque commande est classée automatiquement sur l’écran KDS.',
-        'En cas de coupure fibre ou 4G, le relais crypté 2G/SMS assure la continuité sans perte.',
+        'En cas de coupure fibre ou 4G, le relais crypté 2G/SMS imprime le ticket sans perte.',
         'Dès que le plat est dressé, le client reçoit sa notification de retrait sur WhatsApp.'
       ]
     },
     {
       badge: 'VIDÉO 03 • LIVRAISON PAR ZONE',
+      stepNames: ['Choix Localité', 'Trajet Livreur', 'Livré Chaud'],
       captions: [
-        'Le client à distance choisit sa localité : Foodi identifie instantanément sa zone.',
-        'La commande part au restaurant partenaire et au livreur affecté à ce quartier.',
-        'Livraison chaude en 14 min avec itinéraire GPS précis et 100% de marge conservée.'
+        'Le client à distance choisit sa localité : Foodi verrouille le restaurant de sa zone.',
+        'Le livreur de la brigade locale reçoit l’itinéraire GPS et livre en 11 minutes.',
+        'Repas remis chaud avec 5/5 de satisfaction et 100% de marge pour le restaurant.'
       ]
     }
   ];
@@ -807,6 +846,16 @@ function initServiceVideosShowcase() {
   }
 
   function syncPlayButton() {
+    if (stage) stage.classList.toggle('is-paused', !isPlaying);
+    if (pauseOverlay) pauseOverlay.classList.toggle('hidden', isPlaying);
+    if (stateBadgeEl) {
+      stateBadgeEl.textContent = isPlaying ? 'EN LECTURE' : 'EN PAUSE';
+      stateBadgeEl.classList.toggle('bg-emerald-500/20', isPlaying);
+      stateBadgeEl.classList.toggle('text-emerald-300', isPlaying);
+      stateBadgeEl.classList.toggle('bg-amber-500/20', !isPlaying);
+      stateBadgeEl.classList.toggle('text-amber-300', !isPlaying);
+    }
+
     if (!playGlyph || !pauseGlyph || !playPauseLabel) return;
     if (isPlaying) {
       playGlyph.classList.add('hidden');
@@ -819,13 +868,21 @@ function initServiceVideosShowcase() {
     }
   }
 
-  function applyScene(videoIdx, sceneIdx) {
+  function applyScene(videoIdx, sceneIdx, forceRestart = false) {
     const activeGroup = videoGroups[videoIdx];
     if (!activeGroup) return;
 
     const scenes = Array.from(activeGroup.querySelectorAll('.service-video-scene'));
     scenes.forEach((scene, idx) => {
-      scene.classList.toggle('is-active', idx === sceneIdx);
+      if (idx === sceneIdx) {
+        if (forceRestart || scene.classList.contains('is-active')) {
+          scene.classList.remove('is-active');
+          void scene.offsetWidth;
+        }
+        scene.classList.add('is-active');
+      } else {
+        scene.classList.remove('is-active');
+      }
     });
 
     chapterBtns.forEach((btn, idx) => {
@@ -847,7 +904,7 @@ function initServiceVideosShowcase() {
     }
   }
 
-  function selectVideo(videoIdx, resetTime = true) {
+  function selectVideo(videoIdx, resetTime = true, scrollToPlayer = false) {
     currentVideoIdx = (videoIdx + videoGroups.length) % videoGroups.length;
     if (resetTime) {
       elapsedMs = 0;
@@ -866,10 +923,14 @@ function initServiceVideosShowcase() {
 
     playlistCards.forEach((card, idx) => {
       const statusPill = card.querySelector('.playlist-status-pill');
+      const progressWrap = card.querySelector('.playlist-progress-wrap');
       const isSelected = idx === currentVideoIdx;
       card.classList.toggle('is-video-active', isSelected);
       if (statusPill) {
         statusPill.classList.toggle('hidden', !isSelected);
+      }
+      if (progressWrap) {
+        progressWrap.classList.toggle('hidden', !isSelected);
       }
     });
 
@@ -878,39 +939,66 @@ function initServiceVideosShowcase() {
       badgeEl.textContent = meta.badge;
     }
 
-    renderFrame();
+    renderFrame(true);
+
+    if (scrollToPlayer && playerCard) {
+      const rect = playerCard.getBoundingClientRect();
+      if (rect.top < 75 || rect.bottom > window.innerHeight) {
+        playerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
   }
 
-  function renderFrame() {
+  function renderFrame(forceRestart = false) {
     const pct = Math.min(100, (elapsedMs / VIDEO_DURATION) * 100);
     if (progressBarEl) progressBarEl.style.width = `${pct}%`;
     if (timecodeEl) timecodeEl.textContent = formatSec(elapsedMs);
 
     const targetScene = Math.min(SCENES_PER_VIDEO - 1, Math.floor(elapsedMs / SCENE_MS));
-    if (targetScene !== currentSceneIdx) {
+    if (targetScene !== currentSceneIdx || forceRestart) {
       currentSceneIdx = targetScene;
-      applyScene(currentVideoIdx, currentSceneIdx);
+      applyScene(currentVideoIdx, currentSceneIdx, forceRestart);
+    }
+
+    // Synchroniser la barre de progression et le label dans la carte playlist active
+    const activeCard = playlistCards[currentVideoIdx];
+    if (activeCard) {
+      const cardBar = activeCard.querySelector('.playlist-progress-bar');
+      const cardStep = activeCard.querySelector('.playlist-step-text');
+      if (cardBar) cardBar.style.width = `${pct}%`;
+      if (cardStep) {
+        const meta = videosMeta[currentVideoIdx];
+        const stepName = meta && meta.stepNames ? meta.stepNames[currentSceneIdx] : '';
+        cardStep.textContent = `${currentSceneIdx + 1}/3 • ${stepName}`;
+      }
     }
   }
 
   function tick(timestamp) {
     if (lastFrameTime !== null && isPlaying) {
-      elapsedMs += (timestamp - lastFrameTime);
+      const delta = Math.min(100, Math.max(0, timestamp - lastFrameTime));
+      elapsedMs += delta;
       if (elapsedMs >= VIDEO_DURATION) {
-        selectVideo(currentVideoIdx + 1, true);
+        selectVideo(currentVideoIdx + 1, true, false);
       } else {
-        renderFrame();
+        renderFrame(false);
       }
     }
     lastFrameTime = timestamp;
     requestAnimationFrame(tick);
   }
 
+  function togglePlayPause() {
+    isPlaying = !isPlaying;
+    syncPlayButton();
+  }
+
+  if (stage) {
+    stage.addEventListener('click', togglePlayPause);
+  }
+
   if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      syncPlayButton();
-    });
+    playPauseBtn.addEventListener('click', togglePlayPause);
   }
 
   if (replayBtn) {
@@ -919,7 +1007,7 @@ function initServiceVideosShowcase() {
       currentSceneIdx = -1;
       isPlaying = true;
       syncPlayButton();
-      renderFrame();
+      renderFrame(true);
     });
   }
 
@@ -927,7 +1015,7 @@ function initServiceVideosShowcase() {
     nextBtn.addEventListener('click', () => {
       isPlaying = true;
       syncPlayButton();
-      selectVideo(currentVideoIdx + 1, true);
+      selectVideo(currentVideoIdx + 1, true, false);
     });
   }
 
@@ -937,7 +1025,7 @@ function initServiceVideosShowcase() {
       if (!rect.width) return;
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       elapsedMs = ratio * (VIDEO_DURATION - 50);
-      renderFrame();
+      renderFrame(true);
     });
   }
 
@@ -948,7 +1036,7 @@ function initServiceVideosShowcase() {
       elapsedMs = chapterIdx * SCENE_MS;
       isPlaying = true;
       syncPlayButton();
-      renderFrame();
+      renderFrame(true);
     });
   });
 
@@ -958,11 +1046,580 @@ function initServiceVideosShowcase() {
       if (Number.isNaN(vidIdx)) return;
       isPlaying = true;
       syncPlayButton();
-      selectVideo(vidIdx, true);
+      selectVideo(vidIdx, true, true);
     });
   });
 
   syncPlayButton();
-  selectVideo(0, true);
+  selectVideo(0, true, false);
   requestAnimationFrame(tick);
+}
+
+/* ==========================================================================
+   11. TESTEUR INTERACTIF DIRECT : MENU -> COMMANDE -> TICKET (#test-parcours)
+   ========================================================================== */
+function initMenuOrderTicketTester() {
+  const menuList = document.getElementById('testMenuList');
+  const menuBadgeBtn = document.getElementById('testMenuBadgeBtn');
+  const activeRestoBadgeEl = document.getElementById('testActiveRestoBadge');
+  const restaurantSelectEl = document.getElementById('testRestaurantSelect');
+  const categoryTabs = Array.from(document.querySelectorAll('.test-cat-tab'));
+
+  const inspectorEl = document.getElementById('testDishInspector');
+  const inspectorCatEl = document.getElementById('testInspectorCategory');
+  const inspectorTitleEl = document.getElementById('testInspectorTitle');
+  const inspectorPriceEl = document.getElementById('testInspectorPrice');
+  const inspectorDescEl = document.getElementById('testInspectorDesc');
+  const inspectorOptsEl = document.getElementById('testInspectorOptions');
+  const inspectorAddBtn = document.getElementById('testInspectorAddBtn');
+
+  const orderRestoNameEl = document.getElementById('testOrderRestoName');
+  const orderSummaryEl = document.getElementById('testOrderSummary');
+  const orderCountEl = document.getElementById('testOrderItemCount');
+  const orderTotalEl = document.getElementById('testOrderTotal');
+  const serviceModeEl = document.getElementById('testServiceMode');
+  const tableRefEl = document.getElementById('testTableRef');
+  const paymentMethodEl = document.getElementById('testPaymentMethod');
+  const submitBtn = document.getElementById('submitTestOrderBtn');
+
+  const ticketBadgeEl = document.getElementById('testTicketBadge');
+  const ticketEmptyEl = document.getElementById('testTicketEmpty');
+  const ticketOutputEl = document.getElementById('testTicketOutput');
+  const ticketRestoHeaderEl = document.getElementById('testTicketRestoHeader');
+  const ticketNumberEl = document.getElementById('testTicketNumber');
+  const ticketMetaEl = document.getElementById('testTicketMeta');
+  const ticketServiceBannerEl = document.getElementById('testTicketServiceBanner');
+  const ticketStatusPillEl = document.getElementById('testTicketStatusPill');
+  const ticketItemsEl = document.getElementById('testTicketItems');
+  const ticketOrderCountEl = document.getElementById('testTicketOrderCount');
+  const ticketPaymentEl = document.getElementById('testTicketPaymentLabel');
+  const ticketTotalEl = document.getElementById('testTicketTotal');
+  const ticketProgressBarEl = document.getElementById('testTicketProgressBar');
+  const step1LabelEl = document.getElementById('testStep1Label');
+  const step2LabelEl = document.getElementById('testStep2Label');
+  const step3LabelEl = document.getElementById('testStep3Label');
+  const ticketActionsEl = document.getElementById('testTicketActions');
+  const advanceBtn = document.getElementById('advanceTestTicketBtn');
+  const resetBtn = document.getElementById('resetTestOrderBtn');
+  const whatsappLinkEl = document.getElementById('sendTestTicketWhatsapp');
+
+  if (!menuList || !orderSummaryEl || !submitBtn) return;
+
+  const categoryLabels = {
+    plats: 'Plats du jour',
+    grillades: 'Grillades & Braisés',
+    boissons: 'Boissons Fraîches',
+    desserts: 'Desserts Maison'
+  };
+
+  const restaurantsCatalog = {
+    palais: {
+      name: 'Le Palais du Thiéboudienne • Dakar',
+      short: 'Dakar • Plateau',
+      dishes: [
+        { id: 'thieb', cat: 'plats', name: 'Thiéboudienne Royal', price: 3500, desc: 'Riz cassé parfumé, mérou frais, légumes fondants et tamarin.', options: ['Sauce tamarin + piment doux', 'Piment fort', 'Sans piment'] },
+        { id: 'yassa', cat: 'plats', name: 'Poulet Yassa Citron', price: 3500, desc: 'Cuisses de poulet marinées au citron vert et oignons caramélisés.', options: ['Riz blanc', 'Riz + extra oignons', 'Attiéké'] },
+        { id: 'dibiterie', cat: 'grillades', name: 'Dibiterie Agneau Braisé', price: 4500, desc: 'Épaule d’agneau grillée au feu de bois, moutarde et oignons.', options: ['À point + piment', 'Bien cuit', 'Extra pain'] },
+        { id: 'bissap', cat: 'boissons', name: 'Jus de Bissap 50cl', price: 500, desc: 'Infusion d’hibiscus frais parfumée à la menthe et vanille.', options: ['Très frais', 'Peu sucré', 'Tempéré'] },
+        { id: 'bouye', cat: 'boissons', name: 'Jus de Bouye (Baobab)', price: 700, desc: 'Nectar crémeux de fruit de baobab pressé artisanalement.', options: ['Très frais', 'Nature'] },
+        { id: 'thiakry', cat: 'desserts', name: 'Thiakry Couscous Sucré', price: 1200, desc: 'Couscous de mil servi avec yaourt velouté, muscade et vanille.', options: ['Vanille & raisins', 'Nature'] }
+      ],
+      defaults: { yassa: 1, bissap: 1 }
+    },
+    atelier: {
+      name: "L'Atelier Braisé & Alloco • Abidjan",
+      short: 'Abidjan • Cocody',
+      dishes: [
+        { id: 'alloco', cat: 'grillades', name: 'Alloco Poulet Braisé', price: 3000, desc: 'Bananes plantains dorées, poulet fermier braisé et sauce piment.', options: ['Piment doux', 'Piment fort', 'Sans piment'] },
+        { id: 'garba', cat: 'plats', name: 'Attiéké Poisson Thon', price: 2500, desc: 'Semoule de manioc fraîche, thon frit, oignons et tomates.', options: ['Piment frais', 'Mayonnaise + piment', 'Nature'] },
+        { id: 'kedjenou', cat: 'plats', name: 'Kédjénou de Pintade', price: 4500, desc: 'Pintade mijotée à l’étouffée aux épices douces et aubergines.', options: ['Avec attiéké', 'Avec riz blanc'] },
+        { id: 'brochettes', cat: 'grillades', name: 'Brochettes Bœuf Suya', price: 3500, desc: 'Brochettes épicées à la poudre d’arachide grillée.', options: ['Épicé Suya', 'Doux'] },
+        { id: 'gnamakoudji', cat: 'boissons', name: 'Gnamakoudji Gingembre 50cl', price: 600, desc: 'Jus de gingembre pressé au citron vert et ananas.', options: ['Très frais', 'Sans sucre ajouté'] },
+        { id: 'degue', cat: 'desserts', name: 'Dégué Yaourt & Ananas', price: 1500, desc: 'Perles de mil onctueuses aux dés d’ananas frais de Côte d’Ivoire.', options: ['Frais', 'Extra ananas'] }
+      ],
+      defaults: { alloco: 1, gnamakoudji: 1 }
+    },
+    kipe: {
+      name: 'Le Gourmet de Kipé • Conakry',
+      short: 'Conakry • Kipé',
+      dishes: [
+        { id: 'mafe', cat: 'plats', name: 'Riz Sauce Arachide (Mafé)', price: 3200, desc: 'Sauce onctueuse à la pâte d’arachide grillée et bœuf fondant.', options: ['Piment vert', 'Sans piment', 'Extra viande'] },
+        { id: 'feuille', cat: 'plats', name: 'Sauce Feuilles de Patate', price: 3000, desc: 'Feuilles mijotées à l’huile rouge et poisson fumé traditionnel.', options: ['Avec riz étuvé', 'Avec foutou'] },
+        { id: 'capitaine', cat: 'grillades', name: 'Capitaine Braisé Entier', price: 5000, desc: 'Poisson capitaine grillé aux herbes, alloco et citron vert.', options: ['Bien épicé', 'Citron & ail'] },
+        { id: 'bissap_gn', cat: 'boissons', name: 'Jus de Bissap Gingembre', price: 600, desc: 'Mélange tonique hibiscus et gingembre pressé.', options: ['Glaçons', 'Sans glaçons'] },
+        { id: 'tamarin', cat: 'boissons', name: 'Nectar de Tamarin Frais', price: 700, desc: 'Jus acidulé et rafraîchissant préparé le matin.', options: ['Bien glacé', 'Léger'] },
+        { id: 'beignets', cat: 'desserts', name: 'Beignets Banane & Miel', price: 1000, desc: 'Portion de beignets moelleux nappés de miel du Fouta.', options: ['Miel pur', 'Sucre vanillé'] }
+      ],
+      defaults: { mafe: 1, bissap_gn: 1 }
+    },
+    etoiles: {
+      name: 'Saveurs Étoilées • Cotonou',
+      short: 'Cotonou • Haie Vive',
+      dishes: [
+        { id: 'amiwo', cat: 'plats', name: 'Amiwo Poulet Rôti', price: 3500, desc: 'Pâte rouge parfumée à la tomate et épices, poulet doré au four.', options: ['Sauce tomate pimentée', 'Douce'] },
+        { id: 'atchi', cat: 'plats', name: 'Riz Gras & Poisson Braisé', price: 3800, desc: 'Riz cuit au bouillon de tomate, maquereau braisé et légumes.', options: ['Piment noir (Yèbè)', 'Sans piment'] },
+        { id: 'ailes', cat: 'grillades', name: 'Ailes Braisées Miel-Piment', price: 3200, desc: '6 ailes caramélisées au barbecue avec frites d’igname.', options: ['Frites igname', 'Alloco'] },
+        { id: 'ananas', cat: 'boissons', name: 'Jus Ananas Pain de Sucre', price: 700, desc: 'Pur jus pressé d’ananas béninois sans additifs.', options: ['Glacé', 'Nature'] },
+        { id: 'citronnade', cat: 'boissons', name: 'Citronnade Menthe Fraîche', price: 500, desc: 'Citrons verts pressés minute et feuilles de menthe.', options: ['Peu sucrée', 'Classique'] },
+        { id: 'salade_fruits', cat: 'desserts', name: 'Salade Mangue & Papaye', price: 1500, desc: 'Dés de fruits tropicaux frais arrosés au citron vert.', options: ['Sans sirop', 'Avec sirop vanille'] }
+      ],
+      defaults: { amiwo: 1, ananas: 1 }
+    }
+  };
+
+  let currentRestoKey = restaurantSelectEl ? restaurantSelectEl.value : 'palais';
+  let currentCategory = 'all';
+  let selectedDishId = null;
+  let cart = {};
+  let ticketCounter = 100;
+  let ticketStage = 0;
+  let stageTimer = null;
+
+  function formatFcfa(val) {
+    return `${val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} FCFA`;
+  }
+
+  function getCurrentResto() {
+    return restaurantsCatalog[currentRestoKey] || restaurantsCatalog.palais;
+  }
+
+  function initRestaurantState(restoKey) {
+    currentRestoKey = restaurantsCatalog[restoKey] ? restoKey : 'palais';
+    const resto = getCurrentResto();
+    cart = {};
+    resto.dishes.forEach((dish) => {
+      const initQty = (resto.defaults && resto.defaults[dish.id]) ? resto.defaults[dish.id] : 0;
+      cart[dish.id] = {
+        id: dish.id,
+        cat: dish.cat,
+        name: dish.name,
+        price: dish.price,
+        desc: dish.desc,
+        options: dish.options || [],
+        selectedOption: (dish.options && dish.options[0]) ? dish.options[0] : 'Standard',
+        qty: initQty
+      };
+    });
+
+    const firstDefaultId = resto.dishes.find((d) => cart[d.id].qty > 0)?.id || resto.dishes[0].id;
+    selectedDishId = firstDefaultId;
+    currentCategory = 'all';
+
+    if (activeRestoBadgeEl) activeRestoBadgeEl.textContent = resto.short;
+    if (orderRestoNameEl) orderRestoNameEl.textContent = `Restaurant : ${resto.name}`;
+    if (ticketRestoHeaderEl) ticketRestoHeaderEl.textContent = resto.name.toUpperCase();
+
+    syncCategoryTabsUI();
+    renderMenuList();
+    renderInspector();
+    renderOrderSummary();
+  }
+
+  function syncCategoryTabsUI() {
+    categoryTabs.forEach((tab) => {
+      const isActive = tab.getAttribute('data-cat') === currentCategory;
+      if (isActive) {
+        tab.classList.add('bg-mousse', 'text-creme-pure');
+        tab.classList.remove('bg-creme-pure', 'text-mousse-deep', 'border', 'border-mousse/15');
+      } else {
+        tab.classList.remove('bg-mousse', 'text-creme-pure');
+        tab.classList.add('bg-creme-pure', 'text-mousse-deep', 'border', 'border-mousse/15');
+      }
+    });
+  }
+
+  function renderInspector() {
+    const item = cart[selectedDishId];
+    if (!item || !inspectorEl) return;
+
+    if (inspectorCatEl) {
+      inspectorCatEl.textContent = `${categoryLabels[item.cat] || 'Plat'} • ${getCurrentResto().short}`;
+    }
+    if (inspectorTitleEl) inspectorTitleEl.textContent = item.name;
+    if (inspectorPriceEl) inspectorPriceEl.textContent = formatFcfa(item.price);
+    if (inspectorDescEl) inspectorDescEl.textContent = item.desc;
+
+    if (inspectorOptsEl) {
+      while (inspectorOptsEl.firstChild) {
+        inspectorOptsEl.removeChild(inspectorOptsEl.firstChild);
+      }
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isChosen = opt === item.selectedOption;
+        btn.className = isChosen
+          ? 'px-2.5 py-1 rounded-full text-[10px] font-sans font-bold bg-mousse text-creme-pure transition-colors'
+          : 'px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold bg-creme text-mousse-deep border border-mousse/15 hover:border-argile transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          item.selectedOption = opt;
+          renderInspector();
+          renderOrderSummary();
+        });
+        inspectorOptsEl.appendChild(btn);
+      });
+    }
+  }
+
+  function renderMenuList() {
+    while (menuList.firstChild) {
+      menuList.removeChild(menuList.firstChild);
+    }
+
+    const resto = getCurrentResto();
+    const visibleDishes = resto.dishes.filter((d) => currentCategory === 'all' || d.cat === currentCategory);
+
+    visibleDishes.forEach((dish) => {
+      const state = cart[dish.id];
+      const isSelected = dish.id === selectedDishId;
+
+      const row = document.createElement('div');
+      row.className = `test-menu-row rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all border ${
+        isSelected
+          ? 'bg-creme-pure border-argile shadow-md ring-1 ring-argile/30'
+          : 'bg-creme-pure border-mousse/10 hover:border-argile/50'
+      }`;
+      row.setAttribute('data-dish-id', dish.id);
+
+      const left = document.createElement('div');
+      left.className = 'min-w-0 flex-1';
+
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'text-xs font-sans font-bold text-mousse-deep truncate';
+      nameDiv.textContent = dish.name;
+
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'flex items-center gap-2 text-[11px] font-sans mt-0.5';
+
+      const priceSpan = document.createElement('span');
+      priceSpan.className = 'text-argile font-bold tabular-nums';
+      priceSpan.textContent = formatFcfa(dish.price);
+
+      const catSpan = document.createElement('span');
+      catSpan.className = 'text-[10px] text-charbon/55 truncate';
+      catSpan.textContent = `• ${categoryLabels[dish.cat] || dish.cat}`;
+
+      metaDiv.appendChild(priceSpan);
+      metaDiv.appendChild(catSpan);
+      left.appendChild(nameDiv);
+      left.appendChild(metaDiv);
+
+      const controls = document.createElement('div');
+      controls.className = 'flex items-center gap-1.5 flex-shrink-0';
+
+      const minusBtn = document.createElement('button');
+      minusBtn.type = 'button';
+      minusBtn.className = 'test-qty-minus w-7 h-7 rounded-full bg-mousse/10 hover:bg-mousse hover:text-creme-pure text-mousse-deep text-xs font-bold transition-colors';
+      minusBtn.setAttribute('aria-label', `Retirer ${dish.name}`);
+      minusBtn.textContent = '−';
+
+      const qtySpan = document.createElement('span');
+      qtySpan.className = 'test-qty-val w-5 text-center text-xs font-sans font-extrabold text-mousse-deep tabular-nums';
+      qtySpan.textContent = state.qty.toString();
+
+      const plusBtn = document.createElement('button');
+      plusBtn.type = 'button';
+      plusBtn.className = 'test-qty-plus w-7 h-7 rounded-full bg-argile text-creme-pure hover:bg-argile-hover text-xs font-bold transition-colors';
+      plusBtn.setAttribute('aria-label', `Ajouter ${dish.name}`);
+      plusBtn.textContent = '+';
+
+      minusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedDishId = dish.id;
+        if (state.qty > 0) {
+          state.qty--;
+        }
+        renderMenuList();
+        renderInspector();
+        renderOrderSummary();
+      });
+
+      plusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedDishId = dish.id;
+        if (state.qty < 20) {
+          state.qty++;
+        }
+        renderMenuList();
+        renderInspector();
+        renderOrderSummary();
+      });
+
+      row.addEventListener('click', () => {
+        selectedDishId = dish.id;
+        renderMenuList();
+        renderInspector();
+      });
+
+      controls.appendChild(minusBtn);
+      controls.appendChild(qtySpan);
+      controls.appendChild(plusBtn);
+      row.appendChild(left);
+      row.appendChild(controls);
+      menuList.appendChild(row);
+    });
+  }
+
+  function renderOrderSummary() {
+    while (orderSummaryEl.firstChild) {
+      orderSummaryEl.removeChild(orderSummaryEl.firstChild);
+    }
+
+    const activeItems = Object.values(cart).filter((item) => item.qty > 0);
+    const totalCount = activeItems.reduce((sum, item) => sum + item.qty, 0);
+    const totalAmount = activeItems.reduce((sum, item) => sum + (item.qty * item.price), 0);
+
+    if (orderCountEl) {
+      orderCountEl.textContent = `${totalCount} ${totalCount > 1 ? 'articles' : 'article'}`;
+    }
+    if (orderTotalEl) {
+      orderTotalEl.textContent = formatFcfa(totalAmount);
+    }
+
+    if (activeItems.length === 0) {
+      const emptyMsg = document.createElement('div');
+      emptyMsg.className = 'text-creme-darker/60 text-center py-8';
+      emptyMsg.textContent = 'Ajoutez au moins un plat depuis le menu à gauche.';
+      orderSummaryEl.appendChild(emptyMsg);
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      return;
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+    activeItems.forEach((item) => {
+      const line = document.createElement('div');
+      line.className = 'flex items-start justify-between gap-2 border-b border-white/10 pb-2 last:border-b-0 last:pb-0';
+
+      const leftWrap = document.createElement('div');
+      leftWrap.className = 'min-w-0';
+
+      const title = document.createElement('div');
+      title.className = 'text-creme-pure font-semibold truncate';
+      title.textContent = `${item.qty}× ${item.name}`;
+
+      const sub = document.createElement('div');
+      sub.className = 'text-[10px] text-creme-darker/65 truncate';
+      sub.textContent = `${formatFcfa(item.price)} / u • ${item.selectedOption}`;
+
+      leftWrap.appendChild(title);
+      leftWrap.appendChild(sub);
+
+      const right = document.createElement('span');
+      right.className = 'text-emerald-300 font-bold tabular-nums flex-shrink-0';
+      right.textContent = formatFcfa(item.qty * item.price);
+
+      line.appendChild(leftWrap);
+      line.appendChild(right);
+      orderSummaryEl.appendChild(line);
+    });
+  }
+
+  function updateTicketStage(stageIdx) {
+    ticketStage = Math.min(3, Math.max(1, stageIdx));
+    const stages = [
+      null,
+      { pill: 'Reçu Cuisine', pct: '33%', pillBg: 'bg-argile', btnLabel: 'Passer en préparation →' },
+      { pill: 'En préparation', pct: '68%', pillBg: 'bg-amber-600', btnLabel: 'Marquer prêt pour service →' },
+      { pill: 'Prêt ✓', pct: '100%', pillBg: 'bg-emerald-600', btnLabel: 'Service terminé ✓' }
+    ];
+    const current = stages[ticketStage];
+    if (!current) return;
+
+    if (ticketStatusPillEl) {
+      ticketStatusPillEl.textContent = current.pill;
+      ticketStatusPillEl.className = `px-2.5 py-0.5 rounded-full ${current.pillBg} text-creme-pure text-[9px] font-sans font-bold uppercase flex-shrink-0`;
+    }
+    if (ticketProgressBarEl) {
+      ticketProgressBarEl.style.width = current.pct;
+    }
+    if (step1LabelEl) step1LabelEl.className = ticketStage >= 1 ? 'text-argile' : '';
+    if (step2LabelEl) step2LabelEl.className = ticketStage >= 2 ? 'text-amber-600' : '';
+    if (step3LabelEl) step3LabelEl.className = ticketStage >= 3 ? 'text-emerald-600' : '';
+    if (advanceBtn) {
+      advanceBtn.textContent = current.btnLabel;
+      advanceBtn.disabled = ticketStage >= 3;
+      advanceBtn.classList.toggle('opacity-60', ticketStage >= 3);
+    }
+  }
+
+  function generateTicket() {
+    const activeItems = Object.values(cart).filter((item) => item.qty > 0);
+    if (activeItems.length === 0) return;
+
+    if (stageTimer) {
+      clearInterval(stageTimer);
+      stageTimer = null;
+    }
+
+    const resto = getCurrentResto();
+    ticketCounter++;
+    const ticketId = `#CMD-${ticketCounter}`;
+    const totalCount = activeItems.reduce((sum, item) => sum + item.qty, 0);
+    const totalAmount = activeItems.reduce((sum, item) => sum + (item.qty * item.price), 0);
+    const serviceMode = serviceModeEl ? serviceModeEl.value : 'Sur place';
+    const rawRef = tableRefEl ? tableRefEl.value.trim() : '';
+    const tableRef = rawRef || 'Client';
+    const paymentLabel = paymentMethodEl ? paymentMethodEl.value : 'Wave (1-clic)';
+    const now = new Date();
+    const dd = now.getDate().toString().padStart(2, '0');
+    const mm = (now.getMonth() + 1).toString().padStart(2, '0');
+    const yy = now.getFullYear().toString().slice(-2);
+    const hh = now.getHours().toString().padStart(2, '0');
+    const min = now.getMinutes().toString().padStart(2, '0');
+    const dateTimeStr = `${dd}/${mm}/${yy} ${hh}:${min}`;
+
+    if (ticketBadgeEl) {
+      ticketBadgeEl.textContent = 'Ticket Actif ✓';
+      ticketBadgeEl.className = 'text-[11px] font-sans font-bold text-emerald-400 tabular-nums';
+    }
+    if (ticketRestoHeaderEl) ticketRestoHeaderEl.textContent = resto.name.toUpperCase();
+    if (ticketNumberEl) ticketNumberEl.textContent = `Commande ${ticketId}`;
+    if (ticketMetaEl) ticketMetaEl.textContent = `${dateTimeStr} • ${tableRef}`;
+    if (ticketServiceBannerEl) ticketServiceBannerEl.textContent = serviceMode.toUpperCase();
+    if (ticketOrderCountEl) {
+      ticketOrderCountEl.textContent = `${totalCount} ${totalCount > 1 ? 'articles' : 'article'}`;
+    }
+    if (ticketPaymentEl) ticketPaymentEl.textContent = `TOTAL (${paymentLabel})`;
+    if (ticketTotalEl) ticketTotalEl.textContent = formatFcfa(totalAmount);
+
+    if (ticketItemsEl) {
+      while (ticketItemsEl.firstChild) {
+        ticketItemsEl.removeChild(ticketItemsEl.firstChild);
+      }
+      activeItems.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'space-y-0.5';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'font-extrabold uppercase tracking-wide text-charbon';
+        titleRow.textContent = `${item.qty} x ${item.name.toUpperCase()}`;
+
+        const optRow = document.createElement('div');
+        optRow.className = 'text-[10px] font-sans font-semibold text-charbon/75 pl-3';
+        optRow.textContent = `*** ${item.selectedOption}`;
+
+        const priceRow = document.createElement('div');
+        priceRow.className = 'flex items-center justify-between text-[11px] text-charbon/70 pl-3 tabular-nums';
+
+        const unitSpan = document.createElement('span');
+        unitSpan.textContent = `Prix unit. : ${formatFcfa(item.price)}`;
+
+        const lineTotalSpan = document.createElement('span');
+        lineTotalSpan.className = 'font-bold text-mousse-deep';
+        lineTotalSpan.textContent = `Total : ${formatFcfa(item.qty * item.price)}`;
+
+        priceRow.appendChild(unitSpan);
+        priceRow.appendChild(lineTotalSpan);
+        li.appendChild(titleRow);
+        li.appendChild(optRow);
+        li.appendChild(priceRow);
+        ticketItemsEl.appendChild(li);
+      });
+    }
+
+    if (whatsappLinkEl) {
+      const receiptItems = activeItems.map((item) => (
+        `*${item.qty} x ${item.name.toUpperCase()}*\n   *** ${item.selectedOption}\n   Prix unit. : ${formatFcfa(item.price)} | Total : ${formatFcfa(item.qty * item.price)}`
+      )).join('\n\n');
+
+      const receiptLines = [
+        `🧾 *${resto.name.toUpperCase()}*`,
+        '--------------------------------',
+        `Date : ${dateTimeStr}`,
+        `Commande N° : *${ticketId}* | ${tableRef}`,
+        '--------------------------------',
+        `        *${serviceMode.toUpperCase()}*`,
+        '--------------------------------',
+        receiptItems,
+        '--------------------------------',
+        `Nombre de commandes : *${totalCount}* (${totalCount > 1 ? 'articles' : 'article'})`,
+        `*TOTAL À PAYER : ${formatFcfa(totalAmount)}*`,
+        `Paiement : ${paymentLabel} • 0% comm.`,
+        '--------------------------------',
+        'Merci ! Votre commande est transmise en cuisine.'
+      ];
+      whatsappLinkEl.href = `https://wa.me/221776347443?text=${encodeURIComponent(receiptLines.join('\n'))}`;
+    }
+
+    if (ticketEmptyEl) ticketEmptyEl.classList.add('hidden');
+    if (ticketOutputEl) ticketOutputEl.classList.remove('hidden');
+    if (ticketActionsEl) ticketActionsEl.classList.remove('hidden');
+
+    updateTicketStage(1);
+    stageTimer = setInterval(() => {
+      if (ticketStage < 3) {
+        updateTicketStage(ticketStage + 1);
+      } else {
+        clearInterval(stageTimer);
+        stageTimer = null;
+      }
+    }, 1800);
+  }
+
+  if (restaurantSelectEl) {
+    restaurantSelectEl.addEventListener('change', () => {
+      initRestaurantState(restaurantSelectEl.value);
+    });
+  }
+
+  categoryTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentCategory = tab.getAttribute('data-cat') || 'all';
+      syncCategoryTabsUI();
+      renderMenuList();
+    });
+  });
+
+  if (menuBadgeBtn) {
+    menuBadgeBtn.addEventListener('click', () => {
+      currentCategory = 'all';
+      syncCategoryTabsUI();
+      renderMenuList();
+      if (inspectorEl) {
+        inspectorEl.classList.add('ring-2', 'ring-argile');
+        setTimeout(() => inspectorEl.classList.remove('ring-2', 'ring-argile'), 450);
+      }
+    });
+  }
+
+  if (inspectorAddBtn) {
+    inspectorAddBtn.addEventListener('click', () => {
+      const item = cart[selectedDishId];
+      if (!item) return;
+      if (item.qty < 20) item.qty++;
+      renderMenuList();
+      renderOrderSummary();
+    });
+  }
+
+  submitBtn.addEventListener('click', generateTicket);
+
+  if (advanceBtn) {
+    advanceBtn.addEventListener('click', () => {
+      if (ticketStage < 3) {
+        updateTicketStage(ticketStage + 1);
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (stageTimer) {
+        clearInterval(stageTimer);
+        stageTimer = null;
+      }
+      if (ticketEmptyEl) ticketEmptyEl.classList.remove('hidden');
+      if (ticketOutputEl) ticketOutputEl.classList.add('hidden');
+      if (ticketActionsEl) ticketActionsEl.classList.add('hidden');
+      if (ticketBadgeEl) {
+        ticketBadgeEl.textContent = 'En attente';
+        ticketBadgeEl.className = 'text-[11px] font-sans font-bold text-creme-darker/60 tabular-nums';
+      }
+    });
+  }
+
+  initRestaurantState(currentRestoKey);
 }
